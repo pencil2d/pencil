@@ -48,12 +48,12 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="130"/>
         <source>You are importing a lot of frames, beware this could take some time. Are you sure you want to proceed?</source>
-        <translation>Du importerar många bildrutor, det kan ta lång tid. Vill du verkligen fortsätta?</translation>
+        <translation>Du importerar många bildrutor. Det kan ta en stund. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="178"/>
         <source>No sound layer exists as a destination for your import. Create a new sound layer?</source>
-        <translation>Set finns inget ljudlager, som destination för din import. Vill du skapa ett nytt ljudlager?</translation>
+        <translation>Det finns inget ljudlager att importera till. Vill du skapa ett nytt ljudlager?</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="179"/>
@@ -63,7 +63,7 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="180"/>
         <source>Don&apos;t create layer</source>
-        <translation>Skapa inget ljudlager</translation>
+        <translation>Skapa inte lager</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="190"/>
@@ -112,7 +112,7 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="388"/>
         <source>Finished. Open file location?</source>
-        <translation>Klart. Vill du öppna filplatsen?</translation>
+        <translation>Klart. Vill du öppna mappen där filen sparades?</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="398"/>
@@ -128,7 +128,7 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="406"/>
         <source>The export did not produce any errors, however we can&apos;t find the output file. Your export may not have completed successfully.</source>
-        <translation>Exporten producerade inga felmeddelande, men vi kan inte hitta utdatafilen. Exporten kanske inte slutfördes korrekt.</translation>
+        <translation>Exporten rapporterade inga fel, men vi hittar inte utdatafilen. Exporten kanske inte slutfördes.</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="472"/>
@@ -149,7 +149,7 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="593"/>
         <source>Unable to export image.</source>
-        <translation>Kunde inte exportera bild.</translation>
+        <translation>Det gick inte att exportera bilden.</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="749"/>
@@ -407,7 +407,7 @@
     <message>
         <location filename="../app/src/bucketoptionswidget.cpp" line="69"/>
         <source>Refers to the layer that used to flood fill from</source>
-        <translation>Avser lagret som används för översvämningsfyllning</translation>
+        <translation>Anger vilket lager som används som underlag för områdesfyllning</translation>
     </message>
     <message>
         <location filename="../app/src/bucketoptionswidget.cpp" line="71"/>
@@ -508,7 +508,7 @@
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="54"/>
         <source>Overshoot</source>
-        <translation>Överdrivning</translation>
+        <translation>Överskjutning</translation>
     </message>
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="55"/>
@@ -611,12 +611,12 @@
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="33"/>
         <source>Fast Ease-in</source>
-        <translation>Hastig mjuk start</translation>
+        <translation>Snabb mjuk start</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="34"/>
         <source>Fast Ease-out</source>
-        <translation>Hastig mjuk avslutning</translation>
+        <translation>Snabb mjuk avslutning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="35"/>
@@ -892,12 +892,12 @@
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="115"/>
         <source>&lt;b&gt;You are using a Pencil2D nightly build&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Du använder en Pencil2D nightly build&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Du använder en nattlig version av Pencil2D&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="116"/>
         <source>Please go %1 here %2 to check new nightly builds.</source>
-        <translation>Gå %1 hit %2 för att kolla nya nightly-byggen.</translation>
+        <translation>Gå %1 hit %2 för att söka efter nya nattliga versioner.</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="126"/>
@@ -1043,7 +1043,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="148"/>
         <source>Native color dialog window</source>
-        <translation>Inbyggt färgdialogfönster</translation>
+        <translation>Systemets färgdialogruta</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="279"/>
@@ -1073,7 +1073,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="306"/>
         <source>Sets swatch size to: 16x16px</source>
-        <translation>Visar färgruta: 16x16px</translation>
+        <translation>Ställer in färgrutans storlek på 16x16px</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="314"/>
@@ -1083,7 +1083,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="317"/>
         <source>Sets swatch size to: 26x26px</source>
-        <translation>Visar färgruta: 26x26px</translation>
+        <translation>Ställer in färgrutans storlek på 26x26px</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="328"/>
@@ -1093,7 +1093,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="331"/>
         <source>Sets swatch size to: 36x36px</source>
-        <translation>Visar färgruta: 36x36px</translation>
+        <translation>Ställer in färgrutans storlek på 36x36px</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="339"/>
@@ -1400,7 +1400,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="330"/>
         <source>Dark Grayish Reddish Brown</source>
-        <translation>Mårk grårödaktigt brun</translation>
+        <translation>Mörk grårödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="331"/>
@@ -1805,7 +1805,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="411"/>
         <source>Dark Grayish Olive Green</source>
-        <translation>Mörk gråaktigt  olivgrön</translation>
+        <translation>Mörk gråaktigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="412"/>
@@ -2165,7 +2165,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="483"/>
         <source>Moderate Purplish Blue</source>
-        <translation>Måtlig purpuraktigt blå</translation>
+        <translation>Måttlig purpuraktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="484"/>
@@ -2561,7 +2561,7 @@
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="30"/>
         <source>Pencil2D is an animation/drawing software for Mac OS X, Windows, and Linux. It lets you create traditional hand-drawn animation (cartoon) using both bitmap and vector graphics.</source>
-        <translation>Pencil2D är ett animations- / ritprogram för Mac OSX, Windows och Linux. Det låter dig skapa traditionellt handritad animering (tecknat) med både bitmapp och vektorgrafik.</translation>
+        <translation>Pencil2D är ett animations- och ritprogram för macOS, Windows och Linux. Du kan skapa traditionellt handritad animation (tecknad film) med både bitmapps- och vektorgrafik.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="34"/>
@@ -2903,7 +2903,7 @@
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="182"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;End frame is set to last paintable keyframe (Useful when you only want to export to the last animated frame)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slutrutan är satt till sista färgbara nyckelbildruta (Användbart när du bara vill exportera till den sista animerade bildrutan)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slutrutan är inställd på den sista nyckelbildruta som går att måla på. Det är användbart om du bara vill exportera fram till den sista animerade bildrutan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="188"/>
@@ -3014,7 +3014,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="256"/>
         <source>Loop</source>
-        <translation>Loopa</translation>
+        <translation>Upprepa</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="269"/>
@@ -3194,7 +3194,7 @@
         <location filename="../core_lib/src/structure/filemanager.cpp" line="273"/>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="280"/>
         <source>Invalid Save Path</source>
-        <translation>Ogilt sökväg för att spara</translation>
+        <translation>Ogiltig sökväg för sparande</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="251"/>
@@ -3220,12 +3220,12 @@
         <location filename="../core_lib/src/structure/filemanager.cpp" line="319"/>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="328"/>
         <source>Cannot Create Data Directory</source>
-        <translation>Kan inte skapa datamapp</translation>
+        <translation>Kan inte skapa datakatalog</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="320"/>
         <source>Failed to create directory &quot;%1&quot;. Please make sure you have sufficient permissions.</source>
-        <translation>Kunde inte skapa mappen (%1). Tillse att du har tillräcklig behörighet.</translation>
+        <translation>Det gick inte att skapa katalogen ”%1”. Kontrollera att du har tillräcklig behörighet.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="329"/>
@@ -3445,7 +3445,7 @@
     <message>
         <location filename="../app/ui/generalpage.ui" line="217"/>
         <source>Tablet high-resolution position</source>
-        <translation>Högupplösningsläge för tablett</translation>
+        <translation>Högupplöst positionering för ritplatta</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="227"/>
@@ -3476,12 +3476,12 @@
     <message>
         <location filename="../app/ui/generalpage.ui" line="311"/>
         <source>Enable Action Safe area (%)</source>
-        <translation>Aktivera åtgärdssäkert område (%)</translation>
+        <translation>Aktivera säkert område för handling (%)</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="354"/>
         <source>Enable Title Safe area (%)</source>
-        <translation>Aktivera titelsäkert område (%)</translation>
+        <translation>Aktivera säkert område för titel (%)</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="394"/>
@@ -4043,7 +4043,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="178"/>
         <source>Be aware that opacity changes are made in the rendering, and will not change your artwork.</source>
-        <translation>Observera att opacitetsändringar görs vid rendering och inte ändrar ditt originalarbete.</translation>
+        <translation>Observera att ändringar av opaciteten görs vid renderingen och inte påverkar originalarbetet.</translation>
     </message>
     <message>
         <location filename="../app/src/layeropacitydialog.cpp" line="61"/>
