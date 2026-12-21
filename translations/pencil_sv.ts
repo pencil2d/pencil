@@ -10,7 +10,7 @@
     <message>
         <location filename="../app/ui/aboutdialog.ui" line="52"/>
         <source>Official site: &lt;a href=&quot;https://www.pencil2d.org&quot;&gt;pencil2d.org&lt;/a&gt;&lt;br&gt;Developed by: &lt;b&gt;Pascal Naidon, Patrick Corrieri, Matt Chang&lt;/b&gt;&lt;br&gt;Thanks to Qt Framework &lt;a href=&quot;https://www.qt.io/download&quot;&gt;https://www.qt.io/&lt;/a&gt;&lt;br&gt;miniz: &lt;a href=&quot;https://github.com/richgel999/miniz&quot;&gt;https://github.com/richgel999/miniz&lt;/a&gt;&lt;br&gt;Distributed under the &lt;a href=&quot;http://www.gnu.org/licenses/gpl-2.0.html&quot;&gt;GNU General Public License, version 2&lt;/a&gt;</source>
-        <translation>Officiell webbplats: &lt;a href=&quot;https://www.pencil2d.org&quot;&gt;pencil2d.org&lt;/a&gt;&lt;br&gt;Utvecklad av: &lt;b&gt;Pascal Naidon, Patrick Corrieri, Matt Chang&lt;/b&gt;&lt;br&gt;Tack till Qt Framework &lt;a href=&quot;https://www.qt.io/download&quot;&gt;https://www.qt.io/&lt;/a&gt;&lt;br&gt;miniz: &lt;a href=&quot;https://github.com/richgel999/miniz&quot;&gt;https://github.com/richgel999/miniz&lt;/a&gt;&lt;br&gt;Distribuerad under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-2.0.html&quot;&gt;GNU General Public License, version 2&lt;/a&gt;</translation>
+        <translation>Officiell webbplats: &lt;a href=&quot;https://www.pencil2d.org&quot;&gt;pencil2d.org&lt;/a&gt;&lt;br&gt;Utvecklad av: &lt;b&gt;Pascal Naidon, Patrick Corrieri, Matt Chang&lt;/b&gt;&lt;br&gt;Tack till Qt-ramverket &lt;a href=&quot;https://www.qt.io/download&quot;&gt;https://www.qt.io/&lt;/a&gt;&lt;br&gt;miniz: &lt;a href=&quot;https://github.com/richgel999/miniz&quot;&gt;https://github.com/richgel999/miniz&lt;/a&gt;&lt;br&gt;Distribueras under &lt;a href=&quot;http://www.gnu.org/licenses/gpl-2.0.html&quot;&gt;GNU General Public License, version 2&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../app/src/aboutdialog.cpp" line="53"/>
@@ -63,7 +63,7 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="180"/>
         <source>Don&apos;t create layer</source>
-        <translation>Skapa inte lager</translation>
+        <translation>Skapa inget lager</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="190"/>
@@ -102,7 +102,7 @@
         <location filename="../app/src/actioncommands.cpp" line="286"/>
         <location filename="../app/src/actioncommands.cpp" line="1058"/>
         <source>You currently have a total of %1 sound clips. Due to current limitations, you will be unable to export any animation exceeding %2 sound clips. We recommend splitting up larger projects into multiple smaller project to stay within this limit.</source>
-        <translation>Du har för närvarande sammanlagt %1 ljudklipp. På grund av nuvarande begränsningar kan du inte exportera en animation med fler än %2 ljudklipp. Vi rekommenderar att du delar upp större projekt i flera mindre projekt för att hålla dig inom denna gräns.</translation>
+        <translation>Du har för närvarande sammanlagt %1 ljudklipp. På grund av nuvarande begränsningar kan du inte exportera animationer med fler än %2 ljudklipp. Vi rekommenderar att du delar upp större projekt i flera mindre projekt för att hålla dig inom gränsen.</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="344"/>
@@ -128,7 +128,7 @@
     <message>
         <location filename="../app/src/actioncommands.cpp" line="406"/>
         <source>The export did not produce any errors, however we can&apos;t find the output file. Your export may not have completed successfully.</source>
-        <translation>Exporten rapporterade inga fel, men vi hittar inte utdatafilen. Exporten kanske inte slutfördes.</translation>
+        <translation>Exporten gav inga fel, men utdatafilen kunde inte hittas. Exporten kanske inte slutfördes.</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="472"/>
@@ -216,12 +216,12 @@
         <location filename="../app/src/actioncommands.cpp" line="944"/>
         <source>Please keep at least one camera layer in project</source>
         <comment>text when failed to delete camera layer</comment>
-        <translation>Behåll åtminstone ett kameralager i projektet</translation>
+        <translation>Behåll minst ett kameralager i projektet</translation>
     </message>
     <message>
         <location filename="../app/src/actioncommands.cpp" line="1039"/>
         <source>The temporary directory is meant to be used only by Pencil2D. Do not modify it unless you know what you are doing.</source>
-        <translation>Den temporära mappen är avsedd att användas endast av Pencil2D. Ändra den inte, om du inte vet vad du gör.</translation>
+        <translation>Den tillfälliga katalogen är endast avsedd för Pencil2D. Ändra den inte om du inte vet vad du gör.</translation>
     </message>
 </context>
 <context>
@@ -302,7 +302,7 @@
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="34"/>
         <source>Pencil</source>
-        <translation>Penna</translation>
+        <translation>Blyertspenna</translation>
     </message>
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="35"/>
@@ -322,7 +322,7 @@
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="38"/>
         <source>Hand</source>
-        <translation>Hand</translation>
+        <translation>Handverktyg</translation>
     </message>
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="39"/>
@@ -332,7 +332,7 @@
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="40"/>
         <source>Pen</source>
-        <translation>Bläckpenna</translation>
+        <translation>Penna</translation>
     </message>
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="41"/>
@@ -342,7 +342,7 @@
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="42"/>
         <source>Bucket</source>
-        <translation>Hink</translation>
+        <translation>Fyll</translation>
     </message>
     <message>
         <location filename="../core_lib/src/tool/basetool.cpp" line="43"/>
@@ -407,7 +407,7 @@
     <message>
         <location filename="../app/src/bucketoptionswidget.cpp" line="69"/>
         <source>Refers to the layer that used to flood fill from</source>
-        <translation>Anger vilket lager som används som underlag för områdesfyllning</translation>
+        <translation>Anger vilket lager som områdesfyllningen hämtar färg från</translation>
     </message>
     <message>
         <location filename="../app/src/bucketoptionswidget.cpp" line="71"/>
@@ -438,7 +438,7 @@
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="30"/>
         <source>Easing: frame %1 to %2</source>
-        <translation>Mjuk övergång: bildruta %1 till %2</translation>
+        <translation>Övergång: bildruta %1 till %2</translation>
     </message>
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="36"/>
@@ -523,7 +523,7 @@
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="99"/>
         <source>Transform</source>
-        <translation>Transformera</translation>
+        <translation>Transformering</translation>
     </message>
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="100"/>
@@ -558,7 +558,7 @@
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="109"/>
         <source>Hold to keyframe %1</source>
-        <translation>Håll till nyckelbildruta %1</translation>
+        <translation>Håll för att skapa nyckelbildruta %1</translation>
     </message>
 </context>
 <context>
@@ -621,12 +621,12 @@
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="35"/>
         <source>Fast Ease-in - Ease-out</source>
-        <translation>Hastig mjuk start – mjuk avslutning</translation>
+        <translation>Snabb mjuk start – mjuk avslutning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="36"/>
         <source>Fast Ease-out - Ease-in</source>
-        <translation>Hastig mjuk avslutning – mjuk start</translation>
+        <translation>Snabb mjuk avslutning – mjuk start</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="37"/>
@@ -731,22 +731,22 @@
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="57"/>
         <source>Overshoot Ease-in</source>
-        <translation>Överdriven mjuk start</translation>
+        <translation>Överskjutande mjuk inledning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="58"/>
         <source>Overshoot Ease-out</source>
-        <translation>Överdriven mjuk avslutning</translation>
+        <translation>Överskjutande mjukt avslut</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="59"/>
         <source>Overshoot Ease-in - Ease-out</source>
-        <translation>Överdriven mjuk start – mjuk avslutning</translation>
+        <translation>Överskjutande mjuk inledning och avslutning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="60"/>
         <source>Overshoot Ease-out - Ease-in</source>
-        <translation>Överdriven mjuk avslutning – mjuk start</translation>
+        <translation>Överskjutande mjukt avslut och mjuk inledning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="61"/>
@@ -933,7 +933,7 @@
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="182"/>
         <source>Pencil2D %1 is now available -- you have %2. Would you like to download it?</source>
-        <translation>Pencil2D %1 finns nu tillgänglig. -- Du har %2. Vill du ladda ner den nya versionen?</translation>
+        <translation>Pencil2D %1 finns nu tillgänglig. Du har version %2. Vill du ladda ner den?</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="189"/>
@@ -952,7 +952,7 @@
         <location filename="../app/src/colorbox.cpp" line="26"/>
         <source>Color Box</source>
         <comment>Color Box window title</comment>
-        <translation>Färgbox</translation>
+        <translation>Färgruta</translation>
     </message>
 </context>
 <context>
@@ -1043,12 +1043,12 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="148"/>
         <source>Native color dialog window</source>
-        <translation>Systemets färgdialogruta</translation>
+        <translation>Systemets färgväljare</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="279"/>
         <source>List Mode</source>
-        <translation>Lista</translation>
+        <translation>Listvy</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="282"/>
@@ -1058,7 +1058,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="290"/>
         <source>Grid Mode</source>
-        <translation>Rutor</translation>
+        <translation>Rutnätsvy</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="293"/>
@@ -1073,17 +1073,17 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="306"/>
         <source>Sets swatch size to: 16x16px</source>
-        <translation>Ställer in färgrutans storlek på 16x16px</translation>
+        <translation>Ställer in färgrutans storlek på 16 × 16 px</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="314"/>
         <source>Medium Swatch</source>
-        <translation>Medium färgruta</translation>
+        <translation>Mellanstor färgruta</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="317"/>
         <source>Sets swatch size to: 26x26px</source>
-        <translation>Ställer in färgrutans storlek på 26x26px</translation>
+        <translation>Ställer in färgrutans storlek på 26 × 26 px</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="328"/>
@@ -1093,7 +1093,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="331"/>
         <source>Sets swatch size to: 36x36px</source>
-        <translation>Ställer in färgrutans storlek på 36x36px</translation>
+        <translation>Ställer in färgrutans storlek på 36 × 36 px</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="339"/>
@@ -1103,7 +1103,7 @@
     <message>
         <location filename="../app/ui/colorpalette.ui" line="342"/>
         <source>Fit swatch to window (19-36 px)</source>
-        <translation>Anpassa färgrutan till fönstret (19-36 px)</translation>
+        <translation>Anpassa färgrutans storlek till fönstret (19–36 px)</translation>
     </message>
     <message>
         <location filename="../app/ui/colorpalette.ui" line="345"/>
@@ -1137,7 +1137,7 @@
     <message>
         <location filename="../app/src/colorpalettewidget.cpp" line="644"/>
         <source>The color(s) you are about to delete are currently being used by one or multiple strokes.</source>
-        <translation>Färgen/Färgerna som du tänker ta bort, används för närvarande av en eller flera linjer.</translation>
+        <translation>Färgerna du tänker ta bort används av ett eller flera penseldrag.</translation>
     </message>
     <message>
         <location filename="../app/src/colorpalettewidget.cpp" line="645"/>
@@ -1152,12 +1152,12 @@
     <message>
         <location filename="../app/src/colorpalettewidget.cpp" line="662"/>
         <source>Palette Restriction</source>
-        <translation>Palettrestriktion</translation>
+        <translation>Palettbegränsning</translation>
     </message>
     <message>
         <location filename="../app/src/colorpalettewidget.cpp" line="663"/>
         <source>The palette requires at least one swatch to remain functional</source>
-        <translation>Paletten kräver minst en färgruta för att fortsätta fungera</translation>
+        <translation>Paletten måste innehålla minst en färgruta för att fungera</translation>
     </message>
 </context>
 <context>
@@ -1175,7 +1175,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="285"/>
         <source>Strong Pink</source>
-        <translation>Starkt rosa</translation>
+        <translation>Kraftigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="286"/>
@@ -1190,12 +1190,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="288"/>
         <source>Moderate Pink</source>
-        <translation>Måttlig rosa</translation>
+        <translation>Dämpat rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="289"/>
         <source>Dark Pink</source>
-        <translation>Mörkt rosa</translation>
+        <translation>Mörkrosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="290"/>
@@ -1205,7 +1205,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="291"/>
         <source>Grayish Pink</source>
-        <translation>Gråaktig rosa</translation>
+        <translation>Gråaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="292"/>
@@ -1225,37 +1225,37 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="295"/>
         <source>Strong Red</source>
-        <translation>Starkt röd</translation>
+        <translation>Kraftigt röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="296"/>
         <source>Deep Red</source>
-        <translation>Djupt röd</translation>
+        <translation>Djupröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="297"/>
         <source>Very Deep Red</source>
-        <translation>Mycket djupt röd</translation>
+        <translation>Mycket djupröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="298"/>
         <source>Moderate Red</source>
-        <translation>Måttligt röd</translation>
+        <translation>Dämpat röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="299"/>
         <source>Dark Red</source>
-        <translation>Mörkt röd</translation>
+        <translation>Mörkröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="300"/>
         <source>Very Dark Red</source>
-        <translation>Mycket mörkt röd</translation>
+        <translation>Mycket mörkröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="301"/>
         <source>Light Grayish Red</source>
-        <translation>Ljus gråaktigt röd</translation>
+        <translation>Ljust gråaktigt röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="302"/>
@@ -1265,12 +1265,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="303"/>
         <source>Dark Grayish Red</source>
-        <translation>Mörk gråaktigt röd</translation>
+        <translation>Mörkt gråaktigt röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="304"/>
         <source>Blackish Red</source>
-        <translation>Svartaktigt röd</translation>
+        <translation>Nästan svart röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="305"/>
@@ -1280,7 +1280,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="306"/>
         <source>Dark Reddish Gray</source>
-        <translation>Mörk rödaktigt grå</translation>
+        <translation>Mörkt rödaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="307"/>
@@ -1290,17 +1290,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="308"/>
         <source>Vivid Yellowish Pink</source>
-        <translation>Intensiv gulaktigt rosa</translation>
+        <translation>Intensivt gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="309"/>
         <source>Strong Yellowish Pink</source>
-        <translation>Stark gulaktigt rosa</translation>
+        <translation>Kraftigt gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="310"/>
         <source>Deep Yellowish Pink</source>
-        <translation>Djup gulaktigt rosa</translation>
+        <translation>Djupt gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="311"/>
@@ -1310,12 +1310,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="312"/>
         <source>Moderate Yellowish Pink</source>
-        <translation>Måttlig gulaktigt rosa</translation>
+        <translation>Dämpat gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="313"/>
         <source>Dark Yellowish Pink</source>
-        <translation>Mörk gulaktigt rosa</translation>
+        <translation>Mörkt gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="314"/>
@@ -1325,7 +1325,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="315"/>
         <source>Grayish Yellowish Pink</source>
-        <translation>Grågulaktigt rosa</translation>
+        <translation>Gråaktigt gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="316"/>
@@ -1335,42 +1335,42 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="317"/>
         <source>Vivid Reddish Orange</source>
-        <translation>Intensiv rödaktigt orange</translation>
+        <translation>Intensivt rödaktigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="318"/>
         <source>Strong Reddish Orange</source>
-        <translation>Stark rödaktigt orange</translation>
+        <translation>Kraftigt rödaktigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="319"/>
         <source>Deep Reddish Orange</source>
-        <translation>Djup rödaktigt orange</translation>
+        <translation>Djupt rödaktigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="320"/>
         <source>Moderate Reddish Orange</source>
-        <translation>Måttlig rödaktigt orange</translation>
+        <translation>Dämpat rödaktigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="321"/>
         <source>Dark Reddish Orange</source>
-        <translation>Mörk rödaktigt orange</translation>
+        <translation>Mörkt rödaktigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="322"/>
         <source>Grayish Reddish Orange</source>
-        <translation>Grårödaktigt orange</translation>
+        <translation>Gråaktigt rödaktigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="323"/>
         <source>Strong Reddish Brown</source>
-        <translation>Stark rödaktigt brun</translation>
+        <translation>Kraftigt rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="324"/>
         <source>Deep Reddish Brown</source>
-        <translation>Djup rödaktigt brun</translation>
+        <translation>Djupt rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="325"/>
@@ -1380,7 +1380,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="326"/>
         <source>Moderate Reddish Brown</source>
-        <translation>Måttlig rödaktigt brun</translation>
+        <translation>Dämpat rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="327"/>
@@ -1390,22 +1390,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="328"/>
         <source>Light Grayish Reddish Brown</source>
-        <translation>Ljus grårödaktigt brun</translation>
+        <translation>Ljust gråaktigt rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="329"/>
         <source>Grayish Reddish Brown</source>
-        <translation>Grårödaktigt brun</translation>
+        <translation>Gråaktigt rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="330"/>
         <source>Dark Grayish Reddish Brown</source>
-        <translation>Mörk grårödaktigt brun</translation>
+        <translation>Mörkt gråaktigt rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="331"/>
         <source>Vivid Orange</source>
-        <translation>Intensiv orange</translation>
+        <translation>Intensivt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="332"/>
@@ -1415,12 +1415,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="333"/>
         <source>Strong Orange</source>
-        <translation>Stark orange</translation>
+        <translation>Kraftigt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="334"/>
         <source>Deep Orange</source>
-        <translation>Djup orange</translation>
+        <translation>Djupt orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="335"/>
@@ -1430,7 +1430,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="336"/>
         <source>Moderate Orange</source>
-        <translation>Måttlig orange</translation>
+        <translation>Dämpat orange</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="337"/>
@@ -1440,12 +1440,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="338"/>
         <source>Strong Brown</source>
-        <translation>Stark brun</translation>
+        <translation>Kraftigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="339"/>
         <source>Deep Brown</source>
-        <translation>Djup brun</translation>
+        <translation>Djupt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="340"/>
@@ -1455,47 +1455,47 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="341"/>
         <source>Moderate Brown</source>
-        <translation>Måttlig brun</translation>
+        <translation>Dämpat brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="342"/>
         <source>Dark Brown</source>
-        <translation>Mörk brun</translation>
+        <translation>Mörkbrun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="343"/>
         <source>Light Grayish Brown</source>
-        <translation>Ljus gråaktigt brun</translation>
+        <translation>Ljust gråaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="344"/>
         <source>Grayish Brown</source>
-        <translation>Gråaktig brun</translation>
+        <translation>Gråaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="345"/>
         <source>Dark Grayish Brown</source>
-        <translation>Mörk gråaktigt brun</translation>
+        <translation>Mörkt gråaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="346"/>
         <source>Light Brownish Gray</source>
-        <translation>Ljus brunaktigt grå</translation>
+        <translation>Ljust brunaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="347"/>
         <source>Brownish Gray</source>
-        <translation>Brunaktig grå</translation>
+        <translation>Brunaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="348"/>
         <source>Brownish Black</source>
-        <translation>Brunaktig svart</translation>
+        <translation>Brunaktigt svart</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="349"/>
         <source>Vivid Orange Yellow</source>
-        <translation>Intensiv orangegul</translation>
+        <translation>Intensivt orangegul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="350"/>
@@ -1505,12 +1505,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="351"/>
         <source>Strong Orange Yellow</source>
-        <translation>Stark orangegul</translation>
+        <translation>Kraftigt orangegul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="352"/>
         <source>Deep Orange Yellow</source>
-        <translation>Djup orangegul</translation>
+        <translation>Djupt orangegul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="353"/>
@@ -1520,7 +1520,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="354"/>
         <source>Moderate Orange Yellow</source>
-        <translation>Måttlig orangegul</translation>
+        <translation>Dämpat orangegul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="355"/>
@@ -1535,12 +1535,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="357"/>
         <source>Strong Yellowish Brown</source>
-        <translation>Stark gulaktigt brun</translation>
+        <translation>Kraftigt gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="358"/>
         <source>Deep Yellowish Brown</source>
-        <translation>Djup gulaktigt brun</translation>
+        <translation>Djupt gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="359"/>
@@ -1550,47 +1550,47 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="360"/>
         <source>Moderate Yellowish Brown</source>
-        <translation>Måttlig gulaktigt brun</translation>
+        <translation>Dämpat gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="361"/>
         <source>Dark Yellowish Brown</source>
-        <translation>Mörk gulaktigt brun</translation>
+        <translation>Mörkt gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="362"/>
         <source>Light Grayish Yellowish Brown</source>
-        <translation>Ljus grågulaktigt brun</translation>
+        <translation>Ljust gråaktigt gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="363"/>
         <source>Grayish Yellowish Brown</source>
-        <translation>Grågulaktigt brun</translation>
+        <translation>Gråaktigt gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="364"/>
         <source>Dark Grayish Yellowish Brown</source>
-        <translation>Mörk grågulaktigt brun</translation>
+        <translation>Mörkt gråaktigt gulaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="365"/>
         <source>Vivid Yellow</source>
-        <translation>Intensiv gul</translation>
+        <translation>Intensivt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="366"/>
         <source>Brilliant Yellow</source>
-        <translation>Lysande gul</translation>
+        <translation>Klar gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="367"/>
         <source>Strong Yellow</source>
-        <translation>Stark gul</translation>
+        <translation>Kraftigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="368"/>
         <source>Deep Yellow</source>
-        <translation>Djup gul</translation>
+        <translation>Djupt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="369"/>
@@ -1600,7 +1600,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="370"/>
         <source>Moderate Yellow</source>
-        <translation>Måttlig gul</translation>
+        <translation>Dämpat gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="371"/>
@@ -1615,12 +1615,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="373"/>
         <source>Grayish Yellow</source>
-        <translation>Gråaktig gul</translation>
+        <translation>Gråaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="374"/>
         <source>Dark Grayish Yellow</source>
-        <translation>Mörk gråaktigt gul</translation>
+        <translation>Mörkt gråaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="375"/>
@@ -1640,7 +1640,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="378"/>
         <source>Moderate Olive Brown</source>
-        <translation>Måttlig olivbrun</translation>
+        <translation>Dämpat olivbrun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="379"/>
@@ -1650,7 +1650,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="380"/>
         <source>Vivid Greenish Yellow</source>
-        <translation>Intensiv grönaktigt gul</translation>
+        <translation>Intensivt grönaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="381"/>
@@ -1660,12 +1660,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="382"/>
         <source>Strong Greenish Yellow</source>
-        <translation>Stark grönaktigt gul</translation>
+        <translation>Kraftigt grönaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="383"/>
         <source>Deep Greenish Yellow</source>
-        <translation>Djup grönaktigt gul</translation>
+        <translation>Djupt grönaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="384"/>
@@ -1675,12 +1675,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="385"/>
         <source>Moderate Greenish Yellow</source>
-        <translation>Måttlig grönaktigt gul</translation>
+        <translation>Dämpat grönaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="386"/>
         <source>Dark Greenish Yellow</source>
-        <translation>Mörk grönaktigt gul</translation>
+        <translation>Mörkt grönaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="387"/>
@@ -1690,7 +1690,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="388"/>
         <source>Grayish Greenish Yellow</source>
-        <translation>Grågrönaktig gul</translation>
+        <translation>Gråaktigt grönaktigt gul</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="389"/>
@@ -1700,7 +1700,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="390"/>
         <source>Moderate Olive</source>
-        <translation>Måttlig oliv</translation>
+        <translation>Dämpat olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="391"/>
@@ -1710,17 +1710,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="392"/>
         <source>Light Grayish Olive</source>
-        <translation>Ljus gråaktig oliv</translation>
+        <translation>Ljusgrådaskig oliv</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="393"/>
         <source>Grayish Olive</source>
-        <translation>Gråaktig oliv</translation>
+        <translation>Grådaskig oliv</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="394"/>
         <source>Dark Grayish Olive</source>
-        <translation>Mörk gråaktig oliv</translation>
+        <translation>Mörkt grådaskig oliv</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="395"/>
@@ -1740,7 +1740,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="398"/>
         <source>Vivid Yellow Green</source>
-        <translation>Intensiv gulgrön</translation>
+        <translation>Intensivt gulgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="399"/>
@@ -1750,12 +1750,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="400"/>
         <source>Strong Yellow Green</source>
-        <translation>Stark gulgrön</translation>
+        <translation>Kraftigt gulgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="401"/>
         <source>Deep Yellow Green</source>
-        <translation>Djup gulgrön</translation>
+        <translation>Djupt gulgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="402"/>
@@ -1765,7 +1765,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="403"/>
         <source>Moderate Yellow Green</source>
-        <translation>Måttlig gulgrön</translation>
+        <translation>Dämpat gulgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="404"/>
@@ -1775,22 +1775,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="405"/>
         <source>Grayish Yellow Green</source>
-        <translation>Gråaktig gulgrön</translation>
+        <translation>Grådaskig gulgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="406"/>
         <source>Strong Olive Green</source>
-        <translation>Stark olivgrön</translation>
+        <translation>Kraftigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="407"/>
         <source>Deep Olive Green</source>
-        <translation>Djup olivgrön</translation>
+        <translation>Djupt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="408"/>
         <source>Moderate Olive Green</source>
-        <translation>Måttlig olivgrön</translation>
+        <translation>Dämpat olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="409"/>
@@ -1800,17 +1800,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="410"/>
         <source>Grayish Olive Green</source>
-        <translation>Gråaktig olivgrön</translation>
+        <translation>Grådaskig olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="411"/>
         <source>Dark Grayish Olive Green</source>
-        <translation>Mörk gråaktigt olivgrön</translation>
+        <translation>Mörkt grådaskig olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="412"/>
         <source>Vivid Yellowish Green</source>
-        <translation>Intensiv gulaktigt grön</translation>
+        <translation>Intensivt gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="413"/>
@@ -1820,17 +1820,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="414"/>
         <source>Strong Yellowish Green</source>
-        <translation>Stark gulaktigt grön</translation>
+        <translation>Kraftigt gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="415"/>
         <source>Deep Yellowish Green</source>
-        <translation>Djup gulaktigt grön</translation>
+        <translation>Djupt gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="416"/>
         <source>Very Deep Yellowish Green</source>
-        <translation>Mycket djup gulaktigt grön</translation>
+        <translation>Mycket djupt gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="417"/>
@@ -1845,22 +1845,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="419"/>
         <source>Moderate Yellowish Green</source>
-        <translation>Måttlig gulaktigt grön</translation>
+        <translation>Dämpat gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="420"/>
         <source>Dark Yellowish Green</source>
-        <translation>Mörk gulaktigt grön</translation>
+        <translation>Mörkt gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="421"/>
         <source>Very Dark Yellowish Green</source>
-        <translation>Mycket mörk gulaktigt grön</translation>
+        <translation>Mycket mörkt gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="422"/>
         <source>Vivid Green</source>
-        <translation>Intensiv grön</translation>
+        <translation>Intensivt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="423"/>
@@ -1870,12 +1870,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="424"/>
         <source>Strong Green</source>
-        <translation>Stark grön</translation>
+        <translation>Kraftigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="425"/>
         <source>Deep Green</source>
-        <translation>Djup grön</translation>
+        <translation>Djupt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="426"/>
@@ -1890,7 +1890,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="428"/>
         <source>Moderate Green</source>
-        <translation>Måttlig grön</translation>
+        <translation>Dämpat grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="429"/>
@@ -1900,17 +1900,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="430"/>
         <source>Very Dark Green</source>
-        <translation>Mycket mörk grön</translation>
+        <translation>Mycket mörkgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="431"/>
         <source>Very Pale Green</source>
-        <translation>Mycket blek grön</translation>
+        <translation>Mycket blekgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="432"/>
         <source>Pale Green</source>
-        <translation>Blek grön</translation>
+        <translation>Blekgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="433"/>
@@ -1920,17 +1920,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="434"/>
         <source>Dark Grayish Green</source>
-        <translation>Mörk gråaktigt grön</translation>
+        <translation>Mörkt gråaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="435"/>
         <source>Blackish Green</source>
-        <translation>Svartaktig grön</translation>
+        <translation>Nästan svart grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="436"/>
         <source>Greenish White</source>
-        <translation>Grönaktig vit</translation>
+        <translation>Grönaktigt vit</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="437"/>
@@ -1940,22 +1940,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="438"/>
         <source>Greenish Gray</source>
-        <translation>Grönaktig grå</translation>
+        <translation>Grönaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="439"/>
         <source>Dark Greenish Gray</source>
-        <translation>Mörk grönaktigt grå</translation>
+        <translation>Mörkt grönaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="440"/>
         <source>Greenish Black</source>
-        <translation>Grönaktig svart</translation>
+        <translation>Grönaktigt svart</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="441"/>
         <source>Vivid Bluish Green</source>
-        <translation>Intensiv blåaktigt grön</translation>
+        <translation>Intensivt blåaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="442"/>
@@ -1965,12 +1965,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="443"/>
         <source>Strong Bluish Green</source>
-        <translation>Stark blåaktigt grön</translation>
+        <translation>Kraftigt blåaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="444"/>
         <source>Deep Bluish Green</source>
-        <translation>Djup blåaktigt grön</translation>
+        <translation>Djupt blåaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="445"/>
@@ -1985,12 +1985,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="447"/>
         <source>Moderate Bluish Green</source>
-        <translation>Måttlig blåaktigt grön</translation>
+        <translation>Dämpat blåaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="448"/>
         <source>Dark Bluish Green</source>
-        <translation>Mörk blåaktigt grön</translation>
+        <translation>Mörkt blåaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="449"/>
@@ -2000,7 +2000,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="450"/>
         <source>Vivid Greenish Blue</source>
-        <translation>Intensiv grönaktigt blå</translation>
+        <translation>Intensivt grönaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="451"/>
@@ -2010,12 +2010,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="452"/>
         <source>Strong Greenish Blue</source>
-        <translation>Stark grönaktigt blå</translation>
+        <translation>Kraftigt grönaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="453"/>
         <source>Deep Greenish Blue</source>
-        <translation>Djup grönaktigt blå</translation>
+        <translation>Djupt grönaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="454"/>
@@ -2030,22 +2030,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="456"/>
         <source>Moderate Greenish Blue</source>
-        <translation>Måttlig grönaktigt blå</translation>
+        <translation>Dämpat grönaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="457"/>
         <source>Dark Greenish Blue</source>
-        <translation>Mörk grönaktigt blå</translation>
+        <translation>Mörkt grönaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="458"/>
         <source>Very Dark Greenish Blue</source>
-        <translation>Mycket mörk grönaktigt blå</translation>
+        <translation>Mycket mörkt grönaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="459"/>
         <source>Vivid Blue</source>
-        <translation>Intensiv blå</translation>
+        <translation>Intensivt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="460"/>
@@ -2055,17 +2055,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="461"/>
         <source>Strong Blue</source>
-        <translation>Stark blå</translation>
+        <translation>Kraftigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="462"/>
         <source>Deep Blue</source>
-        <translation>Djup blå</translation>
+        <translation>Djupt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="463"/>
         <source>Very Light Blue</source>
-        <translation>Mycket ljust blå</translation>
+        <translation>Mycket ljusblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="464"/>
@@ -2075,7 +2075,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="465"/>
         <source>Moderate Blue</source>
-        <translation>Måttlig blå</translation>
+        <translation>Dämpat blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="466"/>
@@ -2085,12 +2085,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="467"/>
         <source>Very Pale Blue</source>
-        <translation>Mycket blek blå</translation>
+        <translation>Mycket blekblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="468"/>
         <source>Pale Blue</source>
-        <translation>Blek blå</translation>
+        <translation>Blekblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="469"/>
@@ -2100,17 +2100,17 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="470"/>
         <source>Dark Grayish Blue</source>
-        <translation>Mörk gråaktigt blå</translation>
+        <translation>Mörkt gråaktigt blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="471"/>
         <source>Blackish Blue</source>
-        <translation>Svartaktig blå</translation>
+        <translation>Nästan svart blå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="472"/>
         <source>Bluish White</source>
-        <translation>Blåaktig vit</translation>
+        <translation>Blåaktigt vit</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="473"/>
@@ -2120,22 +2120,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="474"/>
         <source>Bluish Gray</source>
-        <translation>Blåaktig grå</translation>
+        <translation>Blåaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="475"/>
         <source>Dark Bluish Gray</source>
-        <translation>Mörk blåaktigt grå</translation>
+        <translation>Mörkt blåaktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="476"/>
         <source>Bluish Black</source>
-        <translation>Blåaktig svart</translation>
+        <translation>Blåaktigt svart</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="477"/>
         <source>Vivid Purplish Blue</source>
-        <translation>Intensiv purpuraktigt blå</translation>
+        <translation>Intensivt purpurblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="478"/>
@@ -2145,12 +2145,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="479"/>
         <source>Strong Purplish Blue</source>
-        <translation>Stark purpuraktigt blå</translation>
+        <translation>Kraftigt purpurblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="480"/>
         <source>Deep Purplish Blue</source>
-        <translation>Djup purpuraktigt blå</translation>
+        <translation>Djupt purpurblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="481"/>
@@ -2165,12 +2165,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="483"/>
         <source>Moderate Purplish Blue</source>
-        <translation>Måttlig purpuraktigt blå</translation>
+        <translation>Dämpat purpurblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="484"/>
         <source>Dark Purplish Blue</source>
-        <translation>Mörk purpuraktigt blå</translation>
+        <translation>Mörk purpurblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="485"/>
@@ -2185,27 +2185,27 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="487"/>
         <source>Grayish Purplish Blue</source>
-        <translation>Gråaktig purpuraktigt blå</translation>
+        <translation>Gråaktigt purpurblå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="488"/>
         <source>Vivid Violet</source>
-        <translation>Intensiv lila</translation>
+        <translation>Intensivt violett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="489"/>
         <source>Brilliant Violet</source>
-        <translation>Lysande lila</translation>
+        <translation>Lysande violett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="490"/>
         <source>Strong Violet</source>
-        <translation>Stark lila</translation>
+        <translation>Kraftigt violett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="491"/>
         <source>Deep Violet</source>
-        <translation>Djup lila</translation>
+        <translation>Djupt violett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="492"/>
@@ -2220,32 +2220,32 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="494"/>
         <source>Moderate Violet</source>
-        <translation>Måttlig lila</translation>
+        <translation>Dämpat violett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="495"/>
         <source>Dark Violet</source>
-        <translation>Mörklila</translation>
+        <translation>Mörkviolett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="496"/>
         <source>Very Pale Violet</source>
-        <translation>Mycket blek lila</translation>
+        <translation>Mycket blekviolett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="497"/>
         <source>Pale Violet</source>
-        <translation>Blek lila</translation>
+        <translation>Blekviolett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="498"/>
         <source>Grayish Violet</source>
-        <translation>Gråaktig lila</translation>
+        <translation>Gråaktigt violett</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="499"/>
         <source>Vivid Purple</source>
-        <translation>Intensiv purpur</translation>
+        <translation>Intensivt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="500"/>
@@ -2255,12 +2255,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="501"/>
         <source>Strong Purple</source>
-        <translation>Stark purpur</translation>
+        <translation>Kraftigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="502"/>
         <source>Deep Purple</source>
-        <translation>Djup purpur</translation>
+        <translation>Djupt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="503"/>
@@ -2280,7 +2280,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="506"/>
         <source>Moderate Purple</source>
-        <translation>Måttlig purpur</translation>
+        <translation>Dämpat purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="507"/>
@@ -2300,27 +2300,27 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="510"/>
         <source>Pale Purple</source>
-        <translation>Blek purpur</translation>
+        <translation>Blekpurpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="511"/>
         <source>Grayish Purple</source>
-        <translation>Gråaktig purpur</translation>
+        <translation>Grådaskig purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="512"/>
         <source>Dark Grayish Purple</source>
-        <translation>Mörk gråaktigt purpur</translation>
+        <translation>Mörkt grådaskig purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="513"/>
         <source>Blackish Purple</source>
-        <translation>Svartaktig purpur</translation>
+        <translation>Nästan svart purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="514"/>
         <source>Purplish White</source>
-        <translation>Purpuraktig vit</translation>
+        <translation>Purpuraktigt vit</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="515"/>
@@ -2330,37 +2330,37 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="516"/>
         <source>Purplish Gray</source>
-        <translation>Purpuraktig grå</translation>
+        <translation>Purpuraktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="517"/>
         <source>Dark Purplish Gray</source>
-        <translation>Mörk purpuraktigt grå</translation>
+        <translation>Mörkt purpuraktigt grå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="518"/>
         <source>Purplish Black</source>
-        <translation>Purpuraktig svart</translation>
+        <translation>Purpuraktigt svart</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="519"/>
         <source>Vivid Reddish Purple</source>
-        <translation>Intensiv rödaktig purpur</translation>
+        <translation>Intensivt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="520"/>
         <source>Strong Reddish Purple</source>
-        <translation>Stark rödaktig purpur</translation>
+        <translation>Kraftigt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="521"/>
         <source>Deep Reddish Purple</source>
-        <translation>Djup rödaktig purpur</translation>
+        <translation>Djupt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="522"/>
         <source>Very Deep Reddish Purple</source>
-        <translation>Mycket djup rödaktig purpur</translation>
+        <translation>Mycket djupt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="523"/>
@@ -2370,42 +2370,42 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="524"/>
         <source>Moderate Reddish Purple</source>
-        <translation>Måttlig rödaktig purpur</translation>
+        <translation>Dämpat rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="525"/>
         <source>Dark Reddish Purple</source>
-        <translation>Mörk rödaktig purpur</translation>
+        <translation>Mörkt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="526"/>
         <source>Very Dark Reddish Purple</source>
-        <translation>Mycket mörk rödaktig purpur</translation>
+        <translation>Mycket mörkt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="527"/>
         <source>Pale Reddish Purple</source>
-        <translation>Blek rödaktig purpur</translation>
+        <translation>Blekt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="528"/>
         <source>Grayish Reddish Purple</source>
-        <translation>Gråaktigt rödaktig purpur</translation>
+        <translation>Gråaktigt rödaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="529"/>
         <source>Brilliant Purplish Pink</source>
-        <translation>Intensiv purpuraktigt rosa</translation>
+        <translation>Lysande purpuraktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="530"/>
         <source>Strong Purplish Pink</source>
-        <translation>Stark purpuraktigt rosa</translation>
+        <translation>Kraftigt purpurrosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="531"/>
         <source>Deep Purplish Pink</source>
-        <translation>Djup purpuraktigt rosa</translation>
+        <translation>Djupt purpurrosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="532"/>
@@ -2415,12 +2415,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="533"/>
         <source>Moderate Purplish Pink</source>
-        <translation>Måttlig purpuraktigt rosa</translation>
+        <translation>Dämpat purpurrosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="534"/>
         <source>Dark Purplish Pink</source>
-        <translation>Mörk purpuraktigt rosa</translation>
+        <translation>Mörkt purpurrosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="535"/>
@@ -2430,52 +2430,52 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="536"/>
         <source>Grayish Purplish Pink</source>
-        <translation>Gråaktig purpuraktigt rosa</translation>
+        <translation>Gråaktigt purpurrosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="537"/>
         <source>Vivid Purplish Red</source>
-        <translation>Intensiv purpuraktigt röd</translation>
+        <translation>Intensivt purpuraktigt röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="538"/>
         <source>Strong Purplish Red</source>
-        <translation>Stark purpuraktigt röd</translation>
+        <translation>Kraftigt purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="539"/>
         <source>Deep Purplish Red</source>
-        <translation>Djup purpuraktigt röd</translation>
+        <translation>Djupt purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="540"/>
         <source>Very Deep Purplish Red</source>
-        <translation>Mycket djup purpuraktigt röd</translation>
+        <translation>Mycket djupt purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="541"/>
         <source>Moderate Purplish Red</source>
-        <translation>Måttlig purpuraktigt röd</translation>
+        <translation>Dämpat purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="542"/>
         <source>Dark Purplish Red</source>
-        <translation>Mörk purpuraktigt röd</translation>
+        <translation>Mörk purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="543"/>
         <source>Very Dark Purplish Red</source>
-        <translation>Mycket mörk purpuraktigt röd</translation>
+        <translation>Mycket mörk purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="544"/>
         <source>Light Grayish Purplish Red</source>
-        <translation>Ljus gråaktig purpuraktigt röd</translation>
+        <translation>Ljust gråaktigt purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="545"/>
         <source>Grayish Purplish Red</source>
-        <translation>Gråaktig purpuraktigt röd</translation>
+        <translation>Gråaktigt purpurröd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="546"/>
@@ -2490,7 +2490,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="548"/>
         <source>Medium Gray</source>
-        <translation>Medium grå</translation>
+        <translation>Mellangrå</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="549"/>
@@ -2566,7 +2566,7 @@
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="34"/>
         <source>Path to the input pencil file.</source>
-        <translation>Sökväg till pencil-filen.</translation>
+        <translation>Sökväg till indatafilen för Pencil2D.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="37"/>
@@ -2620,7 +2620,7 @@
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="71"/>
         <source>The last frame you want to include in the exported movie. Can also be last or last-sound to automatically use the last frame containing animation or sound, respectively</source>
-        <translation>Den sista bildruta du vill inkludera i den exporterade filmen.Kan också vara sista ljud för att automatiskt använda den sista bildruta som innehåller animering respektive ljud.</translation>
+        <translation>Den sista bildruta du vill inkludera i den exporterade filmen. Du kan också ange last eller last-sound för att automatiskt välja den sista bildrutan som innehåller animering respektive ljud</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="78"/>
@@ -2630,17 +2630,17 @@
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="105"/>
         <source>Warning: width value %1 is not an integer, ignoring.</source>
-        <translation>Varning: Breddvärdet %1 är inget heltal och ignoreras därför.</translation>
+        <translation>Varning: Breddvärdet %1 är inte ett heltal och ignoreras.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="116"/>
         <source>Warning: height value %1 is not an integer, ignoring.</source>
-        <translation>Varning: Höjdvärdet %1 är inget heltal och ignoreras därför.</translation>
+        <translation>Varning: Höjdvärdet %1 är inte ett heltal och ignoreras.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="127"/>
         <source>Warning: start value %1 is not an integer, ignoring.</source>
-        <translation>Varning: Startvärdet %1 är inget heltal och ignoreras därför.</translation>
+        <translation>Varning: Startvärdet %1 är inte ett heltal och ignoreras.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="132"/>
@@ -2650,7 +2650,7 @@
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="153"/>
         <source>Warning: end value %1 is not an integer, last or last-sound, ignoring.</source>
-        <translation>Varning: Slutvärdet %1 är inget heltal, sista rutan eller sista ljud och ignoreras därför.</translation>
+        <translation>Varning: Slutvärdet %1 är varken ett heltal, last eller last-sound och ignoreras.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="159"/>
@@ -2715,17 +2715,17 @@
     <message>
         <location filename="../core_lib/src/interface/editor.cpp" line="475"/>
         <source>The file you have selected is a directory, so we are unable to open it. If you are are trying to open a project that uses the old structure, please open the file ending with .pcl, not the data folder.</source>
-        <translation>Filen du har valt är en mapp, så vi kan inte öppna den. Om du försöker öppna ett projekt som använder den gamla strukturen, skall du öppna .pcl-filen, inte datamappen.</translation>
+        <translation>Filen du har valt är en mapp, så den kan inte öppnas. Om du försöker öppna ett projekt med den gamla strukturen ska du öppna filen som slutar på .pcl, inte datamappen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/interface/editor.cpp" line="484"/>
         <source>The file you have selected does not exist, so we are unable to open it. Please make sure that you&apos;ve entered the correct path and that the file is accessible and try again.</source>
-        <translation>Den här filen finns inte, så vi kan inte öppna den. Tillse att sökvägen är korrekt och att filen är tillgänglig, försök sedan igen.</translation>
+        <translation>Filen du har valt finns inte, så den kan inte öppnas. Kontrollera att sökvägen är korrekt och att filen är tillgänglig. Försök sedan igen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/interface/editor.cpp" line="493"/>
         <source>This program does not have permission to read the file you have selected. Please check that you have read permissions for this file and try again.</source>
-        <translation>Detta program har inte behörighet att läsa den valda filen. Tillse att du har läsbehörighet för filen och försök igen.</translation>
+        <translation>Programmet saknar behörighet att läsa filen. Kontrollera att du har läsbehörighet och försök igen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/interface/editor.cpp" line="525"/>
@@ -2802,7 +2802,7 @@
     <message>
         <location filename="../app/ui/errordialog.ui" line="20"/>
         <source>Dialog</source>
-        <translation>Dialog</translation>
+        <translation>Dialogruta</translation>
     </message>
     <message>
         <location filename="../app/ui/errordialog.ui" line="55"/>
@@ -2893,7 +2893,7 @@
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="154"/>
         <source>The last frame you want to include in the exported movie</source>
-        <translation>Den sista bildruta du vill inkludera i den exporterade filmen</translation>
+        <translation>Den sista bildrutan du vill ta med i den exporterade filmen</translation>
     </message>
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="157"/>
@@ -2903,7 +2903,7 @@
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="182"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;End frame is set to last paintable keyframe (Useful when you only want to export to the last animated frame)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slutrutan är inställd på den sista nyckelbildruta som går att måla på. Det är användbart om du bara vill exportera fram till den sista animerade bildrutan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slutrutan är den sista nyckelbildruta som går att måla på. Använd detta om du bara vill exportera till den sista animerade bildrutan&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="188"/>
@@ -2913,7 +2913,7 @@
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="220"/>
         <source>The first frame you want to include in the exported movie</source>
-        <translation>Den första bildruta du vill inkludera i den exporterade filmen</translation>
+        <translation>Den första bildrutan du vill ta med i den exporterade filmen</translation>
     </message>
     <message>
         <location filename="../app/ui/exportimageoptions.ui" line="223"/>
@@ -2959,7 +2959,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="66"/>
         <source>The MP4 format does not support odd width. Please specify an even width or use a different file format.</source>
-        <translation>MP4-formatet stöder inte udda bredd. Ange en jämn bredd eller använd ett annat filformat.</translation>
+        <translation>MP4-formatet stöder inte udda bredd. Ange ett jämnt breddvärde eller välj ett annat filformat.</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="98"/>
@@ -2969,7 +2969,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="105"/>
         <source>The MP4 format does not support odd height. Please specify an even height or use a different file format.</source>
-        <translation>MP4-formatet stöder inte udda höjd. Ange en jämn höjd eller använd ett annat filformat.</translation>
+        <translation>MP4-formatet stöder inte udda höjd. Ange ett jämnt höjdvärde eller välj ett annat filformat.</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="128"/>
@@ -2979,7 +2979,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="174"/>
         <source>The last frame you want to include in the exported movie</source>
-        <translation>Den sista bildruta du vill inkludera i den exporterade filmen</translation>
+        <translation>Den sista bildrutan du vill ta med i den exporterade filmen</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="177"/>
@@ -2989,7 +2989,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="196"/>
         <source>The first frame you want to include in the exported movie</source>
-        <translation>Den första bildruta du vill inkludera i den exporterade filmen</translation>
+        <translation>Den första bildrutan du vill ta med i den exporterade filmen</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="199"/>
@@ -2999,7 +2999,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="224"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;End frame is set to last paintable keyframe (Useful when you only want to export to the last animated frame)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slutrutan är satt till sista färgbara nyckelbildruta (Användbart när du bara vill exportera till den sista animerade bildrutan)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slutrutan är den sista nyckelbildruta som går att måla på. Använd detta om du bara vill exportera till den sista animerade bildrutan&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="230"/>
@@ -3014,7 +3014,7 @@
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="256"/>
         <source>Loop</source>
-        <translation>Upprepa</translation>
+        <translation>Upprepning</translation>
     </message>
     <message>
         <location filename="../app/ui/exportmovieoptions.ui" line="269"/>
@@ -3194,7 +3194,7 @@
         <location filename="../core_lib/src/structure/filemanager.cpp" line="273"/>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="280"/>
         <source>Invalid Save Path</source>
-        <translation>Ogiltig sökväg för sparande</translation>
+        <translation>Ogiltig sökväg för att spara filen</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="251"/>
@@ -3204,23 +3204,23 @@
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="266"/>
         <source>The path (&quot;%1&quot;) points to a directory.</source>
-        <translation>Sökvägen (%1) pekar mot en mapp.</translation>
+        <translation>Sökvägen (”%1”) pekar på en mapp.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="274"/>
         <source>The directory (&quot;%1&quot;) does not exist.</source>
-        <translation>Mappen (%1) finns inte.</translation>
+        <translation>Mappen (”%1”) finns inte.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="281"/>
         <source>The path (&quot;%1&quot;) is not writable.</source>
-        <translation>Sökvägen (%1) är inte skrivbar.</translation>
+        <translation>Sökvägen (”%1”) är inte skrivbar.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="319"/>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="328"/>
         <source>Cannot Create Data Directory</source>
-        <translation>Kan inte skapa datakatalog</translation>
+        <translation>Det går inte att skapa datakatalogen</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="320"/>
@@ -3230,7 +3230,7 @@
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="329"/>
         <source>&quot;%1&quot; is a file. Please delete the file and try again.</source>
-        <translation>&quot;%1&quot; är en fil. Ta bort filen och försök igen.</translation>
+        <translation>”%1” är en fil. Ta bort filen och försök igen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="358"/>
@@ -3246,7 +3246,7 @@
         <location filename="../core_lib/src/structure/filemanager.cpp" line="357"/>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="385"/>
         <source>Internal Error</source>
-        <translation>Intern fel</translation>
+        <translation>Internt fel</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="369"/>
@@ -3267,12 +3267,12 @@
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="569"/>
         <source>No permission to read the file. Please check you have read permissions for this file and try again.</source>
-        <translation>Du har inte behörighet att läsa filen. Kontrollera att du har läsbehörighet för filen och försök igen.</translation>
+        <translation>Du har inte behörighet att läsa filen. Kontrollera att du har läsbehörighet och försök igen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="575"/>
         <source>There was an error processing your file. This usually means that your project has been at least partially corrupted. Try again with a newer version of Pencil2D, or try to use a backup file if you have one. If you contact us through one of our official channels we may be able to help you.For reporting issues, the best places to reach us are:</source>
-        <translation>Ett fel uppstod när filen bearbetades. Det betyder vanligen att projektet är åtminstone delvis skadat. Försök igen med en nyare version av Pencil2D eller använd en säkerhetskopia om du har en. Om du kontaktar oss via någon av våra officiella kanaler kan vi kanske hjälpa till. För felrapportering når du oss bäst här:</translation>
+        <translation>Ett fel uppstod när filen bearbetades. Det betyder oftast att projektet är skadat, åtminstone delvis. Försök igen med en nyare version av Pencil2D eller använd en säkerhetskopia. Om du kontaktar oss via någon av våra officiella kanaler kan vi kanske hjälpa dig. Rapportera helst fel här:</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="1076"/>
@@ -3311,7 +3311,7 @@
     <message>
         <location filename="../app/ui/filespage.ui" line="38"/>
         <source>-</source>
-        <translation>-</translation>
+        <translation>−</translation>
     </message>
     <message>
         <location filename="../app/ui/filespage.ui" line="45"/>
@@ -3359,7 +3359,7 @@
         <location filename="../app/ui/filespage.ui" line="113"/>
         <source>Number of modifications before autosaving:</source>
         <comment>Preference</comment>
-        <translation>Antal ändringar före autospar:</translation>
+        <translation>Antal ändringar före automatisk sparning:</translation>
     </message>
     <message>
         <location filename="../app/src/filespage.cpp" line="98"/>
@@ -3451,22 +3451,22 @@
         <location filename="../app/ui/generalpage.ui" line="227"/>
         <source>Grid</source>
         <comment>groupBox title in Preference</comment>
-        <translation>Stödlinjer</translation>
+        <translation>Rutnät</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="233"/>
         <source>Grid Height</source>
-        <translation>Stödlinjehöjd</translation>
+        <translation>Rutnätshöjd</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="240"/>
         <source>Enable Grid</source>
-        <translation>Aktivera stödlinjer</translation>
+        <translation>Aktivera rutnät</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="285"/>
         <source>Grid Width</source>
-        <translation>Stödlinjebredd</translation>
+        <translation>Rutnätsbredd</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="295"/>
@@ -3476,12 +3476,12 @@
     <message>
         <location filename="../app/ui/generalpage.ui" line="311"/>
         <source>Enable Action Safe area (%)</source>
-        <translation>Aktivera säkert område för handling (%)</translation>
+        <translation>Aktivera säkert åtgärdsområde (%)</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="354"/>
         <source>Enable Title Safe area (%)</source>
-        <translation>Aktivera säkert område för titel (%)</translation>
+        <translation>Aktivera säkert titelområde (%)</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="394"/>
@@ -3522,7 +3522,7 @@
     <message>
         <location filename="../app/ui/generalpage.ui" line="507"/>
         <source>Enable New System (Experimental)</source>
-        <translation>Aktivera nytt system (experimentellt)</translation>
+        <translation>Aktivera det nya systemet (experimentellt)</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="519"/>
@@ -3532,7 +3532,7 @@
     <message>
         <location filename="../app/ui/generalpage.ui" line="522"/>
         <source>Maximum Number of Undo/Redo Steps</source>
-        <translation>Högsta antal steg för Ångra/Gör om</translation>
+        <translation>Högsta antal steg för ångring/omgörning</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="555"/>
@@ -3712,12 +3712,12 @@
     <message>
         <location filename="../app/src/generalpage.cpp" line="231"/>
         <source>The language change will take effect after a restart of Pencil2D</source>
-        <translation>Språkändringen kommer att tillämpas efter omstart av Pencil2D</translation>
+        <translation>Språkändringen börjar gälla när Pencil2D har startats om</translation>
     </message>
     <message>
         <location filename="../app/src/generalpage.cpp" line="369"/>
         <source>Resets your current undo history</source>
-        <translation>Återställer din aktuella ångringshistorik</translation>
+        <translation>Rensar den aktuella ångringshistoriken</translation>
     </message>
     <message>
         <location filename="../app/src/generalpage.cpp" line="370"/>
@@ -3745,7 +3745,7 @@ Vill du ändå prova?</translation>
     <message>
         <location filename="../app/src/generalpage.cpp" line="398"/>
         <source>The undo/redo system will be changed on the next launch of the application</source>
-        <translation>Systemet för Ångra/Gör om ändras nästa gång programmet startas</translation>
+        <translation>Systemet för ångring och omgörning ändras nästa gång programmet startas</translation>
     </message>
 </context>
 <context>
@@ -3802,8 +3802,8 @@ Vill du ändå prova?</translation>
         <location filename="../app/src/importimageseqdialog.cpp" line="80"/>
         <source>Select an image that matches the criteria: MyFile000.png, eg. Joe001.png 
 The importer will search and find images matching the same criteria. You can see the result in the preview box below.</source>
-        <translation>Välj en bild som uppfyller kriterierna: MinFil000.png, t.ex. Kalle001.png
-Importverktyget söker efter och hittar bilder som uppfyller samma kriterier. Du kan se resultatet i förhandsgranskningsrutan nedan.</translation>
+        <translation>Välj en bild som uppfyller kriterierna, till exempel MinFil000.png eller Kalle001.png.
+Importverktyget söker efter bilder med motsvarande filnamnsmönster. Resultatet visas i förhandsgranskningsrutan nedan.</translation>
     </message>
     <message>
         <location filename="../app/src/importimageseqdialog.cpp" line="179"/>
@@ -3851,7 +3851,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/importimageseqoptions.ui" line="38"/>
         <source>Import an image every # frame</source>
-        <translation>Importera en bild varje # bildruta</translation>
+        <translation>Importera en bild var # :e bildruta</translation>
     </message>
 </context>
 <context>
@@ -3920,7 +3920,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/importpositiondialog.ui" line="22"/>
         <source>Import image/s relative to:</source>
-        <translation>Importera bilder i förhållande till:</translation>
+        <translation>Importera bild(er) i förhållande till:</translation>
     </message>
     <message>
         <location filename="../app/src/importpositiondialog.cpp" line="31"/>
@@ -3935,12 +3935,12 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/src/importpositiondialog.cpp" line="33"/>
         <source>Center of camera, current frame</source>
-        <translation>Kamerans mitt, aktuell bildruta</translation>
+        <translation>Kamerans mittpunkt, aktuell bildruta</translation>
     </message>
     <message>
         <location filename="../app/src/importpositiondialog.cpp" line="34"/>
         <source>Center of camera, follow camera</source>
-        <translation>Kamerans mitt, följ kameran</translation>
+        <translation>Kamerans mittpunkt, följ kameran</translation>
     </message>
 </context>
 <context>
@@ -3956,7 +3956,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../core_lib/src/structure/layerbitmap.cpp" line="28"/>
         <source>Bitmap Layer</source>
-        <translation>Bitmaplager</translation>
+        <translation>Bitmappslager</translation>
     </message>
 </context>
 <context>
@@ -3972,7 +3972,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="14"/>
         <source>Layer / Keyframe Opacity</source>
-        <translation>Opacitet för lager/nyckelbildruta</translation>
+        <translation>Lageropacitet/nyckelbildruteopacitet</translation>
     </message>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="22"/>
@@ -4013,7 +4013,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="116"/>
         <source>Fade in / Fade out</source>
-        <translation>Tona in/Tona ut</translation>
+        <translation>Tona in/tona ut</translation>
     </message>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="122"/>
@@ -4043,7 +4043,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="178"/>
         <source>Be aware that opacity changes are made in the rendering, and will not change your artwork.</source>
-        <translation>Observera att ändringar av opaciteten görs vid renderingen och inte påverkar originalarbetet.</translation>
+        <translation>Opacitetsändringarna görs vid återgivningen och påverkar inte originalbilden.</translation>
     </message>
     <message>
         <location filename="../app/src/layeropacitydialog.cpp" line="61"/>
@@ -4122,7 +4122,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="169"/>
         <source>Overlays</source>
-        <translation>Överlagringar</translation>
+        <translation>Överlägg</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="173"/>
@@ -4137,7 +4137,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="226"/>
         <source>Timeline Selection</source>
-        <translation>Tidslinjeurval</translation>
+        <translation>Tidslinjemarkering</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="258"/>
@@ -4230,7 +4230,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="423"/>
         <source>Image Predefined set...</source>
-        <translation>Bildfördefinierad uppsättning...</translation>
+        <translation>Fördefinierad bilduppsättning…</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="432"/>
@@ -4240,7 +4240,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="441"/>
         <source>Redo</source>
-        <translation>Upprepa</translation>
+        <translation>Gör om</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="453"/>
@@ -4288,7 +4288,7 @@ Läs instruktionerna och försök igen</translation>
         <location filename="../app/ui/mainwindow2.ui" line="1149"/>
         <source>Center</source>
         <comment>The middle point of an area</comment>
-        <translation>Centrum</translation>
+        <translation>Mittpunkt</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="1161"/>
@@ -4318,7 +4318,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="1221"/>
         <source>Three Point Perspective</source>
-        <translation>Trepunksperspektiv</translation>
+        <translation>Trepunktsperspektiv</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="1229"/>
@@ -4428,7 +4428,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="582"/>
         <source>Grid</source>
-        <translation>Stödlinjer</translation>
+        <translation>Rutnät</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="594"/>
@@ -4509,7 +4509,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="715"/>
         <source>Smudge</source>
-        <translation>Smeta ut</translation>
+        <translation>Utsmetning</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="724"/>
@@ -4524,12 +4524,12 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="742"/>
         <source>Pencil</source>
-        <translation>Bläckpenna</translation>
+        <translation>Blyertspenna</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="751"/>
         <source>Bucket</source>
-        <translation>Hink</translation>
+        <translation>Fyll</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="760"/>
@@ -4544,7 +4544,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="778"/>
         <source>New Bitmap Layer</source>
-        <translation>Nytt bitmaplager</translation>
+        <translation>Nytt bitmappslager</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="787"/>
@@ -4587,7 +4587,7 @@ Läs instruktionerna och försök igen</translation>
         <location filename="../app/ui/mainwindow2.ui" line="855"/>
         <location filename="../app/ui/mainwindow2.ui" line="858"/>
         <source>Previous KeyFrame</source>
-        <translation>Föregående nyckelruta</translation>
+        <translation>Föregående nyckelbildruta</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="869"/>
@@ -4617,7 +4617,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="894"/>
         <source>Pencil2D Website</source>
-        <translation>Pencil2D webbplats</translation>
+        <translation>Pencil2D-webbplats</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="899"/>
@@ -4652,47 +4652,47 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="927"/>
         <source>Pencil2D Forum</source>
-        <translation>Pencil2D Forum</translation>
+        <translation>Pencil2D-forum</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="932"/>
         <source>Pencil2D Discord</source>
-        <translation>Pencil2D Discord</translation>
+        <translation>Pencil2D Discord-server</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="937"/>
         <source>200%</source>
-        <translation>200%</translation>
+        <translation>200 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="942"/>
         <source>300%</source>
-        <translation>300%</translation>
+        <translation>300 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="947"/>
         <source>400%</source>
-        <translation>400%</translation>
+        <translation>400 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="952"/>
         <source>50%</source>
-        <translation>50%</translation>
+        <translation>50 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="957"/>
         <source>33%</source>
-        <translation>33%</translation>
+        <translation>33 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="962"/>
         <source>25%</source>
-        <translation>25%</translation>
+        <translation>25 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="967"/>
         <source>100%</source>
-        <translation>100%</translation>
+        <translation>100 %</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="972"/>
@@ -4707,7 +4707,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="982"/>
         <source>Peg Bar Alignment</source>
-        <translation>Justering av pegbar</translation>
+        <translation>Justering av stiftlist</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="1020"/>
@@ -4807,7 +4807,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="173"/>
         <source>color palette:&lt;br&gt;use &lt;b&gt;(C)&lt;/b&gt;&lt;br&gt;toggle at cursor</source>
-        <translation>färgpalett:&lt;br&gt;Använd &lt;b&gt;(C)&lt;/b&gt;&lt;br&gt;växla vid markör</translation>
+        <translation>Färgpalett:&lt;br&gt;Använd &lt;b&gt;(C)&lt;/b&gt; för att&lt;br&gt;växla visning vid pekaren</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="177"/>
@@ -4817,7 +4817,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="498"/>
         <source>Open Recent</source>
-        <translation>Öppna tidigare</translation>
+        <translation>Öppna senaste</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="539"/>
@@ -4850,7 +4850,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="787"/>
         <source>This program does not currently have permission to write to the file you have selected. Please make sure you have write permission for this file before attempting to save it. Alternatively, you can use the Save As... menu option to save to a writable location.</source>
-        <translation>Detta program har inte behörighet att läsa den valda filen. Tillse att du har skrivbehörighet för filen innan du försöker spara den. Alternativt kan du använda &quot;Spara som...&quot; för att spara på en skrivbar plats.</translation>
+        <translation>Programmet saknar behörighet att skriva till filen du har valt. Kontrollera att du har skrivbehörighet innan du försöker spara. Du kan också välja Spara som… och spara filen på en plats där du har skrivbehörighet.</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="798"/>
@@ -4861,8 +4861,8 @@ Läs instruktionerna och försök igen</translation>
         <location filename="../app/src/mainwindow2.cpp" line="888"/>
         <source>This animation has been modified.
  Do you want to save your changes?</source>
-        <translation>Denna animation har ändrats.
-Vill du spara dina ändringar?</translation>
+        <translation>Animeringen har ändrats.
+Vill du spara ändringarna?</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="911"/>
@@ -4873,7 +4873,7 @@ Vill du spara dina ändringar?</translation>
         <location filename="../app/src/mainwindow2.cpp" line="912"/>
         <source>The animation is not saved yet.
  Do you want to save now?</source>
-        <translation>Denna animation har inte sparats än.
+        <translation>Animeringen har inte sparats än.
 Vill du spara den nu?</translation>
     </message>
     <message>
@@ -4886,15 +4886,15 @@ Vill du spara den nu?</translation>
         <location filename="../app/src/mainwindow2.cpp" line="841"/>
         <source>&lt;br&gt;&lt;br&gt;An error has occurred and your file may not have saved successfully.
 If you believe that this error is an issue with Pencil2D, please create a new issue at:&lt;br&gt;&lt;a href=&apos;https://github.com/pencil2d/pencil/issues&apos;&gt;https://github.com/pencil2d/pencil/issues&lt;/a&gt;&lt;br&gt;Please be sure to include the following details in your issue:</source>
-        <translation>&lt;br&gt;&lt;br&gt;Ett fel har uppstått och filen kanske inte har sparats korrekt.
-Om du tror att felet beror på Pencil2D kan du skapa ett nytt ärende på:&lt;br&gt;&lt;a href=&apos;https://github.com/pencil2d/pencil/issues&apos;&gt;https://github.com/pencil2d/pencil/issues&lt;/a&gt;&lt;br&gt;Se till att inkludera följande uppgifter i ärendet:</translation>
+        <translation>&lt;br&gt;&lt;br&gt;Ett fel uppstod och filen kanske inte har sparats. Om du tror att problemet beror på Pencil2D kan du skapa ett ärende på:&lt;br&gt;&lt;a href=&apos;https://github.com/pencil2d/pencil/issues&apos;&gt;https://github.com/pencil2d/pencil/issues&lt;/a&gt;&lt;br&gt;
+Ta med följande uppgifter i ärendet:</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="1428"/>
         <source>Opening a palette will replace the old palette.
 Color(s) in strokes will be altered by this action!</source>
-        <translation>Om du öppnar en palett ersätts den gamla paletten.
-Färger i streck ändras av den här åtgärden!</translation>
+        <translation>Om du öppnar en palett ersätts den aktuella paletten.
+Färgerna i linjerna ändras också!</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="1430"/>
@@ -4954,7 +4954,7 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="1741"/>
         <source>Overlay Toolbar</source>
-        <translation>Verktygsfält för överlagringar</translation>
+        <translation>Verktygsfält för överlägg</translation>
     </message>
 </context>
 <context>
@@ -4967,12 +4967,12 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="111"/>
         <source>Error creating folder</source>
-        <translation>Fel när mapp skapades</translation>
+        <translation>Det gick inte att skapa mappen</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="112"/>
         <source>Unable to create a temporary folder, cannot export animation.</source>
-        <translation>Det gick inte att skapa en temporär mapp. Animationen kan inte exporteras.</translation>
+        <translation>Det gick inte att skapa en tillfällig mapp, så animeringen kan inte exporteras.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="126"/>
@@ -4982,7 +4982,7 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="133"/>
         <source>Assembling audio...</source>
-        <translation>Sammanställer ljud...</translation>
+        <translation>Sammanställer ljudet...</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="138"/>
@@ -4992,7 +4992,7 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="143"/>
         <source>Done</source>
-        <translation>Klar</translation>
+        <translation>Klart</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="601"/>
@@ -5006,7 +5006,7 @@ Färger i streck ändras av den här åtgärden!</translation>
         <location filename="../core_lib/src/movieexporter.cpp" line="602"/>
         <location filename="../core_lib/src/movieexporter.cpp" line="739"/>
         <source>Looks like our video backend did not exit normally. Your movie may not have exported correctly. Please try again and report this if it persists.</source>
-        <translation>Videobakänden avslutades tydligen inte normalt. Filmen kanske inte exporterades korrekt. Försök igen och rapportera problemet om det kvarstår.</translation>
+        <translation>Det verkar som att videomotorn inte avslutades normalt. Filmen kanske inte har exporterats korrekt. Försök igen och rapportera problemet om det kvarstår.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieexporter.cpp" line="614"/>
@@ -5021,7 +5021,7 @@ Färger i streck ändras av den här åtgärden!</translation>
         <location filename="../core_lib/src/movieimporter.cpp" line="54"/>
         <location filename="../core_lib/src/movieimporter.cpp" line="248"/>
         <source>Bitmap only</source>
-        <translation>Endast bitmap</translation>
+        <translation>Endast bitmappslager</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="55"/>
@@ -5042,12 +5042,12 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="181"/>
         <source>Error creating folder</source>
-        <translation>Fel när mapp skapades</translation>
+        <translation>Det gick inte att skapa mappen</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="182"/>
         <source>Unable to create a temporary folder, cannot import video.</source>
-        <translation>Det går inte att skapa en tillfällig mapp, så videon kan inte importeras.</translation>
+        <translation>Det gick inte att skapa en tillfällig mapp, så videon kan inte importeras.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="196"/>
@@ -5057,7 +5057,7 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="197"/>
         <source>The movie clip is too long. Pencil2D can only hold %1 frames, but this movie would go up to about frame %2. Please make your video shorter and try again.</source>
-        <translation>Filmklippet är för långt. Pencil2D kan bara hantera %1 bildrutor, men den här filmen skulle gå till ungefär bildruta %2. Gör videon kortare och försök igen.</translation>
+        <translation>Filmklippet är för långt. Pencil2D kan hantera högst %1 bildrutor, men filmen skulle omfatta ungefär %2 bildrutor. Korta videon och försök igen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="232"/>
@@ -5102,7 +5102,7 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="331"/>
         <source>A frame already exists on frame: %1 Move the scrubber to a empty position on the timeline and try again</source>
-        <translation>Det finns redan en bildruta på bildruta: %1. Flytta tidslinjemarkören till en tom plats på tidslinjen och försök igen</translation>
+        <translation>Det finns redan en bildruta vid bildruta %1. Flytta tidslinjemarkören till en tom position på tidslinjen och försök igen</translation>
     </message>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="373"/>
@@ -5112,7 +5112,7 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/movieimporter.cpp" line="374"/>
         <source>Please place the ffmpeg binary in plugins directory and try again</source>
-        <translation>Placera den körbara filen för FFmpeg i katalogen för insticksmoduler och försök igen</translation>
+        <translation>Placera den körbara FFmpeg-filen i mappen för insticksmoduler och försök igen</translation>
     </message>
 </context>
 <context>
@@ -5266,7 +5266,7 @@ Färger i streck ändras av den här åtgärden!</translation>
         <location filename="../app/ui/onionskin.ui" line="163"/>
         <location filename="../app/ui/onionskin.ui" line="166"/>
         <source>Onion skin color: red</source>
-        <translation>Lökskalsfärg: Röd</translation>
+        <translation>Löksskalsfärg: röd</translation>
     </message>
     <message>
         <location filename="../app/ui/onionskin.ui" line="195"/>
@@ -5277,7 +5277,7 @@ Färger i streck ändras av den här åtgärden!</translation>
         <location filename="../app/ui/onionskin.ui" line="256"/>
         <location filename="../app/ui/onionskin.ui" line="259"/>
         <source>Onion skin color: blue</source>
-        <translation>Lökskalsfärg: Blå</translation>
+        <translation>Löksskalsfärg: blå</translation>
     </message>
     <message>
         <location filename="../app/ui/onionskin.ui" line="291"/>
@@ -5321,12 +5321,12 @@ Färger i streck ändras av den här åtgärden!</translation>
     <message>
         <location filename="../core_lib/src/overlaypainter.cpp" line="215"/>
         <source>Safe Action area %1 %</source>
-        <translation>Säkert åtgärdsområde %1 %</translation>
+        <translation>Säkert område för åtgärder %1 %</translation>
     </message>
     <message>
         <location filename="../core_lib/src/overlaypainter.cpp" line="242"/>
         <source>Safe Title area %1 %</source>
-        <translation>Säkert titelområde %1 %</translation>
+        <translation>Säkert område för titlar %1 %</translation>
     </message>
 </context>
 <context>
@@ -5336,13 +5336,13 @@ Färger i streck ändras av den här åtgärden!</translation>
         <source>Peg hole not found!
 Check selection, and please try again.</source>
         <comment>PegBar error message</comment>
-        <translation>Hål för pegbar hittades inte!
+        <translation>Hålen för stiftlisten hittades inte!
 Kontrollera markeringen och försök igen.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/pegbaraligner.cpp" line="65"/>
         <source>Peg bar not found at %2, %1</source>
-        <translation>Pegbar hittades inte vid %2, %1</translation>
+        <translation>Stiftlisten hittades inte vid %2, %1</translation>
     </message>
 </context>
 <context>
@@ -5350,7 +5350,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/ui/pegbaralignmentdialog.ui" line="14"/>
         <source>Peg bar Alignment</source>
-        <translation>Justering av pegbar</translation>
+        <translation>Justering av stiftlist</translation>
     </message>
     <message>
         <location filename="../app/ui/pegbaralignmentdialog.ui" line="36"/>
@@ -5365,12 +5365,12 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/ui/pegbaralignmentdialog.ui" line="59"/>
         <source>2) The selection be large enough to contain the center pegs of all frames</source>
-        <translation>2) Markeringen måste vara tillräckligt stor för att rymma de centrala peggarna i alla bildrutor</translation>
+        <translation>2) Markeringen måste vara tillräckligt stor för att innehålla alla bildrutors mittstift</translation>
     </message>
     <message>
         <location filename="../app/ui/pegbaralignmentdialog.ui" line="75"/>
         <source>3) At least one layer should be selected (Bitmaps only!)</source>
-        <translation>3) Minst ett lager måste vara markerat (endast bitmappar!)</translation>
+        <translation>3) Minst ett lager måste vara markerat (endast bitmappslager!)</translation>
     </message>
     <message>
         <location filename="../app/ui/pegbaralignmentdialog.ui" line="87"/>
@@ -5414,7 +5414,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/src/pencil2d.cpp" line="116"/>
         <source>An instance of Pencil2D is already open. Running multiple instances of Pencil2D simultaneously is not recommended and could potentially result in data loss and other unexpected behavior.</source>
-        <translation>En instans av Pencil2D är redan öppen. Att köra flera instanser av Pencil2D samtidigt rekommenderas inte och kan leda till dataförlust och andra oväntade beteenden.</translation>
+        <translation>En instans av Pencil2D är redan öppen. Det rekommenderas inte att köra flera instanser samtidigt, eftersom det kan leda till dataförlust och andra oväntade problem.</translation>
     </message>
 </context>
 <context>
@@ -5427,7 +5427,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/src/popupcolorpalettewidget.cpp" line="59"/>
         <source>close/toggle</source>
-        <translation>stäng/växla</translation>
+        <translation>Stäng/växla</translation>
     </message>
 </context>
 <context>
@@ -5440,7 +5440,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/src/predefinedsetmodel.h" line="67"/>
         <source>KeyFrame Pos</source>
-        <translation>Nyckelbildrutans position</translation>
+        <translation>Nyckelbildruteposition</translation>
     </message>
 </context>
 <context>
@@ -5473,7 +5473,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/ui/preferencesdialog.ui" line="134"/>
         <source>Shortcuts</source>
-        <translation>Genvägar</translation>
+        <translation>Kortkommandon</translation>
     </message>
 </context>
 <context>
@@ -5516,7 +5516,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../core_lib/src/interface/recentfilemenu.h" line="34"/>
         <source>Open Recent</source>
-        <translation>Öppna tidigare</translation>
+        <translation>Öppna senaste</translation>
     </message>
 </context>
 <context>
@@ -5544,7 +5544,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/ui/repositionframesdialog.ui" line="57"/>
         <source>Same keyframes as selected</source>
-        <translation>Samma nyckelbildrutor som är markerade</translation>
+        <translation>Samma nyckelbildrutor som markeringen</translation>
     </message>
     <message>
         <location filename="../app/ui/repositionframesdialog.ui" line="64"/>
@@ -5564,7 +5564,7 @@ Kontrollera markeringen och försök igen.</translation>
     <message>
         <location filename="../app/src/repositionframesdialog.cpp" line="72"/>
         <source>Repositioned: ( %1, %2 )</source>
-        <translation>Omflyttad: ( %1, %2 )</translation>
+        <translation>Flyttad: (%1, %2)</translation>
     </message>
     <message>
         <location filename="../app/src/repositionframesdialog.cpp" line="78"/>
@@ -5595,7 +5595,7 @@ eller avbryt</translation>
         <location filename="../core_lib/src/interface/scribblearea.cpp" line="1465"/>
         <source>Delete Selection</source>
         <comment>Undo Step: clear the selection area.</comment>
-        <translation>Ta bort markerat</translation>
+        <translation>Rensa markeringen</translation>
     </message>
     <message>
         <location filename="../core_lib/src/interface/scribblearea.cpp" line="1491"/>
@@ -5645,7 +5645,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/shortcutspage.ui" line="114"/>
         <source>Restore Default Shortcuts</source>
-        <translation>Återställ standardgenvägar</translation>
+        <translation>Återställ standardkortkommandon</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="43"/>
@@ -5657,22 +5657,22 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="43"/>
         <source>Shortcut</source>
         <comment>Shortcut table header</comment>
-        <translation>Genväg</translation>
+        <translation>Kortkommando</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="104"/>
         <source>Shortcut Conflict!</source>
-        <translation>Genvägskonflikt!</translation>
+        <translation>Kortkommandoskonflikt!</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="105"/>
         <source>%1 is already used, overwrite?</source>
-        <translation>%1 används redan, vill du skriva över den?</translation>
+        <translation>%1 används redan. Vill du skriva över den?</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="139"/>
         <source>Save Pencil2D Shortcut file</source>
-        <translation>Spara Pencil2D-genvägsfil</translation>
+        <translation>Spara Pencil2D-kortkommandosfil</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="140"/>
@@ -5683,12 +5683,12 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="141"/>
         <location filename="../app/src/shortcutspage.cpp" line="167"/>
         <source>Pencil2D Shortcut File(*.pcls)</source>
-        <translation>Pencil2D-genvägsfil (*.pcls)</translation>
+        <translation>Pencil2D-kortkommandosfil (*.pcls)</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="165"/>
         <source>Open Pencil2D Shortcut file</source>
-        <translation>Öppna Pencil2D-genvägsfil</translation>
+        <translation>Öppna Pencil2D-kortkommandosfil</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="301"/>
@@ -5772,13 +5772,13 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="317"/>
         <source>Flip In-Between</source>
         <comment>Shortcut</comment>
-        <translation>Vänd emellan</translation>
+        <translation>Växla mellan bildrutor</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="318"/>
         <source>Flip Rolling</source>
         <comment>Shortcut</comment>
-        <translation>Vänd rullande</translation>
+        <translation>Bläddra mellan bildrutor</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="315"/>
@@ -5844,13 +5844,13 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="326"/>
         <source>Selection: Add Frame Exposure</source>
         <comment>Shortcut</comment>
-        <translation>Markering: Lägg till exponering för bildruta</translation>
+        <translation>Markering: Öka bildrutans exponering</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="327"/>
         <source>Selection: Subtract Frame Exposure</source>
         <comment>Shortcut</comment>
-        <translation>Markering: Minska exponering för bildruta</translation>
+        <translation>Markering: Minska bildrutans exponering</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="328"/>
@@ -5880,37 +5880,37 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="332"/>
         <source>Toggle Thirds Overlay</source>
         <comment>Shortcut</comment>
-        <translation>Växla tredjedelsöverlagring</translation>
+        <translation>Växla tredjedelsöverlägg</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="333"/>
         <source>Toggle Golden Ratio Overlay</source>
         <comment>Shortcut</comment>
-        <translation>Växla överlagring för gyllene snittet</translation>
+        <translation>Växla överlägg för gyllene snittet</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="334"/>
         <source>Toggle Safe Areas Overlay</source>
         <comment>Shortcut</comment>
-        <translation>Växla överlagring för säkra områden</translation>
+        <translation>Växla överlägg för säkra områden</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="335"/>
         <source>Toggle One Point Perspective Overlay</source>
         <comment>Shortcut</comment>
-        <translation>Växla överlagring för enpunktsperspektiv</translation>
+        <translation>Växla överlägg för enpunktsperspektiv</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="336"/>
         <source>Toggle Two Point Perspective Overlay</source>
         <comment>Shortcut</comment>
-        <translation>Växla överlagring för tvåpunktsperspektiv</translation>
+        <translation>Växla överlägg för tvåpunktsperspektiv</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="337"/>
         <source>Toggle Three Point Perspective Overlay</source>
         <comment>Shortcut</comment>
-        <translation>Växla överlagring för trepunktsperspektiv</translation>
+        <translation>Växla överlägg för trepunktsperspektiv</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="338"/>
@@ -5934,13 +5934,13 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="341"/>
         <source>Import Movie Video</source>
         <comment>Shortcut</comment>
-        <translation>Importera filmvideo</translation>
+        <translation>Importera video från film</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="342"/>
         <source>Import Movie Audio</source>
         <comment>Shortcut</comment>
-        <translation>Importera filmljud</translation>
+        <translation>Importera ljud från film</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="343"/>
@@ -5952,7 +5952,7 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="344"/>
         <source>Import Layers from project file</source>
         <comment>Shortcut</comment>
-        <translation>Importera lager från projektfil</translation>
+        <translation>Importera lager från en projektfil</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="345"/>
@@ -5994,7 +5994,7 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="351"/>
         <source>Toggle Loop</source>
         <comment>Shortcut</comment>
-        <translation>Växla loopning</translation>
+        <translation>Växla upprepning</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="352"/>
@@ -6078,7 +6078,7 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="365"/>
         <source>Peg bar Alignment</source>
         <comment>Shortcut</comment>
-        <translation>Justering av pegbar</translation>
+        <translation>Justera stiftlisten</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="366"/>
@@ -6090,7 +6090,7 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="367"/>
         <source>Redo</source>
         <comment>Shortcut</comment>
-        <translation>Upprepa</translation>
+        <translation>Gör om</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="368"/>
@@ -6162,49 +6162,49 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="379"/>
         <source>Toggle Status Bar Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla statusradens synlighet</translation>
+        <translation>Visa/dölj statusraden</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="380"/>
         <source>Toggle Color Inspector Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för färginspektörens fönster</translation>
+        <translation>Visa/dölj färginspektören</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="381"/>
         <source>Toggle Color Palette Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för färgpalettens fönster</translation>
+        <translation>Visa/dölj färgpaletten</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="382"/>
         <source>Toggle Color Box Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för färgrutans fönster</translation>
+        <translation>Visa/dölj färgrutan</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="383"/>
         <source>Toggle Onion Skins Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för lökskalsfönstret</translation>
+        <translation>Visa/dölj lökskalsvisningen</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="384"/>
         <source>Toggle Timeline Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för tidslinjefönstret</translation>
+        <translation>Visa/dölj tidslinjen</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="385"/>
         <source>Toggle Tools Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för verktygsfönstret</translation>
+        <translation>Visa/dölj verktygen</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="386"/>
         <source>Toggle Options Window Visibility</source>
         <comment>Shortcut</comment>
-        <translation>Växla synlighet för alternativfönstret</translation>
+        <translation>Visa/dölj alternativen</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="387"/>
@@ -6362,7 +6362,7 @@ eller avbryt</translation>
     <message>
         <location filename="../core_lib/src/util/pencilerror.cpp" line="108"/>
         <source>Everything ok.</source>
-        <translation>Allt OK.</translation>
+        <translation>Allt är som det ska.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/pencilerror.cpp" line="109"/>
@@ -6387,7 +6387,7 @@ eller avbryt</translation>
     <message>
         <location filename="../core_lib/src/util/pencilerror.cpp" line="113"/>
         <source>The file is not valid pencil document.</source>
-        <translation>Filen är inget giltigt Pencil-dokument.</translation>
+        <translation>Filen är inte ett giltigt Pencil-dokument.</translation>
     </message>
 </context>
 <context>
@@ -6431,7 +6431,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/statusbar.cpp" line="124"/>
         <source>Click to continue the polyline. Double-click or press enter to complete the line or press Escape to discard it.</source>
-        <translation>Klicka för att fortsätta polylinjen. Dubbelklicka eller tryck på Retur för att avsluta linjen, eller tryck på Esc för att kasta bort den.</translation>
+        <translation>Klicka för att fortsätta polylinjen. Dubbelklicka eller tryck på Retur för att slutföra linjen. Tryck på Esc för att ta bort den.</translation>
     </message>
     <message>
         <location filename="../app/src/statusbar.cpp" line="128"/>
@@ -6479,7 +6479,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="73"/>
         <source>Set Stroke Feather &lt;br&gt;&lt;b&gt;[CTRL]+drag&lt;/b&gt;&lt;br&gt;for quick adjustment</source>
-        <translation>Ange streckets mjukhet &lt;br&gt;&lt;b&gt;[CTRL]+dra&lt;/b&gt;&lt;br&gt;för snabb justering</translation>
+        <translation>Ange linjens mjuka kant &lt;br&gt;&lt;b&gt;[CTRL]+dra&lt;/b&gt;&lt;br&gt;för snabb justering</translation>
     </message>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="115"/>
@@ -6518,12 +6518,12 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="154"/>
         <source>Enable or disable feathering</source>
-        <translation>Aktivera eller inaktivera ludd</translation>
+        <translation>Aktivera eller inaktivera mjuka kanter</translation>
     </message>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="157"/>
         <source>Use Feather</source>
-        <translation>Använd ludd</translation>
+        <translation>Använd mjuka kanter</translation>
     </message>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="164"/>
@@ -6538,7 +6538,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="174"/>
         <source>Close Polyline path (hold Ctrl to temporarily invert)</source>
-        <translation>Stäng polylinjesökväg (håll ned Ctrl för att tillfälligt invertera)</translation>
+        <translation>Stäng polylinjen (håll ned Ctrl för att tillfälligt invertera)</translation>
     </message>
     <message>
         <location filename="../app/ui/strokeoptionswidget.ui" line="177"/>
@@ -6597,7 +6597,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/strokeoptionswidget.cpp" line="43"/>
         <source>Feather</source>
-        <translation>Fjäder</translation>
+        <translation>Mjuk kant</translation>
     </message>
 </context>
 <context>
@@ -6605,7 +6605,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="47"/>
         <source> fps</source>
-        <translation> bps</translation>
+        <translation> b/s</translation>
     </message>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="48"/>
@@ -6659,12 +6659,12 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="92"/>
         <source>Start of playback loop</source>
-        <translation>Start på uppspelningsloop</translation>
+        <translation>Upprepningens startpunkt</translation>
     </message>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="100"/>
         <source>End of playback loop</source>
-        <translation>Slut på uppspelningsloop</translation>
+        <translation>Upprepningens slutpunkt</translation>
     </message>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="103"/>
@@ -6685,7 +6685,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="135"/>
         <source>Loop</source>
-        <translation>Loopa</translation>
+        <translation>Upprepa</translation>
     </message>
     <message>
         <location filename="../app/src/timecontrols.cpp" line="136"/>
@@ -6746,7 +6746,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/timeline.cpp" line="98"/>
         <source>New Bitmap Layer</source>
-        <translation>Nytt bitmap-lager</translation>
+        <translation>Nytt bitmappslager</translation>
     </message>
     <message>
         <location filename="../app/src/timeline.cpp" line="99"/>
@@ -6797,7 +6797,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/timeline.cpp" line="144"/>
         <source>Adjust frame width</source>
-        <translation>Justera rutbredd</translation>
+        <translation>Justera bildrutans bredd</translation>
     </message>
 </context>
 <context>
@@ -6810,7 +6810,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/timelinecells.cpp" line="1198"/>
         <source>Layer Properties</source>
-        <translation>Lageregenskaper</translation>
+        <translation>Lagerinställningar</translation>
     </message>
     <message>
         <location filename="../app/src/timelinecells.cpp" line="1199"/>
@@ -6834,7 +6834,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="77"/>
         <source>Short scrub</source>
-        <translation>Kort skrubb</translation>
+        <translation>Kort ljudskanning</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="87"/>
@@ -6849,32 +6849,32 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="100"/>
         <source>Create a new (blank) key-frame and start drawing on it.</source>
-        <translation>Skapa en ny (tom) nyckelruta och börja rita i den.</translation>
+        <translation>Skapa en ny tom nyckelbildruta och börja rita i den.</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="103"/>
         <source>Create a new (blank) key-frame</source>
-        <translation>Skapa en ny (tom) nyckelruta</translation>
+        <translation>Skapa en ny tom nyckelbildruta</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="113"/>
         <source>Duplicate the previous key-frame and start drawing on the duplicate.</source>
-        <translation>Duplicera föregående nyckelruta och börja rita i dubbletten.</translation>
+        <translation>Duplicera föregående nyckelbildruta och börja rita i kopian.</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="116"/>
         <source>Duplicate the previous key-frame</source>
-        <translation>Duplicera föregående nyckelruta</translation>
+        <translation>Duplicera föregående nyckelbildruta</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="123"/>
         <source>Keep drawing on the previous key-frame</source>
-        <translation>Fortsätt rita i föregående nyckelruta</translation>
+        <translation>Fortsätt rita i föregående nyckelbildruta</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="130"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;(Applies to Pencil, Eraser, Pen, Polyline, Bucket and Brush tools)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;(Tillämpas på bläckpenna, suddgummi, penna, polylinje, hink och pensel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;(Gäller verktygen blyertspenna, suddgummi, penna, polylinje, fyllning och pensel)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="143"/>
@@ -6884,17 +6884,17 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="151"/>
         <source>Maximum numbers of drawings in roll</source>
-        <translation>Max antal teckningar i en rullning</translation>
+        <translation>Högsta antal teckningar vid rullning</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="203"/>
         <source>Msecs per drawing in flip inbetween</source>
-        <translation>Millisekunder per teckning i vänd emellan</translation>
+        <translation>Millisekunder per teckning vid vändning mellan bildrutor</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="252"/>
         <source>Msecs per drawing in flip roll</source>
-        <translation>Millisekunder per teckning i vändrullning</translation>
+        <translation>Millisekunder per teckning vid rullning</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="264"/>
@@ -6962,7 +6962,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="72"/>
         <source>Pencil Tool (%1): Sketch with pencil</source>
-        <translation>Bläckpenna (%1): Rita med bläckpenna</translation>
+        <translation>Blyertspenna (%1): Skissa med blyertspenna</translation>
     </message>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="74"/>
@@ -6997,7 +6997,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="86"/>
         <source>Paint Bucket Tool (%1): Fill selected area with a color</source>
-        <translation>Färghink (%1): Fyll markerat område med en färg</translation>
+        <translation>Fyllningsverktyg (%1): Fyll markerat område med en färg</translation>
     </message>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="88"/>
@@ -7012,12 +7012,12 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="93"/>
         <source>Smudge Tool (%1):&lt;br&gt;Edit polyline/curves&lt;br&gt;Liquify bitmap pixels&lt;br&gt; (%1)+[Alt]: Smooth</source>
-        <translation>Smetningsverktyg (%1):&lt;br&gt;Redigera polylinjer/kurvor&lt;br&gt;Smält bitmappspixlar&lt;br&gt;(%1)+[Alt]: Mjuk</translation>
+        <translation>Utsmetningsverktyg (%1):&lt;br&gt;Redigera polylinjer/kurvor&lt;br&gt;Förvräng bitmappspixlar&lt;br&gt;(%1)+[Alt]: Jämna ut</translation>
     </message>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="97"/>
         <source>Pencil Tool (%1)</source>
-        <translation>Bläckpenna (%1)</translation>
+        <translation>Blyertspenna (%1)</translation>
     </message>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="99"/>
@@ -7052,7 +7052,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="111"/>
         <source>Paint Bucket Tool (%1)</source>
-        <translation>Färghink (%1)</translation>
+        <translation>Fyllningsverktyg (%1)</translation>
     </message>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="113"/>
@@ -7067,7 +7067,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/src/toolboxwidget.cpp" line="117"/>
         <source>Smudge Tool (%1)</source>
-        <translation>Smetningsverktyg (%1)</translation>
+        <translation>Utsmetningsverktyg (%1)</translation>
     </message>
 </context>
 <context>
@@ -7097,7 +7097,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/toolspage.ui" line="50"/>
         <source>Use Quick Sizing</source>
-        <translation>Använd snabbstorlek</translation>
+        <translation>Använd snabb storleksjustering</translation>
     </message>
     <message>
         <location filename="../app/ui/toolspage.ui" line="60"/>
@@ -7107,7 +7107,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/toolspage.ui" line="66"/>
         <source>Rotation snap increment</source>
-        <translation>Steg för rotationssnäppning</translation>
+        <translation>Steg för vinkelfästning</translation>
     </message>
     <message>
         <location filename="../app/ui/toolspage.ui" line="89"/>
@@ -7145,12 +7145,12 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/transformoptionswidget.ui" line="37"/>
         <source>Enable or disable feathering</source>
-        <translation>Aktivera eller inaktivera ludd</translation>
+        <translation>Aktivera eller inaktivera mjuka kanter</translation>
     </message>
     <message>
         <location filename="../app/ui/transformoptionswidget.ui" line="40"/>
         <source>Show Size and Diff.</source>
-        <translation>Visa storlek och skillnad.</translation>
+        <translation>Visa storlek och skillnad</translation>
     </message>
     <message>
         <location filename="../app/ui/transformoptionswidget.ui" line="47"/>
@@ -7168,7 +7168,7 @@ eller avbryt</translation>
     <message>
         <location filename="../core_lib/src/managers/undoredomanager.cpp" line="337"/>
         <source>Redo</source>
-        <translation>Upprepa</translation>
+        <translation>Gör om</translation>
     </message>
     <message>
         <location filename="../core_lib/src/managers/undoredomanager.cpp" line="358"/>
@@ -7183,7 +7183,7 @@ eller avbryt</translation>
         <location filename="../core_lib/src/managers/undoredomanager.cpp" line="391"/>
         <source>Redo</source>
         <comment>Menu item text</comment>
-        <translation>Upprepa</translation>
+        <translation>Gör om</translation>
     </message>
 </context>
 </TS>
