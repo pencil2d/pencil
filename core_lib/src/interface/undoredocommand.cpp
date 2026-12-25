@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2008-2009 Mj Mendoza IV
 Copyright (C) 2012-2020 Matthew Chiawen Chang
@@ -27,6 +27,7 @@ GNU General Public License for more details.
 #include "layer.h"
 
 #include "editor.h"
+#include "scribblearea.h"
 #include "undoredocommand.h"
 
 UndoRedoCommand::UndoRedoCommand(Editor* editor, QUndoCommand* parent) : QUndoCommand(parent)
@@ -377,4 +378,42 @@ void TransformCommand::apply(const QRectF& selectionRect,
     selectMan->setScale(scaleX, scaleY);
 
     selectMan->calculateSelectionTransformation();
+}
+
+LayerBlendModeCommand::LayerBlendModeCommand(int layerId,
+                                             Layer::BlendMode oldMode,
+                                             Layer::BlendMode newMode,
+                                             Editor* editor,
+                                             QUndoCommand* parent) : UndoRedoCommand(editor, parent)
+{
+    mLayerId = layerId;
+    mOldMode = oldMode;
+    mNewMode = newMode;
+    setText(QObject::tr("Change Blend Mode"));
+}
+
+void LayerBlendModeCommand::undo()
+{
+    apply(mOldMode);
+}
+
+void LayerBlendModeCommand::redo()
+{
+    apply(mNewMode);
+}
+
+void LayerBlendModeCommand::apply(Layer::BlendMode mode)
+{
+    Layer* layer = editor()->layers()->findLayerById(mLayerId);
+    if (layer == nullptr)
+    {
+        return;
+    }
+    layer->setBlendMode(mode);
+    // Cached layer images were built with the old mode, so drop them before repainting.
+    if (editor()->getScribbleArea() != nullptr)
+    {
+        editor()->getScribbleArea()->invalidateAllCache();
+    }
+    emit editor()->framesModified();
 }

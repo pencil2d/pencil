@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -51,7 +51,7 @@ SoundClip& SoundClip::operator=(const SoundClip& a)
 SoundClip* SoundClip::clone() const
 {
     // Question: need to copy the file?
-    // The audio files are not allowed to be edited in Pencil2D, it should be file for now.
+    // The audio files are not allowed to be edited in Vibe2D, it should be file for now.
     return new SoundClip(*this);
 }
 

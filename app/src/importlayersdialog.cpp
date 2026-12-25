@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -44,6 +44,7 @@ ImportLayersDialog::ImportLayersDialog(QWidget *parent) :
     ui->btnImportLayers->setEnabled(false);
 
     hideQuestionMark(*this);
+    makeDialogStayOnTop(*this);
 }
 
 ImportLayersDialog::~ImportLayersDialog()
@@ -174,7 +175,7 @@ void ImportLayersDialog::getLayers()
 
 void ImportLayersDialog::loadKeyFrames(Layer* importedLayer)
 {
-    // Pencil2D only keeps a small portion of keyframes in the memory initially
+    // Vibe2D only keeps a small portion of keyframes in the memory initially
     // Here we need to force load all the keyframes of this layer into memory
     // Otherwise the keyframe data will lose after mImportObject is deleted
     importedLayer->foreachKeyFrame([](KeyFrame* k)

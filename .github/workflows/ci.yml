@@ -98,7 +98,7 @@ jobs:
           VERSION=${{ env.VERSION_NUMBER }}
           ${{runner.os == 'macOS' && matrix.qt == 6 && 'QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64"' || ''}}
 
-      - name: Build Pencil2D
+      - name: Build Vibe2D
         run: ${{runner.os != 'Windows' && '${BUILD_CMD} make -C build' || 'cd build; nmake'}}
 
       - name: Run tests

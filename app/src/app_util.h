@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -17,9 +17,14 @@ GNU General Public License for more details.
 #ifndef APP_UTIL_H
 #define APP_UTIL_H
 
+class QAction;
+class QDialog;
+class QWidget;
 class PreferenceManager;
 enum class SETTING;
 
+void makeDialogStayOnTop(QDialog& dlg);
+void showDialogAndRaise(QWidget* widget);
 void hideQuestionMark(QDialog& dlg);
 void setMenuActionChecked(QAction* action, bool checked);
 void bindPreferenceSetting(QAction* action, PreferenceManager*, const SETTING&);

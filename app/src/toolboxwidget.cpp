@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 Copyright (C) 2024-2099 Oliver S. Larsen
@@ -56,11 +56,9 @@ void ToolBoxWidget::initUI()
         "QToolButton { border: 0px; }"
         "QToolButton:pressed { border: 1px solid #ADADAD; border-radius: 2px; background-color: #D5D5D5; }"
         "QToolButton:checked { border: 1px solid #ADADAD; border-radius: 2px; background-color: #D5D5D5; }";
-    ui->pencilButton->setStyleSheet(sStyle);
     ui->selectButton->setStyleSheet(sStyle);
     ui->moveButton->setStyleSheet(sStyle);
     ui->handButton->setStyleSheet(sStyle);
-    ui->penButton->setStyleSheet(sStyle);
     ui->eraserButton->setStyleSheet(sStyle);
     ui->polylineButton->setStyleSheet(sStyle);
     ui->bucketButton->setStyleSheet(sStyle);
@@ -69,16 +67,12 @@ void ToolBoxWidget::initUI()
     ui->smudgeButton->setStyleSheet(sStyle);
 #endif
 
-    ui->pencilButton->setToolTip( tr( "Pencil Tool (%1): Sketch with pencil" )
-        .arg( GetToolTips( CMD_TOOL_PENCIL ) ) );
     ui->selectButton->setToolTip( tr( "Select Tool (%1): Select an object" )
         .arg( GetToolTips( CMD_TOOL_SELECT ) ) );
     ui->moveButton->setToolTip( tr( "Move Tool (%1): Move an object" )
         .arg( GetToolTips( CMD_TOOL_MOVE ) ) );
     ui->handButton->setToolTip( tr( "Hand Tool (%1): Move the canvas" )
         .arg( GetToolTips( CMD_TOOL_HAND ) ) );
-    ui->penButton->setToolTip( tr( "Pen Tool (%1): Sketch with pen" )
-        .arg( GetToolTips( CMD_TOOL_PEN ) ) );
     ui->eraserButton->setToolTip( tr( "Eraser Tool (%1): Erase" )
         .arg( GetToolTips( CMD_TOOL_ERASER ) ) );
     ui->polylineButton->setToolTip( tr( "Polyline Tool (%1): Create line/curves" )
@@ -94,16 +88,12 @@ void ToolBoxWidget::initUI()
             "Liquify bitmap pixels<br> (%1)+[Alt]: Smooth" )
         .arg( GetToolTips( CMD_TOOL_SMUDGE ) ) );
 
-    ui->pencilButton->setWhatsThis( tr( "Pencil Tool (%1)" )
-        .arg( GetToolTips( CMD_TOOL_PENCIL ) ) );
     ui->selectButton->setWhatsThis( tr( "Select Tool (%1)" )
         .arg( GetToolTips( CMD_TOOL_SELECT ) ) );
     ui->moveButton->setWhatsThis( tr( "Move Tool (%1)" )
         .arg( GetToolTips( CMD_TOOL_MOVE ) ) );
     ui->handButton->setWhatsThis( tr( "Hand Tool (%1)" )
         .arg( GetToolTips( CMD_TOOL_HAND ) ) );
-    ui->penButton->setWhatsThis( tr( "Pen Tool (%1)" )
-        .arg( GetToolTips( CMD_TOOL_PEN ) ) );
     ui->eraserButton->setWhatsThis( tr( "Eraser Tool (%1)" )
         .arg( GetToolTips( CMD_TOOL_ERASER ) ) );
     ui->polylineButton->setWhatsThis( tr( "Polyline Tool (%1)" )
@@ -117,11 +107,9 @@ void ToolBoxWidget::initUI()
     ui->smudgeButton->setWhatsThis( tr( "Smudge Tool (%1)" )
         .arg( GetToolTips( CMD_TOOL_SMUDGE ) ) );
 
-    connect(ui->pencilButton, &QToolButton::clicked, this, &ToolBoxWidget::pencilOn);
     connect(ui->eraserButton, &QToolButton::clicked, this, &ToolBoxWidget::eraserOn);
     connect(ui->selectButton, &QToolButton::clicked, this, &ToolBoxWidget::selectOn);
     connect(ui->moveButton, &QToolButton::clicked, this, &ToolBoxWidget::moveOn);
-    connect(ui->penButton, &QToolButton::clicked, this, &ToolBoxWidget::penOn);
     connect(ui->handButton, &QToolButton::clicked, this, &ToolBoxWidget::handOn);
     connect(ui->polylineButton, &QToolButton::clicked, this, &ToolBoxWidget::polylineOn);
     connect(ui->bucketButton, &QToolButton::clicked, this, &ToolBoxWidget::bucketOn);
@@ -131,11 +119,9 @@ void ToolBoxWidget::initUI()
 
     mFlowlayout = new ToolBoxLayout(nullptr, 3,3,3);
 
-    mFlowlayout->addWidget(ui->pencilButton);
     mFlowlayout->addWidget(ui->eraserButton);
     mFlowlayout->addWidget(ui->selectButton);
     mFlowlayout->addWidget(ui->moveButton);
-    mFlowlayout->addWidget(ui->penButton);
     mFlowlayout->addWidget(ui->handButton);
     mFlowlayout->addWidget(ui->polylineButton);
     mFlowlayout->addWidget(ui->bucketButton);
@@ -151,11 +137,9 @@ void ToolBoxWidget::initUI()
     setMinimumSize(mFlowlayout->minimumSize());
 
     QButtonGroup* buttonGroup = new QButtonGroup(this);
-    buttonGroup->addButton(ui->pencilButton);
     buttonGroup->addButton(ui->eraserButton);
     buttonGroup->addButton(ui->selectButton);
     buttonGroup->addButton(ui->moveButton);
-    buttonGroup->addButton(ui->penButton);
     buttonGroup->addButton(ui->handButton);
     buttonGroup->addButton(ui->polylineButton);
     buttonGroup->addButton(ui->bucketButton);
@@ -210,10 +194,8 @@ void ToolBoxWidget::setActiveTool(ToolType toolType)
         brushOn();
         break;
     case ToolType::PEN:
-        penOn();
-        break;
     case ToolType::PENCIL:
-        pencilOn();
+        brushOn();
         break;
     case ToolType::SELECT:
         selectOn();
@@ -245,10 +227,6 @@ void ToolBoxWidget::setActiveTool(ToolType toolType)
     }
 }
 
-void ToolBoxWidget::pencilOn()
-{
-    toolOn(PENCIL, ui->pencilButton);
-}
 
 void ToolBoxWidget::eraserOn()
 {
@@ -269,10 +247,6 @@ void ToolBoxWidget::moveOn()
     }
 }
 
-void ToolBoxWidget::penOn()
-{
-    toolOn(PEN, ui->penButton);
-}
 
 void ToolBoxWidget::handOn()
 {
@@ -306,12 +280,10 @@ void ToolBoxWidget::smudgeOn()
 
 void ToolBoxWidget::deselectAllTools()
 {
-    ui->pencilButton->setChecked(false);
     ui->eraserButton->setChecked(false);
     ui->selectButton->setChecked(false);
     ui->moveButton->setChecked(false);
     ui->handButton->setChecked(false);
-    ui->penButton->setChecked(false);
     ui->polylineButton->setChecked(false);
     ui->bucketButton->setChecked(false);
     ui->eyedropperButton->setChecked(false);

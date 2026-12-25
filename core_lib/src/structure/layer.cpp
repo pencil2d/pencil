@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -700,7 +700,16 @@ QDomElement Layer::createBaseDomElement(QDomDocument& doc) const
     layerTag.setAttribute("name", name());
     layerTag.setAttribute("visibility", visible());
     layerTag.setAttribute("type", type());
+    // Older readers ignore unknown attributes, so these are safe to add.
+    layerTag.setAttribute("parentId", parentId());
+    layerTag.setAttribute("expanded", expanded());
+    layerTag.setAttribute("blendMode", static_cast<int>(mBlendMode));
     return layerTag;
+}
+
+void Layer::setBlendMode(BlendMode mode)
+{
+    mBlendMode = (meType == CAMERA) ? BLEND_NORMAL : mode;
 }
 
 void Layer::loadBaseDomElement(const QDomElement& elem)
@@ -712,4 +721,10 @@ void Layer::loadBaseDomElement(const QDomElement& elem)
     }
     setName(elem.attribute("name", "untitled"));
     setVisible(elem.attribute("visibility", "1").toInt());
+    // Files written before groups existed have no parentId: default to root.
+    setParentId(elem.attribute("parentId", "0").toInt());
+    setExpanded(elem.attribute("expanded", "1").toInt());
+    // Files written before blend modes existed have no attribute: default to Normal.
+    const int mode = elem.attribute("blendMode", "0").toInt();
+    setBlendMode((mode >= 0 && mode < BLEND_MODE_COUNT) ? static_cast<BlendMode>(mode) : BLEND_NORMAL);
 }

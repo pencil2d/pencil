@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -45,7 +45,7 @@ ToolBoxDockWidget::ToolBoxDockWidget(QWidget* parent) :
 
 ToolBoxDockWidget::~ToolBoxDockWidget()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("ToolBoxGeom", this->saveGeometry());
 }
 
@@ -59,7 +59,7 @@ void ToolBoxDockWidget::initUI()
 
     connect(editor()->layers(), &LayerManager::currentLayerChanged, this, &ToolBoxDockWidget::onLayerDidChange);
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     restoreGeometry(settings.value("ToolBoxGeom").toByteArray());
 
     // Important to set the proper minimumSize;

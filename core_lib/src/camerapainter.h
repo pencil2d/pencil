@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -43,6 +43,8 @@ public:
     void paintCached(const QRect& blitRect);
 
     void setOnionSkinPainterOptions(const OnionSkinPainterOptions& options) { mOnionSkinOptions = options; }
+    void setOutsideCameraOpacity(int percent) { mOutsideCameraOpacity = percent; }
+    void setDrawOverBorders(bool drawOver) { mDrawOverBorders = drawOver; }
     void preparePainter(const Object* object, int layerIndex, int frameIndex, const QTransform& transform, bool isPlaying, LayerVisibility layerVisibility, float relativeLayerOpacityThreshold, qreal viewScale);
     void reset();
 
@@ -73,6 +75,8 @@ private:
 
     bool mIsPlaying = false;
     bool mCameraCacheValid = false;
+    int mOutsideCameraOpacity = 31; // percent of black drawn outside the camera
+    bool mDrawOverBorders = false;  // when true, the dim is drawn by CanvasPainter under the layers
 };
 
 #endif // CAMERAPAINTER_H

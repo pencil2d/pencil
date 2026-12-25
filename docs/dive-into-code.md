@@ -1,37 +1,37 @@
 Navigating the source code {#code_overview}
 ==========================
 
-This is an overview of Pencil2D code base.
+This is an overview of Vibe2D code base.
 
 [TOC]
 
 # Projects
 
-The pencil2d project is organized into 3 sub-projects:
+The vibe2d project is organized into 3 sub-projects:
 
  - `app`: holding everything related to GUI, e.g, tool panel, colour wheel and Timeline etc.
- - `core_lib`: the engine of Pencil2D, mostly about animation, drawing and tool manipulations.
+ - `core_lib`: the engine of Vibe2D, mostly about animation, drawing and tool manipulations.
  - `tests`: a collection of unit tests.
 
-You can see these 3 subprojects in QtCreator when you open the Pencil2D project and find identical folder names in the repository.
+You can see these 3 subprojects in QtCreator when you open the Vibe2D project and find identical folder names in the repository.
 
 # Where to start with?
 
-At the time of writing, there are nearly 200 source files in the Pencil2D repository. But you only need to focus on a few of them to start with, the most important classes which form the backbone of Pencil2D. They are `MainWindow2`, `Editor`, `Object` and `ScribbleArea`. Once you get the idea of how these classes work, you will be able to pick up Pencil2D codebase very quickly.
+At the time of writing, there are nearly 200 source files in the Vibe2D repository. But you only need to focus on a few of them to start with, the most important classes which form the backbone of Vibe2D. They are `MainWindow2`, `Editor`, `Object` and `ScribbleArea`. Once you get the idea of how these classes work, you will be able to pick up Vibe2D codebase very quickly.
 
 ## The entry point
 
-Let's start with `app/src/main.cpp`, the entry point of Pencil2D (and most of C++ programs as well). Skip the command-line handling code at the moment and go to the line `MainWindow2 mainWindow;` (it's at line 220 at the time of writing). The Pencil2D application starts here.
+Let's start with `app/src/main.cpp`, the entry point of Vibe2D (and most of C++ programs as well). Skip the command-line handling code at the moment and go to the line `MainWindow2 mainWindow;` (it's at line 220 at the time of writing). The Vibe2D application starts here.
 
 ## MainWindow
 
-**MainWindow2**, as the name said, is the main window you will see when launching Pencil2D. Have a look at the constructor in `mainwindow2.cpp`, you will find the initialization process of Pencil2D. In the constructor, it creates an `Object` (An animation project which holds layers & frames), `Editor` (the central part of the animation engine), `ScribbleArea` (where you draw things) and all subpanels including tools, colour wheel, timeline etc.
+**MainWindow2**, as the name said, is the main window you will see when launching Vibe2D. Have a look at the constructor in `mainwindow2.cpp`, you will find the initialization process of Vibe2D. In the constructor, it creates an `Object` (An animation project which holds layers & frames), `Editor` (the central part of the animation engine), `ScribbleArea` (where you draw things) and all subpanels including tools, colour wheel, timeline etc.
 
 MainWindow acts as a bridge between the GUI widgets and the core engine.
 
 ### Menus
 
-It's good to pick a menu action, for example: **Open a Project** to start your journey in Pencil2D codebase.
+It's good to pick a menu action, for example: **Open a Project** to start your journey in Vibe2D codebase.
 
 Firstly, go to `MainWindow2::createMenus()`, where all the menu actions are connected.
 

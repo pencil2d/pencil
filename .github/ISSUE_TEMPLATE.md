@@ -36,7 +36,7 @@ hint: describe the exact steps to reproduce the problem as best as you can
 ------ OR BELOW THIS --> 
 
 ### System Information
-+ Pencil2D Version:
++ Vibe2D Version:
 
 <!-- WRITE ABOVE THIS LINE -----
 hint: You can find the VERSION in Menu->Help->About, e.g., 0.5.4 or Nightly build 02 June 2017

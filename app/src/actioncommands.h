@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -81,10 +81,19 @@ public:
 
     // Layer
     Status addNewBitmapLayer();
+    Status addNewGroupLayer();
+    /** Deletes several selected layers after one confirmation. */
+    Status deleteSelectedLayers(const QList<int>& ids);
+    /** Wraps the current layer in a new group. */
+    Status groupCurrentLayer();
+    /** Ungroups the current group, or moves the current layer one level up if it is a child. */
+    Status ungroupCurrentLayer();
     Status addNewVectorLayer();
     Status addNewCameraLayer();
     Status addNewSoundLayer();
     Status deleteCurrentLayer();
+    Status moveCurrentLayerUp();
+    Status moveCurrentLayerDown();
     void changeKeyframeLineColor();
     void changeallKeyframeLineColor();
 

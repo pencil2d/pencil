@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -405,6 +405,17 @@ struct StrokeToolProperties: public ToolPropertiesBase
         FEATHER_ENABLED          = 105,
         ANTI_ALIASING_ENABLED    = 106,
         FILLCONTOUR_ENABLED      = 107,
+        TIP_TYPE                 = 108,
+        PRESSURE_OPACITY_ENABLED = 109,
+        ALWAYS_FEATHER_ENABLED   = 110,
+        COMPOSITION_MODE         = 111,
+        OPACITY_VALUE            = 112,
+        FLOW_VALUE               = 113,
+        SPACING_VALUE            = 114,
+        SPACING_PRESSURE_ENABLED = 115,
+        TEXTURE_MODE             = 116,  ///< 0 off, 1 stamp tip, 2 paper pattern
+        TEXTURE_SCALE            = 117,  ///< Percent (10..300)
+        TEXTURE_STRENGTH         = 118,  ///< Percent (0..100)
 
         END                 = 199,
     };
@@ -419,8 +430,19 @@ struct StrokeToolProperties: public ToolPropertiesBase
             { STABILIZATION_VALUE,   "LineStabilization" },
             { PRESSURE_ENABLED,      "PressureEnabled" },
             { INVISIBILITY_ENABLED,  "InvisibilityEnabled" },
-            { ANTI_ALIASING_ENABLED, "AntiAliasingEnabled"},
-            { FILLCONTOUR_ENABLED,   "FillContourEnabled" }
+            { ANTI_ALIASING_ENABLED,    "AntiAliasingEnabled"},
+            { FILLCONTOUR_ENABLED,      "FillContourEnabled" },
+            { TIP_TYPE,                 "TipType" },
+            { PRESSURE_OPACITY_ENABLED, "PressureOpacityEnabled" },
+            { ALWAYS_FEATHER_ENABLED,   "AlwaysFeatherEnabled" },
+            { COMPOSITION_MODE,         "CompositionMode" },
+            { OPACITY_VALUE,            "Opacity" },
+            { FLOW_VALUE,               "Flow" },
+            { SPACING_VALUE,            "Spacing" },
+            { SPACING_PRESSURE_ENABLED, "SpacingPressureEnabled" },
+            { TEXTURE_MODE,             "TextureMode" },
+            { TEXTURE_SCALE,            "TextureScale" },
+            { TEXTURE_STRENGTH,         "TextureStrength" }
         });
     }
 
@@ -442,6 +464,23 @@ struct StrokeToolProperties: public ToolPropertiesBase
     bool featherEnabled() const { return getInfo(FEATHER_ENABLED).boolValue(); }
     bool AntiAliasingEnabled() const { return getInfo(ANTI_ALIASING_ENABLED).boolValue(); }
     bool fillContourEnabled() const { return getInfo(FILLCONTOUR_ENABLED).boolValue(); }
+    int tipType() const { return getInfo(TIP_TYPE).intValue(); }
+    bool pressureOpacityEnabled() const { return getInfo(PRESSURE_OPACITY_ENABLED).boolValue(); }
+    bool alwaysFeatherEnabled() const { return getInfo(ALWAYS_FEATHER_ENABLED).boolValue(); }
+    int compositionMode() const { return getInfo(COMPOSITION_MODE).intValue(); }
+    /// Stroke opacity ceiling in percent (0..100).
+    qreal opacity() const { return getInfo(OPACITY_VALUE).realValue(); }
+    /// Paint load per dab in percent (0..100).
+    qreal flow() const { return getInfo(FLOW_VALUE).realValue(); }
+    /// Distance between dabs as a percentage of the dab width (0..100).
+    qreal spacing() const { return getInfo(SPACING_VALUE).realValue(); }
+    bool spacingPressureEnabled() const { return getInfo(SPACING_PRESSURE_ENABLED).boolValue(); }
+    /// 0 = off, 1 = stamp tip, 2 = paper pattern.
+    int textureMode() const { return getInfo(TEXTURE_MODE).intValue(); }
+    /// Texture scale in percent (10..300).
+    qreal textureScale() const { return getInfo(TEXTURE_SCALE).realValue(); }
+    /// Texture strength in percent (0..100).
+    qreal textureStrength() const { return getInfo(TEXTURE_STRENGTH).realValue(); }
 
 private:
     ToolProperties mToolProperties;

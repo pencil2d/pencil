@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -29,6 +29,7 @@ GNU General Public License for more details.
 #include "editor.h"
 #include "keyframe.h"
 #include "layermanager.h"
+#include "layergroup.h"
 #include "viewmanager.h"
 #include "object.h"
 #include "playbackmanager.h"
@@ -109,36 +110,43 @@ void TimeLineCells::setFrameSize(int size)
     updateContent();
 }
 
+QList<int> TimeLineCells::visibleLayerIndices() const
+{
+    QList<int> indices;
+    const Object* object = mEditor->object();
+    if (object == nullptr) { return indices; }
+
+    const Layer* current = mEditor->layers()->currentLayer();
+    const int mode = mEditor->typeFilter();
+    // Same order as the rows: highest layer index first.
+    for (int i = object->getLayerCount() - 1; i >= 0; --i)
+    {
+        const Layer* layer = object->getLayer(i);
+        if (layer != nullptr && LayerHierarchy::passesFilter(object->layerList(), layer, mode, current))
+        {
+            indices << i;
+        }
+    }
+    return indices;
+}
+
+int TimeLineCells::visibleRowOfLayer(int layerIndex) const
+{
+    const QList<int> indices = visibleLayerIndices();
+    return indices.indexOf(layerIndex);
+}
+
 int TimeLineCells::getLayerNumber(int y) const
 {
-    int layerNumber = mLayerOffset + (y - mOffsetY) / mLayerHeight;
+    if (y < mOffsetY) { return -1; }
 
-    int totalLayerCount = mEditor->object()->getLayerCount();
+    const QList<int> indices = visibleLayerIndices();
+    const int row = mLayerOffset + (y - mOffsetY) / mLayerHeight;
 
-    // Layers numbers are displayed in descending order
-    // The last row is layer 0
-    if (layerNumber <= totalLayerCount)
-        layerNumber = (totalLayerCount - 1) - layerNumber;
-    else
-        layerNumber = 0;
-
-    if (y < mOffsetY)
-    {
-        layerNumber = -1;
-    }
-
-    if (layerNumber >= totalLayerCount)
-    {
-        layerNumber = totalLayerCount;
-    }
-
-    //If the mouse release event if fired with mouse off the frame of the application
-    // mEditor->object()->getLayerCount() doesn't return the correct value.
-    if (layerNumber < -1)
-    {
-        layerNumber = -1;
-    }
-    return layerNumber;
+    if (row < indices.size()) { return indices.at(row); }
+    // Below the last visible row: the bottom layer, as before the filter existed.
+    if (row > indices.size() && !indices.isEmpty()) { return indices.last(); }
+    return -1;
 }
 
 int TimeLineCells::getInbetweenLayerNumber(int y) const {
@@ -157,7 +165,13 @@ int TimeLineCells::getInbetweenLayerNumber(int y) const {
 
 int TimeLineCells::getLayerY(int layerNumber) const
 {
-    return mOffsetY + (mEditor->object()->getLayerCount() - 1 - layerNumber - mLayerOffset)*mLayerHeight;
+    // Rows above this layer among the visible ones.
+    int rowsAbove = 0;
+    for (int index : visibleLayerIndices())
+    {
+        if (index > layerNumber) { rowsAbove++; }
+    }
+    return mOffsetY + (rowsAbove - mLayerOffset) * mLayerHeight;
 }
 
 void TimeLineCells::updateFrame(int frameNumber)
@@ -236,9 +250,11 @@ void TimeLineCells::drawContent()
     // Draw non-current layers
     const Object* object = mEditor->object();
     Q_ASSERT(object != nullptr);
+    const QList<int> shownLayers = visibleLayerIndices();
+    const int currentIndex = mEditor->layers()->currentLayerIndex();
     for (int i = 0; i < object->getLayerCount(); i++)
     {
-        if (i == mEditor->layers()->currentLayerIndex())
+        if (i == currentIndex || !shownLayers.contains(i))
         {
             continue;
         }
@@ -266,7 +282,11 @@ void TimeLineCells::drawContent()
 
     // Draw current layer
     const Layer* currentLayer = mEditor->layers()->currentLayer();
-    if (didDetachLayer())
+    if (!shownLayers.contains(currentIndex))
+    {
+        // The current layer is hidden by the type filter, so it has no row.
+    }
+    else if (didDetachLayer())
     {
         int layerYMouseMove = getLayerY(mEditor->layers()->currentLayerIndex()) + mMouseMoveY;
         if (mType == TIMELINE_CELL_TYPE::Tracks)
@@ -347,6 +367,7 @@ void TimeLineCells::drawContent()
         paintTicks(painter, palette);
 
         for (int i = 0; i < object->getLayerCount(); i++) {
+            if (!shownLayers.contains(i)) { continue; }
             paintSelectedFrames(painter, object->getLayer(i), i);
         }
     }
@@ -401,6 +422,7 @@ void TimeLineCells::paintTrack(QPainter& painter, const Layer* layer,
     if (layer->type() == Layer::VECTOR) col = QColor(70, 205, 123);
     if (layer->type() == Layer::SOUND) col = QColor(255, 141, 112);
     if (layer->type() == Layer::CAMERA) col = QColor(253, 202, 92);
+    if (layer->type() == Layer::GROUP) col = QColor(150, 150, 160);
     // Dim invisible layers
     if (!layer->visible()) col.setAlpha(64);
 
@@ -728,15 +750,16 @@ void TimeLineCells::paintEvent(QPaintEvent*)
 
         int currentFrame = mEditor->currentFrame();
         Layer* currentLayer = mEditor->layers()->currentLayer();
+        const bool currentShown = visibleRowOfLayer(mEditor->currentLayerIndex()) >= 0;
         KeyFrame* keyFrame = currentLayer->getKeyFrameWhichCovers(currentFrame);
-        if (keyFrame != nullptr)
+        if (keyFrame != nullptr && currentShown)
         {
             int recWidth = keyFrame->length() == 1 ? mFrameSize - 2 : mFrameSize * keyFrame->length();
             int recLeft = getFrameX(keyFrame->pos()) - (mFrameSize - 2);
             paintCurrentFrameBorder(painter, recLeft, getLayerY(mEditor->currentLayerIndex()) + 1, recWidth, mLayerHeight - 4);
         }
 
-        if (!mMovingFrames && mLayerPosMoveY != -1 && mLayerPosMoveY == mEditor->currentLayerIndex())
+        if (!mMovingFrames && mLayerPosMoveY != -1 && mLayerPosMoveY == mEditor->currentLayerIndex() && currentShown)
         {
             // This is terrible but well...
             int recTop = getLayerY(mLayerPosMoveY) + 1;
@@ -1172,7 +1195,7 @@ void TimeLineCells::editLayerProperties(LayerCamera* cameraLayer) const
     QRegularExpression regex("([\\x{FFEF}-\\x{FFFF}])+");
 
     CameraPropertiesDialog dialog(cameraLayer->name(), cameraLayer->getViewRect().width(),
-                                  cameraLayer->getViewRect().height());
+                                  cameraLayer->getViewRect().height(), const_cast<TimeLineCells*>(this));
     if (dialog.exec() != QDialog::Accepted)
     {
         return;
@@ -1183,7 +1206,7 @@ void TimeLineCells::editLayerProperties(LayerCamera* cameraLayer) const
     {
         mEditor->layers()->renameLayer(cameraLayer, name);
     }
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue(SETTING_FIELD_W, dialog.getWidth());
     settings.setValue(SETTING_FIELD_H, dialog.getHeight());
     cameraLayer->setViewRect(QRect(-dialog.getWidth() / 2, -dialog.getHeight() / 2, dialog.getWidth(), dialog.getHeight()));
@@ -1195,7 +1218,7 @@ void TimeLineCells::editLayerName(Layer* layer) const
     QRegularExpression regex("([\\x{FFEF}-\\x{FFFF}])+");
 
     bool ok;
-    QString name = QInputDialog::getText(nullptr, tr("Layer Properties"),
+    QString name = QInputDialog::getText(const_cast<TimeLineCells*>(this), tr("Layer Properties"),
                                          tr("Layer name:"), QLineEdit::Normal,
                                          layer->name(), &ok);
     name.replace(regex, "");

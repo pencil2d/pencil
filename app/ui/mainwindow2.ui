@@ -57,23 +57,44 @@
      <property name="title">
       <string>Import</string>
      </property>
-     <addaction name="separator"/>
-     <addaction name="actionImport_Image"/>
-     <addaction name="actionImport_ImageSeq"/>
-     <addaction name="actionImport_ImageSeqNum"/>
-     <addaction name="actionImport_MovieVideo"/>
-     <addaction name="actionImport_AnimatedImage"/>
-     <addaction name="actionImportLayers_from_pclx"/>
-     <addaction name="separator"/>
-     <addaction name="actionImport_Sound"/>
-     <addaction name="actionImport_MovieAudio"/>
-     <addaction name="separator"/>
-     <addaction name="actionImport_Replace_Palette"/>
-     <addaction name="actionImport_Append_Palette"/>
+     <widget class="QMenu" name="menuImportImage">
+      <property name="title">
+       <string>Import Image</string>
+      </property>
+      <addaction name="actionImport_Image"/>
+      <addaction name="actionImport_ImageSeq"/>
+      <addaction name="actionImport_ImageSeqNum"/>
+      <addaction name="actionImportLayers_from_pclx"/>
+     </widget>
+     <widget class="QMenu" name="menuImportVideo">
+      <property name="title">
+       <string>Import Video</string>
+      </property>
+      <addaction name="actionImport_MovieVideo"/>
+      <addaction name="actionImport_AnimatedImage"/>
+     </widget>
+     <widget class="QMenu" name="menuImportAudio">
+      <property name="title">
+       <string>Import Audio</string>
+      </property>
+      <addaction name="actionImport_Sound"/>
+      <addaction name="actionImport_MovieAudio"/>
+     </widget>
+     <widget class="QMenu" name="menuImportPalette">
+      <property name="title">
+       <string>Import Palette</string>
+      </property>
+      <addaction name="actionImport_Replace_Palette"/>
+      <addaction name="actionImport_Append_Palette"/>
+     </widget>
+     <addaction name="menuImportImage"/>
+     <addaction name="menuImportVideo"/>
+     <addaction name="menuImportAudio"/>
+     <addaction name="menuImportPalette"/>
     </widget>
     <widget class="QMenu" name="menuExport">
      <property name="title">
-      <string>Export</string>
+      <string>Render Animation</string>
      </property>
      <addaction name="separator"/>
      <addaction name="actionExport_Movie"/>
@@ -91,19 +112,14 @@
     <addaction name="menuImport"/>
     <addaction name="menuExport"/>
     <addaction name="separator"/>
+    <addaction name="actionPreference"/>
+    <addaction name="separator"/>
     <addaction name="actionExit"/>
    </widget>
    <widget class="QMenu" name="menuEdit">
     <property name="title">
      <string>Edit</string>
     </property>
-    <widget class="QMenu" name="menuSelection">
-     <property name="title">
-      <string>Selection</string>
-     </property>
-     <addaction name="actionFlip_X"/>
-     <addaction name="actionFlip_Y"/>
-    </widget>
     <widget class="QMenu" name="menuPrepare_scanned_drawings">
      <property name="title">
       <string>Prepare Scanned Drawings</string>
@@ -119,15 +135,15 @@
     <addaction name="actionPaste"/>
     <addaction name="actionPaste_Previous"/>
     <addaction name="actionClearFrame"/>
-    <addaction name="separator"/>
-    <addaction name="menuSelection"/>
+    <addaction name="actionFlip_X"/>
+    <addaction name="actionFlip_Y"/>
     <addaction name="separator"/>
     <addaction name="actionSelect_All"/>
     <addaction name="actionDeselect_All"/>
     <addaction name="separator"/>
-    <addaction name="menuPrepare_scanned_drawings"/>
+    <addaction name="actionCanvas_Color"/>
     <addaction name="separator"/>
-    <addaction name="actionPreference"/>
+    <addaction name="menuPrepare_scanned_drawings"/>
    </widget>
    <widget class="QMenu" name="menuView">
     <property name="title">
@@ -216,6 +232,7 @@
     <addaction name="actionShowInvisibleLines"/>
     <addaction name="actionShowOutlinesOnly"/>
     <addaction name="separator"/>
+    <addaction name="actionCanvasOnly"/>
    </widget>
    <widget class="QMenu" name="menuAnimation">
     <property name="title">
@@ -252,24 +269,6 @@
     <addaction name="separator"/>
     <addaction name="actionReposition_Selected_Frames"/>
     <addaction name="menuTimeline_Selection"/>
-   </widget>
-   <widget class="QMenu" name="menuTools">
-    <property name="title">
-     <string>Tools</string>
-    </property>
-    <addaction name="actionPencil"/>
-    <addaction name="actionEraser"/>
-    <addaction name="actionSelect"/>
-    <addaction name="actionMove"/>
-    <addaction name="actionPen"/>
-    <addaction name="actionHand"/>
-    <addaction name="actionPolyline"/>
-    <addaction name="actionBucket"/>
-    <addaction name="actionEyedropper"/>
-    <addaction name="actionBrush"/>
-    <addaction name="actionSmudge"/>
-    <addaction name="separator"/>
-    <addaction name="actionResetToolsDefault"/>
    </widget>
    <widget class="QMenu" name="menuLayer">
     <property name="title">
@@ -312,24 +311,17 @@
    </widget>
    <widget class="QMenu" name="menuWindows">
     <property name="title">
-     <string>Windows</string>
+     <string>Settings</string>
     </property>
-    <widget class="QMenu" name="menuToolbars">
-     <property name="title">
-      <string>Toolbars</string>
-     </property>
-    </widget>
     <addaction name="actionResetWindows"/>
     <addaction name="actionLockWindows"/>
     <addaction name="separator"/>
-    <addaction name="menuToolbars"/>
-    <addaction name="actionStatusBar"/>
+    <addaction name="actionResetToolsDefault"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
    <addaction name="menuView"/>
    <addaction name="menuAnimation"/>
-   <addaction name="menuTools"/>
    <addaction name="menuLayer"/>
    <addaction name="menuWindows"/>
    <addaction name="menuHelp"/>
@@ -400,27 +392,27 @@
   </action>
   <action name="actionImport_Image">
    <property name="text">
-    <string>Image...</string>
+    <string>Import Still Image</string>
    </property>
   </action>
   <action name="actionImport_ImageSeq">
    <property name="text">
-    <string>Image Sequence...</string>
+    <string>Import Frames</string>
    </property>
   </action>
   <action name="actionImport_MovieVideo">
    <property name="text">
-    <string>Movie Video...</string>
+    <string>Import Movie</string>
    </property>
   </action>
   <action name="actionImport_Sound">
    <property name="text">
-    <string>Sound...</string>
+    <string>Import Sound</string>
    </property>
   </action>
   <action name="actionImport_ImageSeqNum">
    <property name="text">
-    <string>Image Predefined set...</string>
+    <string>Import Keyframes</string>
    </property>
   </action>
   <action name="actionUndo">
@@ -475,6 +467,11 @@
    </property>
    <property name="text">
     <string>Paste</string>
+   </property>
+  </action>
+  <action name="actionCanvas_Color">
+   <property name="text">
+    <string>Canvas Color...</string>
    </property>
   </action>
   <action name="actionSelect_All">
@@ -715,15 +712,6 @@
     <string>Smudge</string>
    </property>
   </action>
-  <action name="actionPen">
-   <property name="icon">
-    <iconset resource="../data/app.qrc">
-     <normaloff>:/icons/themes/playful/tools/tool-pen.svg</normaloff>:/icons/themes/playful/tools/tool-pen.svg</iconset>
-   </property>
-   <property name="text">
-    <string>Pen</string>
-   </property>
-  </action>
   <action name="actionHand">
    <property name="icon">
     <iconset resource="../data/app.qrc">
@@ -731,15 +719,6 @@
    </property>
    <property name="text">
     <string>Hand</string>
-   </property>
-  </action>
-  <action name="actionPencil">
-   <property name="icon">
-    <iconset resource="../data/app.qrc">
-     <normaloff>:/icons/themes/playful/tools/tool-pencil.svg</normaloff>:/icons/themes/playful/tools/tool-pencil.svg</iconset>
-   </property>
-   <property name="text">
-    <string>Pencil</string>
    </property>
   </action>
   <action name="actionBucket">
@@ -826,10 +805,10 @@
   </action>
   <action name="actionResetToolsDefault">
    <property name="text">
-    <string>Reset to default</string>
+    <string>Reset all tools</string>
    </property>
    <property name="toolTip">
-    <string>Reset to default</string>
+    <string>Reset all tools</string>
    </property>
   </action>
   <action name="actionNext_KeyFrame">
@@ -891,7 +870,7 @@
   </action>
   <action name="actionWebsite">
    <property name="text">
-    <string>Pencil2D Website</string>
+    <string>Vibe2D Website</string>
    </property>
   </action>
   <action name="actionReport_Bug">
@@ -909,7 +888,7 @@
   </action>
   <action name="actionImport_AnimatedImage">
    <property name="text">
-    <string>Animated Image...</string>
+    <string>Import Animated Image</string>
    </property>
   </action>
   <action name="actionExport_Animated_GIF">
@@ -924,12 +903,12 @@
   </action>
   <action name="actionForum">
    <property name="text">
-    <string>Pencil2D Forum</string>
+    <string>Vibe2D Forum</string>
    </property>
   </action>
   <action name="actionDiscord">
    <property name="text">
-    <string>Pencil2D Discord</string>
+    <string>Vibe2D Discord</string>
    </property>
   </action>
   <action name="actionZoom200">
@@ -984,17 +963,17 @@
   </action>
   <action name="actionImport_MovieAudio">
    <property name="text">
-    <string>Movie Audio...</string>
+    <string>Import Movie Audio</string>
    </property>
   </action>
   <action name="actionImport_Append_Palette">
    <property name="text">
-    <string>Append to Palette...</string>
+    <string>Merge Palette</string>
    </property>
   </action>
   <action name="actionImport_Replace_Palette">
    <property name="text">
-    <string>Replace Palette...</string>
+    <string>Overwrite Palette</string>
    </property>
   </action>
   <action name="actionChangeLineColorCurrent_keyframe">
@@ -1009,7 +988,7 @@
   </action>
   <action name="actionImportLayers_from_pclx">
    <property name="text">
-    <string>Layers from Project file...</string>
+    <string>Import Project Layers</string>
    </property>
   </action>
   <action name="actionVisibilityCurrentLayerOnly">
@@ -1092,6 +1071,14 @@
   <action name="actionRemove_Frames">
    <property name="text">
     <string>Remove Frames</string>
+   </property>
+  </action>
+  <action name="actionCanvasOnly">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Canvas Only</string>
    </property>
   </action>
   <action name="actionStatusBar">

@@ -8,16 +8,16 @@ on:
 jobs:
   ghp:
     name: GitHub Pages
-    if: github.repository_owner == 'pencil2d'
+    if: github.repository_owner == 'vibe2d'
     runs-on: ubuntu-latest
 
     steps:
-    - name: Check out Pencil2D source code
+    - name: Check out Vibe2D source code
       uses: actions/checkout@v7
     - name: Check out the documentation repository
       uses: actions/checkout@v7
       with:
-        repository: pencil2d/pencil-docs
+        repository: vibe2d/pencil-docs
         token: ${{secrets.docs_repo_token}}
         path: gh-pages
 

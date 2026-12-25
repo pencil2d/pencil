@@ -12,8 +12,10 @@ set(CORE_LIB_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/external/platformhandler.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/bitmapbucket.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/bitmapimage.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/blendcompositor.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/tile.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/tiledbuffer.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/brushtexture.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/vector/bezierarea.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/vector/beziercurve.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/vector/colorref.h
@@ -55,6 +57,7 @@ set(CORE_LIB_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layerbitmap.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layercamera.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layersound.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layergroup.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layervector.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/object.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/objectdata.h
@@ -74,7 +77,9 @@ set(CORE_LIB_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/radialoffsettool.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/selecttool.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/smudgetool.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/strokeengine.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/strokeinterpolator.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/strokeprofile.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/stroketool.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/toolproperties.h
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/transformtool.h
@@ -108,8 +113,10 @@ set(CORE_LIB_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/canvaspainter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/bitmapbucket.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/bitmapimage.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/blendcompositor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/tile.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/tiledbuffer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/bitmap/brushtexture.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/vector/bezierarea.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/vector/beziercurve.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/graphics/vector/colorref.cpp
@@ -151,6 +158,7 @@ set(CORE_LIB_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layerbitmap.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layercamera.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layersound.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layergroup.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/layervector.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/object.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/structure/objectdata.cpp
@@ -170,7 +178,9 @@ set(CORE_LIB_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/radialoffsettool.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/selecttool.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/smudgetool.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/strokeengine.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/strokeinterpolator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/strokeprofile.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/stroketool.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/tool/transformtool.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/util/autosaverbytime.cpp

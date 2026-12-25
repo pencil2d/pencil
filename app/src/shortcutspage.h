@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -50,14 +50,17 @@ private slots:
     void loadShortcutsButtonClicked();
     void restoreShortcutsButtonClicked();
     void clearButtonClicked();
+    void filterShortcuts(const QString& text);
 
 private:
     bool isKeySequenceExist(const QSettings&, QString, QKeySequence);
     void removeDuplicateKeySequence(QSettings*, QKeySequence);
     void treeModelLoadShortcutsSetting();
+    void applyShortcutFilter();
 
     QStandardItemModel* m_treeModel = nullptr;
     QModelIndex m_currentItemIndex;
+    QString m_searchText;
 
     Ui::ShortcutsPage* ui = nullptr;
 

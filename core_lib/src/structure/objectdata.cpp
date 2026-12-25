@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -20,7 +20,7 @@ GNU General Public License for more details.
 
 ObjectData::ObjectData()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     mFps = settings.value(SETTING_FPS).toInt();
     if (mFps < 1)
         mFps = 12;

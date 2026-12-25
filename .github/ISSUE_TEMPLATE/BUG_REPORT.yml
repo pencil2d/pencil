@@ -7,7 +7,7 @@ labels: [
 body:
   - type: input
     attributes:
-      label: Pencil2D version
+      label: Vibe2D version
       placeholder: 0.7.0
       description: Look at Title bar or "About" dialog
     validations:

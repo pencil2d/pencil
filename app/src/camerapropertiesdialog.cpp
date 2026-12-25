@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -17,12 +17,14 @@ GNU General Public License for more details.
 
 #include "camerapropertiesdialog.h"
 #include "ui_camerapropertiesdialog.h"
+#include "app_util.h"
 
-CameraPropertiesDialog::CameraPropertiesDialog(const QString& name, int width, int height) :
-    QDialog(),
+CameraPropertiesDialog::CameraPropertiesDialog(const QString& name, int width, int height, QWidget* parent) :
+    QDialog(parent),
     ui(new Ui::CameraPropertiesDialog)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
 
     ui->nameBox->setText(name);
     ui->widthBox->setValue(width);

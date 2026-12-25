@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -20,6 +20,9 @@ GNU General Public License for more details.
 #include <QSettings>
 #include <QDebug>
 
+#include "brushtextureoptionswidget.h"
+#include "collapsiblesection.h"
+#include "handoptionswidget.h"
 #include "cameraoptionswidget.h"
 #include "bucketoptionswidget.h"
 #include "strokeoptionswidget.h"
@@ -58,11 +61,20 @@ void ToolOptionWidget::initUI()
     mCameraOptionsWidget->setHidden(true);
     
     mStrokeOptionsWidget = new StrokeOptionsWidget(editor(), this);
+    mMainSettingsSection = new CollapsibleSection(tr("Main Settings"), mStrokeOptionsWidget, this);
+
+    mBrushTextureOptionsWidget = new BrushTextureOptionsWidget(editor(), this);
+    mBrushTextureOptionsWidget->initUI();
+    mTextureSection = new CollapsibleSection(tr("Texture"), mBrushTextureOptionsWidget, this);
+
     mTransformOptionsWidget = new TransformOptionsWidget(editor(), this);
+    mHandOptionsWidget = new HandOptionsWidget(editor(), this);
     ui->scrollAreaWidgetContents->layout()->addWidget(mBucketOptionsWidget);
     ui->scrollAreaWidgetContents->layout()->addWidget(mCameraOptionsWidget);
-    ui->scrollAreaWidgetContents->layout()->addWidget(mStrokeOptionsWidget);
+    ui->scrollAreaWidgetContents->layout()->addWidget(mMainSettingsSection);
+    ui->scrollAreaWidgetContents->layout()->addWidget(mTextureSection);
     ui->scrollAreaWidgetContents->layout()->addWidget(mTransformOptionsWidget);
+    ui->scrollAreaWidgetContents->layout()->addWidget(mHandOptionsWidget);
     ui->scrollAreaWidgetContents->layout()->addItem(new QSpacerItem(0, 0, QSizePolicy::MinimumExpanding, QSizePolicy::Expanding));
 
     makeConnectionToEditor(editor());
@@ -97,8 +109,17 @@ void ToolOptionWidget::updateUIForTool(BaseTool* tool)
 {
     setWidgetVisibility(mBucketOptionsWidget, tool->type() == BUCKET);
     setWidgetVisibility(mCameraOptionsWidget, tool->type() == CAMERA);
-    setWidgetVisibility(mStrokeOptionsWidget, editor()->tools()->isStrokeTool(tool));
+    const bool isStroke = editor()->tools()->isStrokeTool(tool);
+    setWidgetVisibility(mStrokeOptionsWidget, isStroke);
+    mMainSettingsSection->setVisible(isStroke);
+
+    // Texture is a Brush-only setting, so its section is shown for the Brush tool alone.
+    const bool isBrush = tool->type() == BRUSH;
+    setWidgetVisibility(mBrushTextureOptionsWidget, isBrush);
+    mTextureSection->setVisible(isBrush);
+
     setWidgetVisibility(mTransformOptionsWidget, editor()->tools()->isTransformTool(tool));
+    setWidgetVisibility(mHandOptionsWidget, tool->type() == HAND);
 }
 
 void ToolOptionWidget::onLayerChanged(int layerIndex)

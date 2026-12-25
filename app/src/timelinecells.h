@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -62,6 +62,12 @@ public:
     bool didDetachLayer() const;
 
     void showCameraMenu(QPoint pos);
+
+    // Layers that pass the layer panel's type filter, top row first (see Editor::typeFilter).
+    QList<int> visibleLayerIndices() const;
+    int visibleLayerCount() const { return visibleLayerIndices().size(); }
+    // Row of a layer among the visible rows, or -1 if the filter hides it.
+    int visibleRowOfLayer(int layerIndex) const;
 
 signals:
     void mouseMovedY(int);

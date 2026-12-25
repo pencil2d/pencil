@@ -1,6 +1,6 @@
 #-------------------------------------------------
 #
-# Unit Test Project of Pencil2D
+# Unit Test Project of Vibe2D
 #
 #-------------------------------------------------
 
@@ -37,6 +37,8 @@ SOURCES += \
     src/test_layercamera.cpp \
     src/test_layermanager.cpp \
     src/test_layersound.cpp \
+    src/test_layergroup.cpp \
+    src/test_blendmode.cpp \
     src/test_layervector.cpp \
     src/test_object.cpp \
     src/test_filemanager.cpp \
@@ -44,6 +46,8 @@ SOURCES += \
     src/test_bitmapbucket.cpp \
     src/test_propertyinfo.cpp \
     src/test_qminiz.cpp \
+    src/test_strokeengine.cpp \
+    src/test_legacybrushbehavior.cpp \
     src/test_toolsettings.cpp \
     src/test_vectorimage.cpp \
     src/test_viewmanager.cpp \

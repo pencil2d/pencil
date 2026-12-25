@@ -102,6 +102,6 @@
         <file>icons/themes/playful/window/window-close-button-normal.svg</file>
     </qresource>
     <qresource prefix="/app">
-        <file>pencil2d_quick_guide.pdf</file>
+        <file>vibe2d_quick_guide.pdf</file>
     </qresource>
 </RCC>

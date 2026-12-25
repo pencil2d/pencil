@@ -34,7 +34,7 @@
      <item>
       <widget class="SpinSlider" name="sizeSlider" native="true">
        <property name="toolTip">
-        <string>Set Stroke Width &lt;br&gt;&lt;b&gt;[SHIFT]+drag&lt;/b&gt;&lt;br&gt;for quick adjustment</string>
+        <string>Set Stroke Size &lt;br&gt;&lt;b&gt;[SHIFT]+drag&lt;/b&gt;&lt;br&gt;for quick adjustment</string>
        </property>
       </widget>
      </item>
@@ -56,7 +56,7 @@
         <double>0.500000000000000</double>
        </property>
        <property name="maximum">
-        <double>200.000000000000000</double>
+        <double>1000.000000000000000</double>
        </property>
        <property name="value">
         <double>1.500000000000000</double>
@@ -66,11 +66,87 @@
     </layout>
    </item>
    <item>
+    <widget class="QCheckBox" name="usePressureBox">
+     <property name="toolTip">
+      <string>Vary strokes based on pressure when drawing on a tablet</string>
+     </property>
+     <property name="text">
+      <string comment="Tool options">Size Pressure</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="separatorSize">
+     <property name="frameShape">
+      <enum>QFrame::Shape::HLine</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_opacity">
+     <item>
+      <widget class="SpinSlider" name="opacitySlider" native="true">
+       <property name="toolTip">
+        <string>Set Stroke Opacity</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="opacitySpinBox">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>60</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="minimum">
+        <double>1.000000000000000</double>
+       </property>
+       <property name="maximum">
+        <double>100.000000000000000</double>
+       </property>
+       <property name="value">
+        <double>100.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="enginePressureOpacityBox">
+     <property name="toolTip">
+      <string>Lower the dab opacity when drawing with less pressure</string>
+     </property>
+     <property name="text">
+      <string>Opacity Pressure</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="separatorOpacity">
+     <property name="frameShape">
+      <enum>QFrame::Shape::HLine</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
       <widget class="SpinSlider" name="featherSlider" native="true">
        <property name="toolTip">
-        <string>Set Stroke Feather &lt;br&gt;&lt;b&gt;[CTRL]+drag&lt;/b&gt;&lt;br&gt;for quick adjustment</string>
+        <string>Set Stroke Hardness &lt;br&gt;&lt;b&gt;[CTRL]+drag&lt;/b&gt;&lt;br&gt;for quick adjustment</string>
        </property>
       </widget>
      </item>
@@ -95,11 +171,107 @@
         <double>99.000000000000000</double>
        </property>
        <property name="value">
-        <double>5.000000000000000</double>
+        <double>52.000000000000000</double>
        </property>
       </widget>
      </item>
     </layout>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="engineAlwaysFeatherBox">
+     <property name="toolTip">
+      <string>Always draw with feather, regardless of the Use Feather option</string>
+     </property>
+     <property name="text">
+      <string>Hardness Pressure</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="separatorHardness">
+     <property name="frameShape">
+      <enum>QFrame::Shape::HLine</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_spacing">
+     <item>
+      <widget class="SpinSlider" name="spacingSlider" native="true">
+       <property name="toolTip">
+        <string>Set distance between dabs, as a percentage of the dab size</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="spacingSpinBox">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>60</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="minimum">
+        <double>1.000000000000000</double>
+       </property>
+       <property name="maximum">
+        <double>300.000000000000000</double>
+       </property>
+       <property name="value">
+        <double>12.500000000000000</double>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="spacingPressureBox">
+     <property name="toolTip">
+      <string>Scale the spacing between dabs by pressure</string>
+     </property>
+     <property name="text">
+      <string>Spacing Pressure</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="separatorSpacing">
+     <property name="frameShape">
+      <enum>QFrame::Shape::HLine</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="useAABox">
+     <property name="toolTip">
+      <string>Use anti-aliasing to create smooth edges</string>
+     </property>
+     <property name="text">
+      <string comment="Brush AA">Anti-Aliasing</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="separatorAA">
+     <property name="frameShape">
+      <enum>QFrame::Shape::HLine</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+    </widget>
    </item>
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="0,1">
@@ -185,26 +357,6 @@
        </property>
        <property name="text">
         <string comment="Tool options">Bézier</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QCheckBox" name="usePressureBox">
-       <property name="toolTip">
-        <string>Vary strokes based on pressure when drawing on a tablet</string>
-       </property>
-       <property name="text">
-        <string comment="Tool options">Pressure</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QCheckBox" name="useAABox">
-       <property name="toolTip">
-        <string>Use anti-aliasing to create smooth edges</string>
-       </property>
-       <property name="text">
-        <string comment="Brush AA">Anti-Aliasing</string>
        </property>
       </widget>
      </item>

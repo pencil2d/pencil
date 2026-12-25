@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -32,8 +32,10 @@ GNU General Public License for more details.
 #include "layerbitmap.h"
 #include "layervector.h"
 #include "layersound.h"
+#include "layergroup.h"
 #include "layercamera.h"
 
+#include "blendcompositor.h"
 #include "util.h"
 #include "bitmapimage.h"
 #include "vectorimage.h"
@@ -94,7 +96,7 @@ bool Object::loadXML(const QDomElement& docElem, ProgressCallback progressForwar
             continue;
         }
 
-        Layer* newLayer;
+        Layer* newLayer = nullptr;
         switch (element.attribute("type").toInt())
         {
         case Layer::BITMAP:
@@ -109,13 +111,29 @@ bool Object::loadXML(const QDomElement& docElem, ProgressCallback progressForwar
         case Layer::CAMERA:
             newLayer = new LayerCamera(getUniqueLayerID());
             break;
+        case Layer::GROUP:
+            newLayer = new LayerGroup(getUniqueLayerID());
+            break;
         default:
-            Q_UNREACHABLE();
+            // Unknown type (e.g. written by a newer version): skip it instead of crashing.
+            qWarning() << "[Object] skipping layer with unknown type" << element.attribute("type");
+            continue;
         }
         mLayers.append(newLayer);
         newLayer->loadDomElement(element, dataDirPath, progressForward);
     }
+
+    // Files may reference parents that were skipped or listed in the wrong order.
+    LayerHierarchy::repair(mLayers);
     return true;
+}
+
+LayerGroup* Object::addNewGroupLayer()
+{
+    // Appended at the root. A new group has no children, so the list stays valid.
+    LayerGroup* group = new LayerGroup(getUniqueLayerID());
+    mLayers.append(group);
+    return group;
 }
 
 LayerBitmap* Object::addNewBitmapLayer()
@@ -175,7 +193,7 @@ void Object::createWorkingDir()
     QString strWorkingDir;
     do
     {
-        strWorkingDir = QString("%1/Pencil2D/%2_%3_%4/").arg(QDir::tempPath(),
+        strWorkingDir = QString("%1/Vibe2D/%2_%3_%4/").arg(QDir::tempPath(),
                                                              projectName,
                                                              PFF_TMP_DECOMPRESS_EXT,
                                                              uniqueString(8));
@@ -719,32 +737,87 @@ void Object::paintImage(QPainter& painter,int frameNumber,
     if (background)
     {
         painter.setPen(Qt::NoPen);
-        painter.setBrush(Qt::white);
+        painter.setBrush(mData.hasCanvasColor() ? mData.canvasColor() : QColor(Qt::white));
         painter.setWorldMatrixEnabled(false);
         painter.drawRect(QRect(0, 0, painter.device()->width(), painter.device()->height()));
         painter.setWorldMatrixEnabled(true);
     }
 
+    paintLayerTree(painter, frameNumber, antialiasing, 0);
+}
+
+void Object::paintLayerTree(QPainter& painter, int frameNumber, bool antialiasing, int parentId) const
+{
     for (Layer* layer : mLayers)
     {
-        if (!layer->visible())
+        if (layer->parentId() != parentId || !layer->visible())
         {
             continue;
         }
 
         painter.setOpacity(1.0);
 
+        if (layer->type() == Layer::GROUP)
+        {
+            const auto* group = static_cast<const LayerGroup*>(layer);
+            const QRect deviceRect(0, 0, painter.device()->width(), painter.device()->height());
+
+            // Same rule as the canvas: a group only needs an isolated buffer when it has
+            // opacity, a blend mode, or blended children. Otherwise its children are painted directly.
+            if (!groupNeedsBuffer(group))
+            {
+                paintLayerTree(painter, frameNumber, antialiasing, layer->id());
+                continue;
+            }
+
+            // The group is composited as one unit: its children are drawn into
+            // an isolated buffer, then the buffer is blended with the group's opacity and mode.
+            QImage buffer(deviceRect.size(), QImage::Format_ARGB32_Premultiplied);
+            buffer.fill(Qt::transparent);
+            {
+                QPainter groupPainter(&buffer);
+                groupPainter.setRenderHints(painter.renderHints());
+                groupPainter.setWorldTransform(painter.worldTransform());
+                paintLayerTree(groupPainter, frameNumber, antialiasing, layer->id());
+            }
+
+            painter.save();
+            painter.setOpacity(group->opacity());
+            BlendCompositor::composite(painter, buffer, group->blendMode(), deviceRect);
+            painter.restore();
+            continue;
+        }
+
         if (layer->type() == Layer::BITMAP)
         {
-
             LayerBitmap* layerBitmap = static_cast<LayerBitmap*>(layer);
             BitmapImage* bitmap = layerBitmap->getLastBitmapImageAtFrame(frameNumber);
             if (bitmap)
             {
-                painter.setOpacity(bitmap->getOpacity());
-                bitmap->paintImage(painter);
+                if (layer->blendMode() == Layer::BLEND_NORMAL)
+                {
+                    painter.setOpacity(bitmap->getOpacity());
+                    bitmap->paintImage(painter);
+                }
+                else
+                {
+                    // The layer is drawn alone, then blended with what is below it.
+                    const QRect deviceRect(0, 0, painter.device()->width(), painter.device()->height());
+                    QImage buffer(deviceRect.size(), QImage::Format_ARGB32_Premultiplied);
+                    buffer.fill(Qt::transparent);
+                    {
+                        QPainter layerPainter(&buffer);
+                        layerPainter.setRenderHints(painter.renderHints());
+                        layerPainter.setWorldTransform(painter.worldTransform());
+                        layerPainter.setOpacity(bitmap->getOpacity());
+                        bitmap->paintImage(layerPainter);
+                    }
+                    painter.save();
+                    painter.setOpacity(1.0);
+                    BlendCompositor::composite(painter, buffer, layer->blendMode(), deviceRect);
+                    painter.restore();
+                }
             }
-
         }
         // paints the vector images
         if (layer->type() == Layer::VECTOR)
@@ -753,11 +826,49 @@ void Object::paintImage(QPainter& painter,int frameNumber,
             VectorImage* vec = layerVector->getLastVectorImageAtFrame(frameNumber);
             if (vec)
             {
-                painter.setOpacity(vec->getOpacity());
-                vec->paintImage(painter, *this, false, false, antialiasing);
+                if (layer->blendMode() == Layer::BLEND_NORMAL)
+                {
+                    painter.setOpacity(vec->getOpacity());
+                    vec->paintImage(painter, *this, false, false, antialiasing);
+                }
+                else
+                {
+                    const QRect deviceRect(0, 0, painter.device()->width(), painter.device()->height());
+                    QImage buffer(deviceRect.size(), QImage::Format_ARGB32_Premultiplied);
+                    buffer.fill(Qt::transparent);
+                    {
+                        QPainter layerPainter(&buffer);
+                        layerPainter.setRenderHints(painter.renderHints());
+                        layerPainter.setWorldTransform(painter.worldTransform());
+                        layerPainter.setOpacity(vec->getOpacity());
+                        vec->paintImage(layerPainter, *this, false, false, antialiasing);
+                    }
+                    painter.save();
+                    painter.setOpacity(1.0);
+                    BlendCompositor::composite(painter, buffer, layer->blendMode(), deviceRect);
+                    painter.restore();
+                }
             }
         }
     }
+}
+
+bool Object::groupNeedsBuffer(const LayerGroup* group) const
+{
+    if (group->opacity() < 1.0 || group->blendMode() != Layer::BLEND_NORMAL)
+    {
+        return true;
+    }
+    for (int id : LayerHierarchy::subtreeIds(mLayers, group->id()))
+    {
+        if (id == group->id()) { continue; }
+        const Layer* child = findLayerById(id);
+        if (child != nullptr && child->blendMode() != Layer::BLEND_NORMAL)
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 QString Object::copyFileToDataFolder(const QString& strFilePath)
@@ -905,7 +1016,7 @@ Status Object::exportIm(int frame, const QTransform& view, QSize cameraSize, QSi
 {
     QImage imageToExport(exportSize, QImage::Format_ARGB32_Premultiplied);
 
-    QColor bgColor = Qt::white;
+    QColor bgColor = mData.hasCanvasColor() ? mData.canvasColor() : QColor(Qt::white);
     if (transparency)
         bgColor.setAlpha(0);
     imageToExport.fill(bgColor);

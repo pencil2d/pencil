@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -18,6 +18,7 @@ GNU General Public License for more details.
 #include "camerapainter.h"
 
 #include <QPainter>
+#include <QPainterPath>
 #include <QPixmap>
 #include "object.h"
 #include "layercamera.h"
@@ -149,7 +150,9 @@ void CameraPainter::paintVisuals(QPainter& painter, const QRect& blitRect)
 
     QTransform camTransform = cameraLayerBelow->getViewAtFrame(mFrameIndex);
     QRect cameraRect = cameraLayerBelow->getViewRect();
-    paintBorder(visualsPainter, camTransform, cameraRect);
+    if (!mDrawOverBorders) {
+        paintBorder(visualsPainter, camTransform, cameraRect);
+    }
 
     painter.setWorldMatrixEnabled(false);
     painter.drawPixmap(mZeroPoint, mCameraPixmap);
@@ -163,17 +166,21 @@ void CameraPainter::paintBorder(QPainter& painter, const QTransform& camTransfor
     painter.setOpacity(1.0);
     painter.setWorldMatrixEnabled(true);
     painter.setPen(Qt::NoPen);
-    painter.setBrush(QColor(0, 0, 0, 80));
+    const int alpha = qBound(0, mOutsideCameraOpacity, 100) * 255 / 100;
+    painter.setBrush(QColor(0, 0, 0, alpha));
     painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
 
     QTransform viewInverse = mViewTransform.inverted();
     QRect boundingRect = viewInverse.mapRect(viewRect);
 
-    QPolygon camPoly = camTransform.inverted().map(QPolygon(camRect));
-    QPolygon boundingRectPoly = boundingRect;
-    QPolygon visibleCanvasPoly = boundingRectPoly.subtracted(camPoly);
+    // Exact float geometry: subtracting integer polygons left unshaded slivers along the border.
+    QPainterPath camPath;
+    camPath.addPolygon(camTransform.inverted().map(QPolygonF(QRectF(camRect))));
+    QPainterPath outsidePath;
+    outsidePath.addRect(QRectF(boundingRect));
+    outsidePath = outsidePath.subtracted(camPath);
 
-    painter.drawPolygon(visibleCanvasPoly);
+    painter.drawPath(outsidePath);
 
     painter.restore();
 }
@@ -194,14 +201,14 @@ void CameraPainter::paintOnionSkinning(QPainter& painter, const LayerCamera* cam
         if (state == OnionSkinPaintState::PREV) {
 
             if (mOnionSkinOptions.colorizePrevFrames) {
-                onionSkinPen.setColor(Qt::red);
+                onionSkinPen.setColor(mOnionSkinOptions.prevColor);
             }
 
             painter.setPen(onionSkinPen);
             painter.drawPolygon(cameraPolygon);
         } else if (state == OnionSkinPaintState::NEXT) {
             if (mOnionSkinOptions.colorizeNextFrames) {
-                onionSkinPen.setColor(Qt::blue);
+                onionSkinPen.setColor(mOnionSkinOptions.nextColor);
             }
 
             painter.setPen(onionSkinPen);

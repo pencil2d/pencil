@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -208,7 +208,7 @@ bool FileManager::loadObject(Object* object, const QDomElement& root)
             {
                 if (appVersion < fileVersion)
                 {
-                    qWarning() << "You are opening a newer project file in an older version of Pencil2D!";
+                    qWarning() << "You are opening a newer project file in an older version of Vibe2D!";
                 }
             }
         }
@@ -359,7 +359,7 @@ Status FileManager::save(const Object* object, const QString& sFileName)
         }
 
         dd << "Miniz: Zipping...";
-        Status stMiniz = MiniZ::compressFolder(sFileName, sTempWorkingFolder, filesToZip, "application/x-pencil2d-pclx");
+        Status stMiniz = MiniZ::compressFolder(sFileName, sTempWorkingFolder, filesToZip, "application/x-vibe2d-pclx");
         if (!stMiniz.ok())
         {
             dd.collect(stMiniz.details());
@@ -455,6 +455,17 @@ QDomElement FileManager::saveProjectData(const ObjectData* data, QDomDocument& x
     currentColorTag.setAttribute("a", color.alpha());
     rootTag.appendChild(currentColorTag);
 
+    if (data->hasCanvasColor())
+    {
+        QDomElement canvasColorTag = xmlDoc.createElement("canvasColor");
+        QColor canvasColor = data->canvasColor();
+        canvasColorTag.setAttribute("r", canvasColor.red());
+        canvasColorTag.setAttribute("g", canvasColor.green());
+        canvasColorTag.setAttribute("b", canvasColor.blue());
+        canvasColorTag.setAttribute("a", canvasColor.alpha());
+        rootTag.appendChild(canvasColorTag);
+    }
+
     // Current Layer
     QDomElement currentLayerTag = xmlDoc.createElement("currentLayer");
     currentLayerTag.setAttribute("value", data->getCurrentLayer());
@@ -512,6 +523,15 @@ void FileManager::extractProjectData(const QDomElement& element, ObjectData& dat
 
         data.setCurrentColor(QColor(r, g, b, a));
     }
+    else if (strName == "canvasColor")
+    {
+        int r = element.attribute("r", "255").toInt();
+        int g = element.attribute("g", "255").toInt();
+        int b = element.attribute("b", "255").toInt();
+        int a = element.attribute("a", "255").toInt();
+
+        data.setCanvasColor(QColor(r, g, b, a));
+    }
     else if (strName == "currentLayer")
     {
         data.setCurrentLayer(element.attribute("value", "0").toInt());
@@ -554,7 +574,7 @@ void FileManager::handleOpenProjectError(Status::ErrorCode error, const DebugDet
     QString title = tr("Could not open file");
     QString errorDesc;
     QString contactLinks = "<ul>"
-        "<li><a href=\"https://discuss.pencil2d.org/c/bugs\">Pencil2D Forum</a></li>"
+        "<li><a href=\"https://discuss.pencil2d.org/c/bugs\">Vibe2D Forum</a></li>"
         "<li><a href=\"https://github.com/pencil2d/pencil/issues/new\">Github</a></li>"
         "<li><a href=\"https://discord.gg/8FxdV2g\">Discord<\a></li>"
         "</ul>";
@@ -574,7 +594,7 @@ void FileManager::handleOpenProjectError(Status::ErrorCode error, const DebugDet
         // other cases
         errorDesc = tr("There was an error processing your file. "
             "This usually means that your project has been at least partially corrupted. "
-            "Try again with a newer version of Pencil2D, "
+            "Try again with a newer version of Vibe2D, "
             "or try to use a backup file if you have one. "
             "If you contact us through one of our official channels we may be able to help you."
             "For reporting issues, the best places to reach us are:");
@@ -727,7 +747,7 @@ Status FileManager::writeMainXml(const Object* object, const QString& mainXmlPat
     QDomElement objectElement = object->saveXML(xmlDoc);
     root.appendChild(objectElement);
 
-    // save Pencil2D version
+    // save Vibe2D version
     QDomElement versionElem = xmlDoc.createElement("version");
     versionElem.appendChild(xmlDoc.createTextNode(QString(APP_VERSION)));
     root.appendChild(versionElem);
@@ -862,20 +882,20 @@ Status FileManager::verifyObject(Object* obj)
 
 QStringList FileManager::searchForUnsavedProjects()
 {
-    QDir pencil2DTempDir = QDir::temp();
-    bool folderExists = pencil2DTempDir.cd("Pencil2D");
+    QDir vibe2DTempDir = QDir::temp();
+    bool folderExists = vibe2DTempDir.cd("Vibe2D");
     if (!folderExists)
     {
         return QStringList();
     }
 
     const QStringList nameFilter("*_" PFF_TMP_DECOMPRESS_EXT "_*"); // match name pattern like "Default_Y2xD_0a4e44e9"
-    QStringList entries = pencil2DTempDir.entryList(nameFilter, QDir::Dirs | QDir::Readable);
+    QStringList entries = vibe2DTempDir.entryList(nameFilter, QDir::Dirs | QDir::Readable);
 
     QStringList recoverables;
     for (const QString& path : entries)
     {
-        QString fullPath = pencil2DTempDir.filePath(path);
+        QString fullPath = vibe2DTempDir.filePath(path);
         if (isProjectRecoverable(fullPath))
         {
             qDebug() << "Found debris at" << fullPath;

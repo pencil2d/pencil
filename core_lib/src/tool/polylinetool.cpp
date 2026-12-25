@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -49,7 +49,7 @@ void PolylineTool::loadSettings()
     mPropertyUsed[PolylineToolProperties::BEZIERPATH_ENABLED] = { Layer::BITMAP };
     mPropertyUsed[StrokeToolProperties::ANTI_ALIASING_ENABLED] = { Layer::BITMAP };
 
-    QSettings pencilSettings(PENCIL2D, PENCIL2D);
+    QSettings pencilSettings(VIBE2D, VIBE2D);
 
     QHash<int, PropertyInfo> info;
 

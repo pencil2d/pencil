@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -125,7 +125,7 @@ void ToolManager::setDefaultTool()
 {
     // Set default tool
     // (called by the main window init)
-    ToolType defaultToolType = PENCIL;
+    ToolType defaultToolType = BRUSH;
 
     setCurrentTool(defaultToolType);
     mTabletEraserTool = nullptr;
@@ -134,6 +134,12 @@ void ToolManager::setDefaultTool()
 
 void ToolManager::setCurrentTool(ToolType eToolType)
 {
+    // Pen and Pencil have been removed from the UI; Brush is the only drawing tool available.
+    if (eToolType == PEN || eToolType == PENCIL)
+    {
+        eToolType = BRUSH;
+    }
+
     // We're already using this tool
     if (mCurrentTool == getTool(eToolType)) { return; }
 
@@ -144,10 +150,11 @@ void ToolManager::setCurrentTool(ToolType eToolType)
 
     mCurrentTool = getTool(eToolType);
     mCurrentTool->enteringThisTool();
-    if (mTemporaryTool == nullptr && mTabletEraserTool == nullptr)
-    {
-        emit toolChanged(eToolType);
-    }
+
+    // Always notify listeners (toolbox button, status bar icon, cursor).
+    // currentTool() still prioritizes any temporary/tablet-eraser tool,
+    // so the cursor stays correct while a temporary tool is held.
+    emit toolChanged(eToolType);
 }
 
 bool ToolManager::leavingThisTool()

@@ -25,6 +25,7 @@ set(APP_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/colorwheel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/commandlineexporter.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/commandlineparser.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/createnewdocumentdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/doubleprogressdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/elidedlabel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/errordialog.h
@@ -41,16 +42,18 @@ set(APP_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/mainwindow2.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/onionskinwidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/pegbaralignmentdialog.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/pencil2d.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/vibe2d.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/predefinedsetmodel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/preferencesdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/presetdialog.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/startscreen.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/repositionframesdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/shortcutfilter.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/shortcutspage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/spinslider.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/statusbar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timecontrols.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerpanel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timeline.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timelinecells.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/strokeoptionswidget.h
@@ -59,6 +62,13 @@ set(APP_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolbox.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolboxwidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/tooloptionwidget.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/brushtextureoptionswidget.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/collapsiblesection.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/handoptionswidget.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/documenttemplates.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/templatenamedialog.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/templatelistdialog.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerlistwidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolspage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/transformoptionswidget.h
 )
@@ -83,6 +93,7 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/colorwheel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/commandlineexporter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/commandlineparser.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/createnewdocumentdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/doubleprogressdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/elidedlabel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/errordialog.cpp
@@ -100,10 +111,12 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/mainwindow2.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/onionskinwidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/pegbaralignmentdialog.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/pencil2d.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/vibe2d.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/predefinedsetmodel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/preferencesdialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/theme.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/presetdialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/startscreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/repositionframesdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/shortcutfilter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/shortcutspage.cpp
@@ -111,6 +124,7 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/statusbar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/strokeoptionswidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timecontrols.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerpanel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timeline.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timelinecells.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timelinepage.cpp
@@ -118,6 +132,13 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolbox.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolboxwidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/tooloptionwidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/brushtextureoptionswidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/collapsiblesection.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/handoptionswidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/documenttemplates.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/templatenamedialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/templatelistdialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerlistwidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolspage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/transformoptionswidget.cpp
 )
@@ -130,6 +151,7 @@ set(APP_FORMS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/camerapropertiesdialog.ui
     ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/colorinspector.ui
     ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/colorpalette.ui
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/createnewdocumentdialog.ui
     ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/doubleprogressdialog.ui
     ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/errordialog.ui
     ${CMAKE_CURRENT_SOURCE_DIR}/app/ui/exportimageoptions.ui
@@ -200,9 +222,9 @@ set(APP_TRANSLATIONS
 
 # Platform-specific source files and configuration
 if(APPLE)
-    set(MACOSX_BUNDLE_ICON_FILE pencil2d.icns)
+    set(MACOSX_BUNDLE_ICON_FILE vibe2d.icns)
     set(MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/app/data/Info.plist)
-    set(APP_ICON_MACOSX ${CMAKE_CURRENT_SOURCE_DIR}/app/data/pencil2d.icns
+    set(APP_ICON_MACOSX ${CMAKE_CURRENT_SOURCE_DIR}/app/data/vibe2d.icns
                         ${CMAKE_CURRENT_SOURCE_DIR}/app/data/icons/mac_pcl_icon.icns
                         ${CMAKE_CURRENT_SOURCE_DIR}/app/data/icons/mac_pclx_icon.icns)
     set_source_files_properties(${APP_ICON_MACOSX} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
@@ -221,7 +243,7 @@ else()
 endif()
 
 # Create executable combining core_lib and app sources
-add_executable(pencil2d
+add_executable(vibe2d
     ${CORE_LIB_HEADERS}
     ${CORE_LIB_SOURCES}
     ${CORE_LIB_RESOURCES}
@@ -234,39 +256,39 @@ add_executable(pencil2d
 
 # Platform-specific target properties
 if(APPLE)
-    set_target_properties(pencil2d PROPERTIES
+    set_target_properties(vibe2d PROPERTIES
         MACOSX_BUNDLE TRUE
-        MACOSX_BUNDLE_BUNDLE_NAME "Pencil2D"
-        MACOSX_BUNDLE_GUI_IDENTIFIER "org.pencil2d.Pencil2D"
+        MACOSX_BUNDLE_BUNDLE_NAME "Vibe2D"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "org.vibe2d.Vibe2D"
         MACOSX_BUNDLE_INFO_PLIST ${MACOSX_BUNDLE_INFO_PLIST}
     )
 elseif(WIN32)
-    set_target_properties(pencil2d PROPERTIES
+    set_target_properties(vibe2d PROPERTIES
         WIN32_EXECUTABLE TRUE
     )
 endif()
 
 # Add translations - must be after target creation.
 # This compiles .ts -> .qm and embeds them into resources automatically.
-qt_add_translations(pencil2d
+qt_add_translations(vibe2d
     TS_FILES ${APP_TRANSLATIONS}
     RESOURCE_PREFIX "/i18n"
 )
 
 # Include directories - combine both core_lib and app
-target_include_directories(pencil2d PRIVATE
+target_include_directories(vibe2d PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src
     ${CORE_LIB_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/ui
 )
 
 # Set AUTOUIC search paths for UI files
-set_target_properties(pencil2d PROPERTIES
+set_target_properties(vibe2d PROPERTIES
     AUTOUIC_SEARCH_PATHS ${CMAKE_CURRENT_SOURCE_DIR}/app/ui
 )
 
 # Link libraries
-target_link_libraries(pencil2d PRIVATE
+target_link_libraries(vibe2d PRIVATE
     Qt6::Core
     Qt6::Widgets
     Qt6::Gui
@@ -278,12 +300,12 @@ target_link_libraries(pencil2d PRIVATE
 
 # Platform-specific libraries
 if(APPLE)
-    target_link_libraries(pencil2d PRIVATE ${APPKIT_FRAMEWORK})
+    target_link_libraries(vibe2d PRIVATE ${APPKIT_FRAMEWORK})
 endif()
 
 # Set precompiled header
 
-target_precompile_headers(pencil2d PRIVATE
+target_precompile_headers(vibe2d PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/src/corelib-pch.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/app-pch.h
 )
@@ -291,29 +313,29 @@ target_precompile_headers(pencil2d PRIVATE
 # Installation
 if(UNIX AND NOT APPLE)
     # Linux installation
-    install(TARGETS pencil2d DESTINATION bin)
+    install(TARGETS vibe2d DESTINATION bin)
     
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/pencil2d
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/vibe2d
             DESTINATION share/bash-completion/completions)
     
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/_pencil2d
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/_vibe2d
             DESTINATION share/zsh/site-functions)
     
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.pencil2d.Pencil2D.metainfo.xml
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.vibe2d.Vibe2D.metainfo.xml
             DESTINATION share/metainfo)
     
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.pencil2d.Pencil2D.xml
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.vibe2d.Vibe2D.xml
             DESTINATION share/mime/packages)
     
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.pencil2d.Pencil2D.desktop
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.vibe2d.Vibe2D.desktop
             DESTINATION share/applications)
     
-    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.pencil2d.Pencil2D.png
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/app/data/org.vibe2d.Vibe2D.png
             DESTINATION share/icons/hicolor/256x256/apps)
 elseif(APPLE)
     # macOS installation
-    install(TARGETS pencil2d BUNDLE DESTINATION .)
+    install(TARGETS vibe2d BUNDLE DESTINATION .)
 elseif(WIN32)
     # Windows installation
-    install(TARGETS pencil2d DESTINATION .)
+    install(TARGETS vibe2d DESTINATION .)
 endif()

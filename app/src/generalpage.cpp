@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -31,7 +31,7 @@ GeneralPage::GeneralPage() : ui(new Ui::GeneralPage)
 {
     ui->setupUi(this);
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
 
     QString languages [][3]
         {
@@ -109,12 +109,19 @@ GeneralPage::GeneralPage() : ui(new Ui::GeneralPage)
     connect(ui->languageCombo, curIndexChanged, this, &GeneralPage::languageChanged);
     connect(ui->windowOpacityLevel, &QSlider::valueChanged, this, &GeneralPage::windowOpacityChange);
     connect(ui->backgroundButtons, buttonClicked, this, &GeneralPage::backgroundChanged);
+    connect(ui->darkModeBox, &QCheckBox::stateChanged, this, &GeneralPage::darkModeCheckboxStateChanged);
     connect(ui->shadowsBox, &QCheckBox::stateChanged, this, &GeneralPage::shadowsCheckboxStateChanged);
     connect(ui->toolCursorsBox, &QCheckBox::stateChanged, this, &GeneralPage::toolCursorsCheckboxStateChanged);
     connect(ui->antialiasingBox, &QCheckBox::stateChanged, this, &GeneralPage::antiAliasCheckboxStateChanged);
     connect(ui->curveSmoothingLevel, &QSlider::valueChanged, this, &GeneralPage::curveSmoothingChanged);
     connect(ui->highResBox, &QCheckBox::stateChanged, this, &GeneralPage::highResCheckboxStateChanged);
     connect(ui->canvasCursorBox, &QCheckBox::stateChanged, this, &GeneralPage::canvasCursorCheckboxStateChanged);
+    connect(ui->cameraOutsideOpacitySlider, &QSlider::valueChanged, this, [this](int value) {
+        mManager->set(SETTING::CAMERA_OUTSIDE_OPACITY, value);
+    });
+    connect(ui->cameraDrawOverBorderBox, &QCheckBox::stateChanged, this, [this](int state) {
+        mManager->set(SETTING::CAMERA_OUTSIDE_DRAW_OVER, state != Qt::Unchecked);
+    });
     connect(ui->gridSizeInputW, spinValueChanged, this, &GeneralPage::gridWidthChanged);
     connect(ui->gridSizeInputH, spinValueChanged, this, &GeneralPage::gridHeightChanged);
     connect(ui->actionSafeCheckBox, &QCheckBox::stateChanged, this, &GeneralPage::actionSafeCheckBoxStateChanged);
@@ -150,6 +157,8 @@ void GeneralPage::updateValues()
     ui->curveSmoothingLevel->setValue(mManager->getInt(SETTING::CURVE_SMOOTHING));
     QSignalBlocker b2(ui->windowOpacityLevel);
     ui->windowOpacityLevel->setValue(100 - mManager->getInt(SETTING::WINDOW_OPACITY));
+    QSignalBlocker bDarkMode(ui->darkModeBox);
+    ui->darkModeBox->setChecked(mManager->isOn(SETTING::DARK_MODE));
     QSignalBlocker b3(ui->shadowsBox);
     ui->shadowsBox->setChecked(mManager->isOn(SETTING::SHADOW));
     QSignalBlocker b4(ui->toolCursorsBox);
@@ -158,6 +167,10 @@ void GeneralPage::updateValues()
     ui->antialiasingBox->setChecked(mManager->isOn(SETTING::ANTIALIAS));
     QSignalBlocker b6(ui->canvasCursorBox);
     ui->canvasCursorBox->setChecked(mManager->isOn(SETTING::CANVAS_CURSOR));
+    QSignalBlocker bCameraOpacity(ui->cameraOutsideOpacitySlider);
+    ui->cameraOutsideOpacitySlider->setValue(mManager->getInt(SETTING::CAMERA_OUTSIDE_OPACITY));
+    QSignalBlocker bCameraDrawOver(ui->cameraDrawOverBorderBox);
+    ui->cameraDrawOverBorderBox->setChecked(mManager->isOn(SETTING::CAMERA_OUTSIDE_DRAW_OVER));
     QSignalBlocker b7(ui->gridSizeInputW);
     ui->gridSizeInputW->setValue(mManager->getInt(SETTING::GRID_SIZE_W));
     QSignalBlocker b11(ui->gridSizeInputH);
@@ -217,7 +230,7 @@ void GeneralPage::languageChanged(int i)
     if (newlangTr->load(locale, "pencil", "_", ":/i18n/"))
     {
         const QString title = newlangTr->translate(staticMetaObject.className(), "Restart Required");
-        const QString text = newlangTr->translate(staticMetaObject.className(), "The language change will take effect after a restart of Pencil2D");
+        const QString text = newlangTr->translate(staticMetaObject.className(), "The language change will take effect after a restart of Vibe2D");
         if (!title.isNull() && !text.isNull())
         {
             QMessageBox::warning(this, title, text);
@@ -228,7 +241,7 @@ void GeneralPage::languageChanged(int i)
     // Failed to retrieve translation in new language, fall back to current language
     QMessageBox::warning(this,
                          tr("Restart Required"),
-                         tr("The language change will take effect after a restart of Pencil2D"));
+                         tr("The language change will take effect after a restart of Vibe2D"));
 }
 
 void GeneralPage::backgroundChanged(QAbstractButton* button)
@@ -251,6 +264,13 @@ void GeneralPage::curveSmoothingChanged(int value)
 void GeneralPage::highResCheckboxStateChanged(int b)
 {
     mManager->set(SETTING::HIGH_RESOLUTION, b != Qt::Unchecked);
+}
+
+void GeneralPage::darkModeCheckboxStateChanged(int b)
+{
+    const bool enabled = b != Qt::Unchecked;
+    mManager->set(SETTING::DARK_MODE, enabled);
+    emit darkModeChanged(enabled);
 }
 
 void GeneralPage::shadowsCheckboxStateChanged(int b)

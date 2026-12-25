@@ -33,6 +33,9 @@ private:
     void updateToolConnections(BaseTool* tool);
 
     void setWidthValue(qreal);
+    void setOpacityValue(qreal);
+    void setSpacingValue(qreal);
+    void setSpacingPressureEnabled(bool);
     void setFeatherValue(qreal);
     void setFeatherEnabled(bool);
     void setPenInvisibilityEnabled(bool);
@@ -42,6 +45,8 @@ private:
     void setFillContourEnabled(bool);
     void setBezierPathEnabled(bool);
     void setClosedPathEnabled(bool);
+    void setPressureOpacityEnabled(bool enabled);
+    void setAlwaysFeatherEnabled(bool enabled);
 
     void setVisibility(BaseTool*);
 

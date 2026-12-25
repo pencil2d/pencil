@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -17,12 +17,14 @@ GNU General Public License for more details.
 #include "preferencesdialog.h"
 
 #include "ui_preferencesdialog.h"
+#include "app_util.h"
 
 PreferencesDialog::PreferencesDialog(QWidget* parent) :
     QDialog(parent),
     ui(new Ui::PreferencesDialog)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
 
     for (int i = 0; i < 0 + 1 * ui->contentsWidget->count(); i++) {
         QListWidgetItem* item = ui->contentsWidget->item(i);
@@ -57,6 +59,7 @@ void PreferencesDialog::init(PreferenceManager* m)
     ui->shortcuts->setManager(mPrefManager);
 
     connect(ui->general, &GeneralPage::windowOpacityChange, this, &PreferencesDialog::windowOpacityChange);
+    connect(ui->general, &GeneralPage::darkModeChanged, this, &PreferencesDialog::darkModeChanged);
     connect(ui->timeline, &TimelinePage::soundScrubChanged, this, &PreferencesDialog::soundScrubChanged);
     connect(ui->timeline, &TimelinePage::soundScrubMsecChanged, this, &PreferencesDialog::soundScrubMsecChanged);
     connect(ui->filesPage, &FilesPage::clearRecentList, this, &PreferencesDialog::clearRecentList);

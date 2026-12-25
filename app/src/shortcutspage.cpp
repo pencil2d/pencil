@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -26,6 +26,8 @@ GNU General Public License for more details.
 #include "pencilsettings.h"
 #include <QFile>
 #include <QFileDialog>
+#include <QLineEdit>
+#include <QShortcut>
 
 
 static const int ACT_NAME_COLUMN = 0;
@@ -41,9 +43,9 @@ ShortcutsPage::ShortcutsPage( QWidget* parent )
     m_treeModel = new QStandardItemModel(this);
     m_treeModel->setColumnCount(2);
     m_treeModel->setHorizontalHeaderLabels({ tr("Action", "Shortcut table header"), tr("Shortcut", "Shortcut table header") });
-    treeModelLoadShortcutsSetting();
 
     ui->treeView->setModel(m_treeModel);
+    treeModelLoadShortcutsSetting();
     ui->treeView->resizeColumnToContents(0);
 
     connect( ui->treeView, &QTreeView::clicked, this, &ShortcutsPage::tableItemClicked );
@@ -52,6 +54,13 @@ ShortcutsPage::ShortcutsPage( QWidget* parent )
     connect(ui->btnSaveShortcuts, &QPushButton::clicked, this, &ShortcutsPage::saveShortcutsButtonClicked);
     connect(ui->btnLoadShortcuts, &QPushButton::clicked, this, &ShortcutsPage::loadShortcutsButtonClicked);
     connect( ui->clearButton, &QPushButton::clicked, this, &ShortcutsPage::clearButtonClicked );
+    connect( ui->searchLineEdit, &QLineEdit::textChanged, this, &ShortcutsPage::filterShortcuts );
+
+    auto* searchShortcut = new QShortcut(QKeySequence::Find, this);
+    connect(searchShortcut, &QShortcut::activated, this, [this]() {
+        ui->searchLineEdit->setFocus();
+        ui->searchLineEdit->selectAll();
+    });
 
     ui->treeView->selectionModel()->select(QItemSelection(m_treeModel->index(0, 0), m_treeModel->index(0, m_treeModel->columnCount() - 1)), QItemSelectionModel::Select);
     tableItemClicked(m_treeModel->index(0, 0));
@@ -95,7 +104,7 @@ void ShortcutsPage::keyCapLineEditTextChanged()
     QString strCmdName = actionItem->data().toString();
     QString strKeySeq  = keySequence.toString( QKeySequence::PortableText );
 
-    QSettings setting( PENCIL2D, PENCIL2D );
+    QSettings setting( VIBE2D, VIBE2D );
     setting.beginGroup("shortcuts");
 
     if (isKeySequenceExist(setting, strCmdName, keySequence))
@@ -128,7 +137,7 @@ void ShortcutsPage::keyCapLineEditTextChanged()
 
 void ShortcutsPage::saveShortcutsButtonClicked()
 {
-    QSettings settings( PENCIL2D, PENCIL2D );
+    QSettings settings( VIBE2D, VIBE2D );
     settings.beginGroup( "LastSavePath" );
 
     QString fDir = settings.value("Shortcuts").toString();
@@ -136,9 +145,9 @@ void ShortcutsPage::saveShortcutsButtonClicked()
         fDir = QDir::homePath();
 
     QString fileName = QFileDialog::getSaveFileName(this,
-                                                    tr("Save Pencil2D Shortcut file"),
+                                                    tr("Save Vibe2D Shortcut file"),
                                                     fDir + "/" + tr("untitled.pcls"),
-                                                    tr("Pencil2D Shortcut File(*.pcls)"));
+                                                    tr("Vibe2D Shortcut File(*.pcls)"));
     settings.setValue("Shortcuts", fileName);
     settings.endGroup();
 
@@ -154,7 +163,7 @@ void ShortcutsPage::saveShortcutsButtonClicked()
 
 void ShortcutsPage::loadShortcutsButtonClicked()
 {
-    QSettings settings( PENCIL2D, PENCIL2D );
+    QSettings settings( VIBE2D, VIBE2D );
     settings.beginGroup("LastSavePath");
     QString fDir = settings.value("Shortcuts").toString();
     settings.endGroup();
@@ -162,9 +171,9 @@ void ShortcutsPage::loadShortcutsButtonClicked()
         fDir = QDir::homePath();
 
     QString fileName = QFileDialog::getOpenFileName(this,
-                                                    tr("Open Pencil2D Shortcut file"),
+                                                    tr("Open Vibe2D Shortcut file"),
                                                     fDir,
-                                                    tr("Pencil2D Shortcut File(*.pcls)"));
+                                                    tr("Vibe2D Shortcut File(*.pcls)"));
 
     if (!QFileInfo(fileName).isReadable())
     {
@@ -229,7 +238,7 @@ void ShortcutsPage::removeDuplicateKeySequence(QSettings* settings, QKeySequence
 void ShortcutsPage::treeModelLoadShortcutsSetting()
 {
     // Load shortcuts from settings
-    QSettings settings( PENCIL2D, PENCIL2D );
+    QSettings settings( VIBE2D, VIBE2D );
     settings.beginGroup("shortcuts");
 
     m_treeModel->setRowCount(settings.allKeys().size());
@@ -240,7 +249,7 @@ void ShortcutsPage::treeModelLoadShortcutsSetting()
     {
         const QString &strShortcutName = getHumanReadableShortcutName(strCmdName);
         if (strShortcutName.isEmpty()) {
-            // Shortcut not supported by this version of Pencil2D
+            // Shortcut not supported by this version of Vibe2D
             continue;
         }
 
@@ -266,6 +275,31 @@ void ShortcutsPage::treeModelLoadShortcutsSetting()
     settings.endGroup();
 
     ui->treeView->resizeColumnToContents( 0 );
+    applyShortcutFilter();
+}
+
+void ShortcutsPage::filterShortcuts(const QString& text)
+{
+    m_searchText = text.trimmed();
+    applyShortcutFilter();
+}
+
+void ShortcutsPage::applyShortcutFilter()
+{
+    for (int row = 0; row < m_treeModel->rowCount(); ++row)
+    {
+        bool matches = m_searchText.isEmpty();
+        if (!matches)
+        {
+            const QStandardItem* actionItem = m_treeModel->item(row, ACT_NAME_COLUMN);
+            const QStandardItem* keySeqItem = m_treeModel->item(row, KEY_SEQ_COLUMN);
+            const QString actionName = actionItem ? actionItem->text() : QString();
+            const QString keySeq = keySeqItem ? keySeqItem->text() : QString();
+            matches = actionName.contains(m_searchText, Qt::CaseInsensitive)
+                   || keySeq.contains(m_searchText, Qt::CaseInsensitive);
+        }
+        ui->treeView->setRowHidden(row, QModelIndex(), !matches);
+    }
 }
 
 void ShortcutsPage::clearButtonClicked()
@@ -280,7 +314,7 @@ void ShortcutsPage::clearButtonClicked()
 
     QString strCmdName = QString("shortcuts/%1").arg( actionItem->data().toString() );
 
-    QSettings setting( PENCIL2D, PENCIL2D );
+    QSettings setting( VIBE2D, VIBE2D );
     setting.setValue( strCmdName, "" );
     setting.sync();
 
@@ -382,6 +416,7 @@ static QString getHumanReadableShortcutName(const QString& cmdName)
         {CMD_TOGGLE_COLOR_WHEEL, ShortcutsPage::tr("Toggle Color Box Window Visibility", "Shortcut")},
         {CMD_TOGGLE_ONION_SKIN, ShortcutsPage::tr("Toggle Onion Skins Window Visibility", "Shortcut")},
         {CMD_TOGGLE_TIMELINE, ShortcutsPage::tr("Toggle Timeline Window Visibility", "Shortcut")},
+        {CMD_TOGGLE_CANVAS_ONLY, ShortcutsPage::tr("Toggle Canvas Only Mode", "Shortcut")},
         {CMD_TOGGLE_TOOLBOX, ShortcutsPage::tr("Toggle Tools Window Visibility", "Shortcut")},
         {CMD_TOGGLE_TOOL_OPTIONS, ShortcutsPage::tr("Toggle Options Window Visibility", "Shortcut")},
         {CMD_TOOL_BRUSH, ShortcutsPage::tr("Brush Tool", "Shortcut")},
@@ -390,8 +425,6 @@ static QString getHumanReadableShortcutName(const QString& cmdName)
         {CMD_TOOL_EYEDROPPER, ShortcutsPage::tr("Eyedropper Tool", "Shortcut")},
         {CMD_TOOL_HAND, ShortcutsPage::tr("Hand Tool", "Shortcut")},
         {CMD_TOOL_MOVE, ShortcutsPage::tr("Move Tool", "Shortcut")},
-        {CMD_TOOL_PEN, ShortcutsPage::tr("Pen Tool", "Shortcut")},
-        {CMD_TOOL_PENCIL, ShortcutsPage::tr("Pencil Tool", "Shortcut")},
         {CMD_TOOL_POLYLINE, ShortcutsPage::tr("Polyline Tool", "Shortcut")},
         {CMD_TOOL_SELECT, ShortcutsPage::tr("Select Tool", "Shortcut")},
         {CMD_TOOL_SMUDGE, ShortcutsPage::tr("Smudge Tool", "Shortcut")},

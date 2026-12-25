@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2008-2009 Mj Mendoza IV
 Copyright (C) 2012-2020 Matthew Chiawen Chang
@@ -123,6 +123,9 @@ public:
     explicit UndoRedoManager(Editor* editor);
     ~UndoRedoManager() override;
 
+    /** Pushes a custom command onto the undo stack. The stack runs its redo() immediately. */
+    void pushCommand(QUndoCommand* command);
+
     bool init() override;
     Status load(Object*) override;
     Status save(Object*) override;
@@ -196,8 +199,6 @@ private:
     void moveKeyFrames(const UndoSaveState& undoState, const QString& description);
 
     void initCommonKeyFrameState(UndoSaveState* undoSaveState) const;
-
-    void pushCommand(QUndoCommand* command);
 
     void clearState(UndoSaveState*& state);
     void clearSaveStates();

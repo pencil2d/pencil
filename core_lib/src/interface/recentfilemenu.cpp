@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -69,7 +69,7 @@ void RecentFileMenu::setRecentFiles(const QStringList& filenames)
 
 bool RecentFileMenu::loadFromDisk()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     QVariant recent = settings.value("RecentFiles");
     if (recent.isNull())
     {
@@ -83,7 +83,7 @@ bool RecentFileMenu::loadFromDisk()
 
 bool RecentFileMenu::saveToDisk()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("RecentFiles", QVariant(mRecentFiles));
     return true;
 }

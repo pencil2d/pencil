@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -20,14 +20,14 @@ GNU General Public License for more details.
 #include <QCoreApplication>
 #include <QString>
 
-//Pencil2D File Format
-//PFF - acronym for "Pencil2D File Format"
+//Vibe2D File Format
+//PFF - acronym for "Vibe2D File Format"
 
 #define PFF_OPEN_PROJECT_EXT_FILTER \
-    QCoreApplication::translate("FileFormat", "Pencil2D formats") + " (*.pclx *.pcl);;" + QCoreApplication::translate("FileFormat", "Pencil2D Project") + " (*.pclx);;" + QCoreApplication::translate("FileFormat", "Legacy Pencil2D Project") + " (*.pcl)"
+    QCoreApplication::translate("FileFormat", "Vibe2D formats") + " (*.pclx *.pcl);;" + QCoreApplication::translate("FileFormat", "Vibe2D Project") + " (*.pclx);;" + QCoreApplication::translate("FileFormat", "Legacy Vibe2D Project") + " (*.pcl)"
 
 #define PFF_SAVE_PROJECT_EXT_FILTER \
-    QCoreApplication::translate("FileFormat", "Pencil2D Project") + " (*.pclx);;" + QCoreApplication::translate("FileFormat", "Legacy Pencil2D Project") + " (*.pcl)"
+    QCoreApplication::translate("FileFormat", "Vibe2D Project") + " (*.pclx);;" + QCoreApplication::translate("FileFormat", "Legacy Vibe2D Project") + " (*.pcl)"
 
 #define PFF_MOVIE_EXT \
     QCoreApplication::translate("FileFormat", "Movie formats") + "(*.avi *.mpg *.mpeg *.mov *.mp4 *.mkv *.ogv *.swf *.flv *.webm *.wmv);;" \
@@ -41,7 +41,7 @@ GNU General Public License for more details.
     QCoreApplication::translate("FileFormat",  "Image formats") + " (*.png *.jpg *.jpeg *.bmp *.tif *.tiff *.webp);;PNG (*.png);;JPG(*.jpg *.jpeg);;BMP(*.bmp);;TIFF(*.tif *.tiff);;WEBP(*.webp)"
 
 #define PFF_PALETTE_EXT_FILTER \
-    QCoreApplication::translate("FileFormat", "Palette formats") + " (*.xml *.gpl);;" + QCoreApplication::translate("FileFormat", "Pencil2D Palette") + " (*.xml);;" + QCoreApplication::translate("FileFormat", "GIMP Palette") + " (*.gpl)"
+    QCoreApplication::translate("FileFormat", "Palette formats") + " (*.xml *.gpl);;" + QCoreApplication::translate("FileFormat", "Vibe2D Palette") + " (*.xml);;" + QCoreApplication::translate("FileFormat", "GIMP Palette") + " (*.gpl)"
 
 #define PFF_GIF_EXT_FILTER \
     QCoreApplication::translate("FileFormat", "Animated GIF") + " (*.gif)"

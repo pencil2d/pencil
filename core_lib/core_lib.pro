@@ -1,6 +1,6 @@
 #-------------------------------------------------
 #
-# Pencil2D core library
+# Vibe2D core library
 #
 #-------------------------------------------------
 
@@ -30,8 +30,10 @@ HEADERS +=  \
     src/corelib-pch.h \
     src/graphics/bitmap/bitmapbucket.h \
     src/graphics/bitmap/bitmapimage.h \
+    src/graphics/blendcompositor.h \
     src/graphics/bitmap/tile.h \
     src/graphics/bitmap/tiledbuffer.h \
+    src/graphics/bitmap/brushtexture.h \
     src/graphics/vector/bezierarea.h \
     src/graphics/vector/beziercurve.h \
     src/graphics/vector/colorref.h \
@@ -68,6 +70,7 @@ HEADERS +=  \
     src/structure/layerbitmap.h \
     src/structure/layercamera.h \
     src/structure/layersound.h \
+    src/structure/layergroup.h \
     src/structure/layervector.h \
     src/structure/pegbaraligner.h \
     src/structure/soundclip.h \
@@ -88,7 +91,9 @@ HEADERS +=  \
     src/tool/radialoffsettool.h \
     src/tool/selecttool.h \
     src/tool/smudgetool.h \
+    src/tool/strokeengine.h \
     src/tool/strokeinterpolator.h \
+    src/tool/strokeprofile.h \
     src/tool/stroketool.h \
     src/tool/toolproperties.h \
     src/tool/transformtool.h \
@@ -124,10 +129,12 @@ HEADERS +=  \
 
 
 SOURCES +=  src/graphics/bitmap/bitmapimage.cpp \
+    src/graphics/blendcompositor.cpp \
     src/canvascursorpainter.cpp \
     src/graphics/bitmap/bitmapbucket.cpp \
     src/graphics/bitmap/tile.cpp \
     src/graphics/bitmap/tiledbuffer.cpp \
+    src/graphics/bitmap/brushtexture.cpp \
     src/graphics/vector/bezierarea.cpp \
     src/graphics/vector/beziercurve.cpp \
     src/graphics/vector/colorref.cpp \
@@ -161,6 +168,7 @@ SOURCES +=  src/graphics/bitmap/bitmapimage.cpp \
     src/structure/layerbitmap.cpp \
     src/structure/layercamera.cpp \
     src/structure/layersound.cpp \
+    src/structure/layergroup.cpp \
     src/structure/layervector.cpp \
     src/structure/object.cpp \
     src/structure/pegbaraligner.cpp \
@@ -181,7 +189,9 @@ SOURCES +=  src/graphics/bitmap/bitmapimage.cpp \
     src/tool/radialoffsettool.cpp \
     src/tool/selecttool.cpp \
     src/tool/smudgetool.cpp \
+    src/tool/strokeengine.cpp \
     src/tool/strokeinterpolator.cpp \
+    src/tool/strokeprofile.cpp \
     src/tool/stroketool.cpp \
     src/tool/transformtool.cpp \
     src/util/autosaverbytime.cpp \

@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -26,6 +26,7 @@ GNU General Public License for more details.
 #include "pencildef.h"
 
 #include "layer.h"
+#include "layergroup.h"
 
 #include "onionskinpainteroptions.h"
 #include "onionskinsubpainter.h"
@@ -39,11 +40,16 @@ class ViewManager;
 struct CanvasPainterOptions
 {
     bool  bAntiAlias = false;
+    int   outsideCameraOpacity = 0;      // percent of black drawn outside the camera
+    bool  outsideCameraDrawOver = false; // true: dim below the layers, so drawings stay undimmed
     bool  bThinLines = false;
     bool  bOutlines = false;
 
     LayerVisibility eLayerVisibility = LayerVisibility::RELATED;
     float fLayerVisibilityThreshold = 0.f;
+    // Isolate: when on, only layers passing nIsolateMode (see LayerHierarchy::passesFilter) are drawn.
+    bool bIsolate = false;
+    int nIsolateMode = -1; // LayerHierarchy::kFilterAll
     bool bOnionSkinMultiLayer = false;
     float scaling = 1.0f;
     QPainter::CompositionMode cmBufferBlendMode = QPainter::CompositionMode_SourceOver;
@@ -88,6 +94,23 @@ private:
     void renderPreLayers(QPainter& painter, const QRect& blitRect);
 
     void paintCurrentFrame(QPainter& painter, const QRect& blitRect, int startLayer, int endLayer);
+    /** Paints the outermost group block containing the current layer (or the current layer itself). */
+    void paintActiveBlock(QPainter& painter, const QRect& blitRect);
+    /** Paints a group and its subtree, [groupIndex, endIndex], into an isolated buffer, then blends it with the group opacity. */
+    void paintGroupBlock(QPainter& painter, const QRect& blitRect, int groupIndex, int endIndex);
+    /** True when a group needs its own buffer: opacity below 1, a blend mode, or blended children. */
+    bool needsGroupBuffer(const LayerGroup* group) const;
+    /** True when any layer of the object uses a blend mode other than Normal. */
+    bool usesBlendModes() const;
+    /** Paints every layer in one pass onto the canvas. Blend modes then see all layers below them. */
+    void paintSinglePass(QPainter& mainPainter, const QRect& blitRect);
+    /** Last layer index of the subtree rooted at index (equal to index for non-groups). */
+    int subtreeEnd(int index) const;
+    /** Range [start, end] of the outermost block that contains the current layer. */
+    void currentBlockRange(int& start, int& end) const;
+    bool isInSubtree(const Layer* layer, int ancestorId) const;
+    int indexOfLayerId(int layerId) const;
+    void paintCanvasBackground(QPainter& painter);
 
     void paintTransformedSelection(QPainter& painter, BitmapImage* bitmapImage, const QRect& selection) const;
 

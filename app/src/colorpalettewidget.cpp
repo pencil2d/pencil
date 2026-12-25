@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -56,7 +56,7 @@ ColorPaletteWidget::~ColorPaletteWidget()
 
 void ColorPaletteWidget::initUI()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     int colorGridSize = settings.value("PreferredColorGridSize", 34).toInt();
     mFitSwatches = settings.value("FitSwatchSize", false).toBool();
     if (mFitSwatches)
@@ -401,7 +401,7 @@ void ColorPaletteWidget::setListMode()
     }
     updateUI();
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("ColorPaletteViewMode", "ListMode");
 }
 
@@ -417,7 +417,7 @@ void ColorPaletteWidget::setGridMode()
     }
     updateUI();
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("ColorPaletteViewMode", "GridMode");
 }
 
@@ -429,7 +429,7 @@ void ColorPaletteWidget::setSwatchSizeSmall()
         updateUI();
 
         mFitSwatches = false;
-        QSettings settings(PENCIL2D, PENCIL2D);
+        QSettings settings(VIBE2D, VIBE2D);
         settings.setValue("PreferredColorGridSize", MIN_ICON_SIZE);
         settings.setValue("FitSwatchSize", false);
     }
@@ -443,7 +443,7 @@ void ColorPaletteWidget::setSwatchSizeMedium()
         updateUI();
 
         mFitSwatches = false;
-        QSettings settings(PENCIL2D, PENCIL2D);
+        QSettings settings(VIBE2D, VIBE2D);
         settings.setValue("PreferredColorGridSize", MEDIUM_ICON_SIZE);
         settings.setValue("FitSwatchSize", false);
     }
@@ -457,7 +457,7 @@ void ColorPaletteWidget::setSwatchSizeLarge()
         updateUI();
 
         mFitSwatches = false;
-        QSettings settings(PENCIL2D, PENCIL2D);
+        QSettings settings(VIBE2D, VIBE2D);
         settings.setValue("PreferredColorGridSize", MAX_ICON_SIZE);
         settings.setValue("FitSwatchSize", false);
     }
@@ -511,7 +511,7 @@ void ColorPaletteWidget::fitSwatchSize()
     updateUI();
 
     mFitSwatches = true;
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("PreferredColorGridSize", size);
     settings.setValue("FitSwatchSize", true);
 }
@@ -640,7 +640,7 @@ void ColorPaletteWidget::clickRemoveColorButton()
 
 bool ColorPaletteWidget::showPaletteWarning()
 {
-    QMessageBox msgBox;
+    QMessageBox msgBox(this);
     msgBox.setText(tr("The color(s) you are about to delete are currently being used by one or multiple strokes."));
     msgBox.addButton(tr("Cancel"), QMessageBox::RejectRole);
     QPushButton* removeButton = msgBox.addButton(tr("Delete"), QMessageBox::AcceptRole);
@@ -659,7 +659,7 @@ bool ColorPaletteWidget::showPaletteWarning()
 
 void ColorPaletteWidget::showPaletteReminder()
 {
-    QMessageBox::warning(nullptr, tr("Palette Restriction"),
+    QMessageBox::warning(this, tr("Palette Restriction"),
                                   tr("The palette requires at least one swatch to remain functional"));
 }
 

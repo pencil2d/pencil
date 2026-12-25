@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -47,7 +47,7 @@ void SmudgeTool::loadSettings()
     StrokeTool::loadSettings();
 
     QHash<int, PropertyInfo> info;
-    QSettings pencilSettings(PENCIL2D, PENCIL2D);
+    QSettings pencilSettings(VIBE2D, VIBE2D);
     mPropertyUsed[StrokeToolProperties::WIDTH_VALUE] = { Layer::BITMAP };
     mPropertyUsed[StrokeToolProperties::FEATHER_VALUE] = { Layer::BITMAP };
 

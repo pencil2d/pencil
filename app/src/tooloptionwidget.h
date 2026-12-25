@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -28,8 +28,11 @@ namespace Ui
 class BaseWidget;
 class Editor;
 class BaseTool;
+class BrushTextureOptionsWidget;
 class BucketOptionsWidget;
 class CameraOptionsWidget;
+class CollapsibleSection;
+class HandOptionsWidget;
 class StrokeOptionsWidget;
 class TransformOptionsWidget;
 
@@ -60,7 +63,11 @@ private:
     BucketOptionsWidget* mBucketOptionsWidget = nullptr;
     CameraOptionsWidget* mCameraOptionsWidget = nullptr;
     StrokeOptionsWidget* mStrokeOptionsWidget = nullptr;
+    CollapsibleSection* mMainSettingsSection = nullptr;
+    BrushTextureOptionsWidget* mBrushTextureOptionsWidget = nullptr;
+    CollapsibleSection* mTextureSection = nullptr;
     TransformOptionsWidget* mTransformOptionsWidget = nullptr;
+    HandOptionsWidget* mHandOptionsWidget = nullptr;
 };
 
 #endif // TOOLOPTIONDOCKWIDGET_H

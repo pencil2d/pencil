@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 Copyright (C) 2026-2099 Oliver S. Larsen
 
@@ -47,7 +47,7 @@ TEST_CASE("QMiniZ::CompressFolder")
 
         QList<QString> filesToZip = { canonicalFile };
 
-        Status st = MiniZ::compressFolder(zipPath, nonCanonicalBase, filesToZip, "application/x-pencil2d-pclx");
+        Status st = MiniZ::compressFolder(zipPath, nonCanonicalBase, filesToZip, "application/x-vibe2d-pclx");
         REQUIRE(st.ok());
 
         mz_zip_archive zip;

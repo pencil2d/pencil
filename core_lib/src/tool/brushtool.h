@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -19,6 +19,7 @@ GNU General Public License for more details.
 #define BRUSHTOOL_H
 
 #include "stroketool.h"
+#include "brushtexture.h"
 #include <QColor>
 
 class Layer;
@@ -46,6 +47,15 @@ public:
     void paintVectorStroke(Layer* layer);
     void paintAt(QPointF point);
 
+    /// Loads the texture image and remembers its path. An empty path or a failed
+    /// load clears the texture. Returns true when the texture is valid.
+    bool setTexturePath(const QString& path);
+    QString texturePath() const { return mTexture.path(); }
+    bool hasValidTexture() const { return mTexture.isValid(); }
+
+signals:
+    void texturePathChanged(const QString& path);
+
 protected:
     QPointF mLastBrushPoint;
     QPointF mMouseDownPoint;
@@ -54,6 +64,12 @@ protected:
     qreal mOpacity = 1.0;
 
     StrokeToolProperties mSettings;
+
+private:
+    /// Fills the texture fields of the stroke parameters from the current settings.
+    void applyTexture(StrokeParameters& parameters) const;
+
+    BrushTexture mTexture;
 };
 
 #endif // BRUSHTOOL_H

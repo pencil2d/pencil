@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -26,10 +26,14 @@ GNU General Public License for more details.
 
 #include "canvascursorpainter.h"
 #include "radialoffsettool.h"
+#include "strokeengine.h"
 
 #include <QList>
 #include <QPointF>
 
+
+class Layer;
+class BezierCurve;
 
 class StrokeTool : public BaseTool
 {
@@ -72,6 +76,20 @@ public:
     virtual void setAntiAliasingEnabled(bool enabled);
     virtual void setFillContourEnabled(bool enabled);
     virtual void setStrokeInvisibleEnabled(bool enabled);
+    virtual void setTipType(int tipType);
+    virtual void setPressureOpacityEnabled(bool enabled);
+    virtual void setAlwaysFeatherEnabled(bool enabled);
+    virtual void setCompositionMode(int compositionMode);
+    virtual void setOpacity(qreal opacity);
+    virtual void setFlow(qreal flow);
+    virtual void setSpacing(qreal spacing);
+    virtual void setSpacingPressureEnabled(bool enabled);
+    virtual void setTextureMode(int mode);
+    virtual void setTextureScale(qreal scale);
+    virtual void setTextureStrength(qreal strength);
+
+    /// Builds the engine style from the tool's current properties.
+    StrokeStyle strokeStyle() const;
 
 signals:
     void widthChanged(qreal value);
@@ -82,6 +100,17 @@ signals:
     void fillContourEnabledChanged(bool enabled);
     void invisibleStrokeEnabledChanged(bool enabled);
     void stabilizationLevelChanged(int level);
+    void tipTypeChanged(int tipType);
+    void pressureOpacityEnabledChanged(bool enabled);
+    void alwaysFeatherEnabledChanged(bool enabled);
+    void compositionModeChanged(int compositionMode);
+    void opacityChanged(qreal opacity);
+    void flowChanged(qreal flow);
+    void spacingChanged(qreal spacing);
+    void spacingPressureEnabledChanged(bool enabled);
+    void textureModeChanged(int mode);
+    void textureScaleChanged(qreal scale);
+    void textureStrengthChanged(qreal strength);
 
 public slots:
     void onPreferenceChanged(SETTING setting);
@@ -116,6 +145,9 @@ protected:
     /// "old" Pencil behaviour).
     /// Returns true by default.
     virtual bool emptyFrameActionEnabled();
+
+    /// Adds a bezier curve to the current vector layer and selects it.
+    void addVectorStroke(Layer* layer, BezierCurve& curve);
 
     bool mCanvasCursorEnabled = false;
     QPointF mLastPixel { 0, 0 };

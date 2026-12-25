@@ -34,7 +34,7 @@ Makefile.Release
 qrc_pencil.cpp
 pencil-buildroot.amd64
 pencil-buildroot.i386
-Pencil2D.app
+Vibe2D.app
 *.zip
 
 # QtCreator

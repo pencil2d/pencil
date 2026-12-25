@@ -14,6 +14,8 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_layercamera.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_layermanager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_layersound.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_layergroup.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_blendmode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_layervector.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_object.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_filemanager.cpp
@@ -21,6 +23,8 @@ set(TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_bitmapbucket.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_propertyinfo.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_qminiz.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_strokeengine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_legacybrushbehavior.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_toolsettings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_vectorimage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/src/test_viewmanager.cpp
@@ -32,7 +36,7 @@ set(TEST_RESOURCES
 )
 
 # Create test executable with core_lib sources
-add_executable(pencil2d_tests
+add_executable(vibe2d_tests
     ${CORE_LIB_HEADERS}
     ${CORE_LIB_SOURCES}
     ${CORE_LIB_OBJCXX_SOURCES}
@@ -43,13 +47,13 @@ add_executable(pencil2d_tests
 )
 
 # Include directories
-target_include_directories(pencil2d_tests PRIVATE
+target_include_directories(vibe2d_tests PRIVATE
     ${CORE_LIB_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/core_lib/ui
 )
 
 # Link libraries
-target_link_libraries(pencil2d_tests PRIVATE
+target_link_libraries(vibe2d_tests PRIVATE
     Qt6::Core
     Qt6::Widgets
     Qt6::Gui
@@ -60,9 +64,9 @@ target_link_libraries(pencil2d_tests PRIVATE
 
 # Platform-specific libraries
 if(APPLE)
-    target_link_libraries(pencil2d_tests PRIVATE ${APPKIT_FRAMEWORK})
+    target_link_libraries(vibe2d_tests PRIVATE ${APPKIT_FRAMEWORK})
 endif()
 
 # Enable testing
 enable_testing()
-add_test(NAME pencil2d_tests COMMAND pencil2d_tests)
+add_test(NAME vibe2d_tests COMMAND vibe2d_tests)

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-vibe2d-pcl">
+    <comment>Vibe2D animation (old format)</comment>
+    <comment xml:lang="de">Vibe2D-Animation (altes Format)</comment>
+    <generic-icon name="video-x-generic"/>
+    <glob pattern="*.pcl"/>
+    <magic priority="90">
+      <match type="string" offset="0" value="&lt;!DOCTYPE PencilDocument&gt;"/>
+    </magic>
+    <sub-class-of type="text/xml"/>
+  </mime-type>
+  <mime-type type="application/x-vibe2d-pclx">
+    <comment>Vibe2D animation</comment>
+    <comment xml:lang="de">Vibe2D-Animation</comment>
+    <generic-icon name="video-x-generic"/>
+    <glob pattern="*.pclx"/>
+    <sub-class-of type="application/zip"/>
+  </mime-type>
+  <mime-type type="application/x-vibe2d-palette">
+    <comment>Vibe2D palette</comment>
+    <comment xml:lang="de">Vibe2D-Palette</comment>
+    <glob pattern="*.xml"/>
+    <magic priority="90">
+      <match type="string" offset="0" value="&lt;!DOCTYPE PencilPalette&gt;"/>
+    </magic>
+    <sub-class-of type="text/xml"/>
+  </mime-type>
+  <mime-type type="application/x-vibe2d-shortcuts">
+    <comment>Vibe2D shortcuts</comment>
+    <comment xml:lang="de">Vibe2D-Tastenkürzel</comment>
+    <glob pattern="*.pcls"/>
+    <magic priority="90">
+      <match type="string" offset="0" value="[shortcuts]"/>
+    </magic>
+    <sub-class-of type="text/plain"/>
+  </mime-type>
+</mime-info>

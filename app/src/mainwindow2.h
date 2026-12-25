@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2008-2009 Mj Mendoza IV
 Copyright (C) 2012-2020 Matthew Chiawen Chang
@@ -18,11 +18,11 @@ GNU General Public License for more details.
 #ifndef MAINWINDOW2_H
 #define MAINWINDOW2_H
 
+#include <QColor>
 #include <QMainWindow>
 
 template<typename T> class QList;
 class QActionGroup;
-class QToolBar;
 class Object;
 class Editor;
 class ScribbleArea;
@@ -31,12 +31,16 @@ class ColorPaletteWidget;
 class OnionSkinWidget;
 class ToolOptionWidget;
 class TimeLine;
+class LayerPanel;
 class ToolBoxDockWidget;
 class PreferencesDialog;
 class PreviewWidget;
 class ColorBox;
 class ColorInspector;
 class RecentFileMenu;
+class StartScreen;
+class QStackedWidget;
+class QDockWidget;
 class ActionCommands;
 class ImportImageSeqDialog;
 class UndoRedoCommand;
@@ -46,6 +50,7 @@ class AddTransparencyToPaperDialog;
 class RepositionFramesDialog;
 class StatusBar;
 class AutosaverByTime;
+struct TemplateLayer;
 enum class SETTING;
 
 
@@ -119,8 +124,11 @@ private slots:
     void updateCopyCutPasteEnabled();
     void updateLayerMenu();
     void autoSaveTimeout();
+    void changeCanvasColor();
 private:
     void newObject();
+    void newObjectWithSettings(int width, int height, const QColor& backgroundColor,
+                               const QList<TemplateLayer>& layers);
     bool newObjectFromPresets(int presetIndex);
     bool openObject(const QString& strFilename);
     bool saveObject(QString strFileName);
@@ -132,7 +140,11 @@ private:
     void setupKeyboardShortcuts();
     void clearKeyboardShortcuts();
     bool loadMostRecent();
-    bool tryLoadPreset();
+    void showStartPage();
+    void showEditorPage();
+    void setCanvasOnly(bool enabled);
+    void startFromTemplate(const QString& name);
+    void clearRecentProjects();
 
     void openPalette();
     void importPalette();
@@ -141,6 +153,7 @@ private:
     void readSettings();
     void writeSettings();
     void resetAndDockAllSubWidgets();
+    void saveDefaultLayout();
 
     void changePlayState(bool isPlaying);
 
@@ -164,14 +177,17 @@ private:
     ToolOptionWidget*     mToolOptions = nullptr;
     ToolBoxDockWidget*        mToolBox = nullptr;
     RecentFileMenu*       mRecentFileMenu = nullptr;
+    StartScreen*          mStartScreen = nullptr;
+    QStackedWidget*       mPageStack = nullptr;
+    QList<QDockWidget*>   mDocksHiddenByStart;
+    QList<QDockWidget*>   mDocksHiddenByCanvasOnly;
+    bool                  mCanvasOnly = false;
     PreferencesDialog*    mPrefDialog = nullptr;
     //PreviewWidget*      mPreview = nullptr;
     TimeLine*             mTimeLine = nullptr;
+    LayerPanel*           mLayerPanel = nullptr;
     ColorInspector*       mColorInspector = nullptr;
     OnionSkinWidget*      mOnionSkinWidget = nullptr;
-    QToolBar*             mMainToolbar = nullptr;
-    QToolBar*             mViewToolbar = nullptr;
-    QToolBar*             mOverlayToolbar = nullptr;
 
     PegBarAlignmentDialog* mPegAlign = nullptr;
     RepositionFramesDialog* mReposDialog = nullptr;
@@ -181,11 +197,8 @@ private:
     // Autosave handler
     AutosaverByTime* mAutoSaver = nullptr;
 
-    void createToolbars();
-private:
     ActionCommands* mCommands = nullptr;
     QList<BaseDockWidget*> mDockWidgets;
-    QList<QToolBar*> mToolbars;
 
     QIcon mStartIcon;
     QIcon mStopIcon;

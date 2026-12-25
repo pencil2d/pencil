@@ -1,6 +1,6 @@
 #-------------------------------------------------
 #
-# Pencil2D GUI
+# Vibe2D GUI
 #
 #-------------------------------------------------
 
@@ -10,7 +10,7 @@ TEMPLATE = app
 CONFIG += precompile_header lrelease embed_translations
 QT += core widgets gui xml multimedia svg network
 
-TARGET = pencil2d
+TARGET = vibe2d
 
 RESOURCES += data/app.qrc
 
@@ -97,6 +97,7 @@ HEADERS += \
     src/app-pch.h \
     src/basewidget.h \
     src/appearance.h \
+    src/theme.h \
     src/buttonappearancewatcher.h \
     src/importlayersdialog.h \
     src/importpositiondialog.h \
@@ -121,19 +122,27 @@ HEADERS += \
     src/colorinspector.h \
     src/colorpalettewidget.h \
     src/colorwheel.h \
+    src/layerpanel.h \
     src/timeline.h \
     src/timelinecells.h \
     src/timecontrols.h \
     src/cameracontextmenu.h \
     src/camerapropertiesdialog.h \
     src/filedialog.h \
-    src/pencil2d.h \
+    src/vibe2d.h \
     src/exportmoviedialog.h \
     src/app_util.h \
     src/errordialog.h \
     src/aboutdialog.h \
     src/toolbox.h \
     src/tooloptionwidget.h \
+    src/brushtextureoptionswidget.h \
+    src/collapsiblesection.h \
+    src/handoptionswidget.h \
+    src/documenttemplates.h \
+    src/templatenamedialog.h \
+    src/templatelistdialog.h \
+    src/layerlistwidget.h \
     src/bucketoptionswidget.h \
     src/importexportdialog.h \
     src/exportimagedialog.h \
@@ -143,6 +152,8 @@ HEADERS += \
     src/colorslider.h \
     src/checkupdatesdialog.h \
     src/presetdialog.h \
+    src/startscreen.h \
+    src/createnewdocumentdialog.h \
     src/repositionframesdialog.h \
     src/commandlineparser.h \
     src/commandlineexporter.h \
@@ -155,6 +166,7 @@ SOURCES += \
     src/addtransparencytopaperdialog.cpp \
     src/basewidget.cpp \
     src/buttonappearancewatcher.cpp \
+    src/theme.cpp \
     src/importlayersdialog.cpp \
     src/importpositiondialog.cpp \
     src/layeropacitydialog.cpp \
@@ -179,18 +191,26 @@ SOURCES += \
     src/colorinspector.cpp \
     src/colorpalettewidget.cpp \
     src/colorwheel.cpp \
+    src/layerpanel.cpp \
     src/timeline.cpp \
     src/timelinecells.cpp \
     src/timecontrols.cpp \
     src/cameracontextmenu.cpp \
     src/camerapropertiesdialog.cpp \
     src/filedialog.cpp \
-    src/pencil2d.cpp \
+    src/vibe2d.cpp \
     src/exportmoviedialog.cpp \
     src/errordialog.cpp \
     src/aboutdialog.cpp \
     src/toolbox.cpp \
     src/tooloptionwidget.cpp \
+    src/brushtextureoptionswidget.cpp \
+    src/collapsiblesection.cpp \
+    src/handoptionswidget.cpp \
+    src/documenttemplates.cpp \
+    src/templatenamedialog.cpp \
+    src/templatelistdialog.cpp \
+    src/layerlistwidget.cpp \
     src/bucketoptionswidget.cpp \
     src/importexportdialog.cpp \
     src/exportimagedialog.cpp \
@@ -200,6 +220,8 @@ SOURCES += \
     src/colorslider.cpp \
     src/checkupdatesdialog.cpp \
     src/presetdialog.cpp \
+    src/startscreen.cpp \
+    src/createnewdocumentdialog.cpp \
     src/repositionframesdialog.cpp \
     src/app_util.cpp \
     src/commandlineparser.cpp \
@@ -241,6 +263,7 @@ FORMS += \
     ui/filespage.ui \
     ui/toolspage.ui \
     ui/toolboxwidget.ui \
+    ui/createnewdocumentdialog.ui \
     ui/presetdialog.ui
 
 GIT {
@@ -250,7 +273,7 @@ GIT {
 }
 
 macx {
-    RC_FILE = data/pencil2d.icns
+    RC_FILE = data/vibe2d.icns
 
     # Use custom Info.plist
     QMAKE_INFO_PLIST = data/Info.plist
@@ -260,21 +283,21 @@ macx {
     FILE_ICONS.path = Contents/Resources
     QMAKE_BUNDLE_DATA += FILE_ICONS
 
-    QMAKE_TARGET_BUNDLE_PREFIX += org.pencil2d
-    QMAKE_APPLICATION_BUNDLE_NAME = Pencil2D
+    QMAKE_TARGET_BUNDLE_PREFIX += org.vibe2d
+    QMAKE_APPLICATION_BUNDLE_NAME = Vibe2D
 }
 
 win32 {
     target.path = /
     visualelements.path = /
-    visualelements.files = data/pencil2d.VisualElementsManifest.xml $$OUT_PWD\resources.pri
+    visualelements.files = data/vibe2d.VisualElementsManifest.xml $$OUT_PWD\resources.pri
     visualelements.CONFIG += no_check_exist
     visualelements.depends += resources.pri
     resources.path = /resources
     resources.files = data/resources/*
 
     PRI_CONFIG = data/resources.xml
-    PRI_INDEX_NAME = Pencil2D
+    PRI_INDEX_NAME = Vibe2D
     RC_FILES = data/version.rc data/mui.rc
     INSTALLS += target visualelements resources
 
@@ -312,34 +335,34 @@ win32 {
             RC_FILES += $$replace(name, .po, .rc)
         }
     } else {
-        warning("po2rc was not found. MUI resources will not be translated. You can safely ignore this warning if you do not plan to distribute this build of Pencil2D through its installer.")
+        warning("po2rc was not found. MUI resources will not be translated. You can safely ignore this warning if you do not plan to distribute this build of Vibe2D through its installer.")
     }
 
     for(file, RC_FILES): RC_INCLUDES += "$${LITERAL_HASH}include \"$$file\""
-    write_file($$OUT_PWD/pencil2d.rc, RC_INCLUDES)|error()
-    RC_FILE = $$OUT_PWD/pencil2d.rc
+    write_file($$OUT_PWD/vibe2d.rc, RC_INCLUDES)|error()
+    RC_FILE = $$OUT_PWD/vibe2d.rc
     RC_INCLUDEPATH += $$PWD $$PWD/data
 }
 
 unix:!macx {
     target.path = $${PREFIX}/bin
 
-    bashcompletion.files = data/pencil2d
+    bashcompletion.files = data/vibe2d
     bashcompletion.path = $${PREFIX}/share/bash-completion/completions
 
-    zshcompletion.files = data/_pencil2d
+    zshcompletion.files = data/_vibe2d
     zshcompletion.path = $${PREFIX}/share/zsh/site-functions
 
-    metainfo.files = data/org.pencil2d.Pencil2D.metainfo.xml
+    metainfo.files = data/org.vibe2d.Vibe2D.metainfo.xml
     metainfo.path = $${PREFIX}/share/metainfo
 
-    mimepackage.files = data/org.pencil2d.Pencil2D.xml
+    mimepackage.files = data/org.vibe2d.Vibe2D.xml
     mimepackage.path = $${PREFIX}/share/mime/packages
 
-    desktopentry.files = data/org.pencil2d.Pencil2D.desktop
+    desktopentry.files = data/org.vibe2d.Vibe2D.desktop
     desktopentry.path = $${PREFIX}/share/applications
 
-    icon.files = data/org.pencil2d.Pencil2D.png
+    icon.files = data/org.vibe2d.Vibe2D.png
     icon.path = $${PREFIX}/share/icons/hicolor/256x256/apps
 
     INSTALLS += bashcompletion zshcompletion target metainfo mimepackage desktopentry icon

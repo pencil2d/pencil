@@ -32,11 +32,11 @@ build_script:
   - md build
   - cd build
   - cmake .. -DCMAKE_PREFIX_PATH=%QTDIR%-DAPP_VERSION=%APPVEYOR_BUILD_VERSION%
-  - cmake --build . --config Release --parallel --target pencil2d
-  - cmake --build . --config Release --parallel --target pencil2d_tests
+  - cmake --build . --config Release --parallel --target vibe2d
+  - cmake --build . --config Release --parallel --target vibe2d_tests
 
 after_build:
-  - windeployqt "%APPVEYOR_BUILD_FOLDER%\build\Release\pencil2d.exe"
+  - windeployqt "%APPVEYOR_BUILD_FOLDER%\build\Release\vibe2d.exe"
 
 test_script:
   - echo "Running tests"

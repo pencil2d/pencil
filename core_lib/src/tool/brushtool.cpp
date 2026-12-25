@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -24,6 +24,7 @@ GNU General Public License for more details.
 #include <QColor>
 
 #include "beziercurve.h"
+#include "strokeengine.h"
 #include "vectorimage.h"
 #include "editor.h"
 #include "colormanager.h"
@@ -53,8 +54,20 @@ void BrushTool::loadSettings()
     mPropertyUsed[StrokeToolProperties::PRESSURE_ENABLED] = { Layer::BITMAP, Layer::VECTOR };
     mPropertyUsed[StrokeToolProperties::INVISIBILITY_ENABLED] = { Layer::VECTOR };
     mPropertyUsed[StrokeToolProperties::STABILIZATION_VALUE] = { Layer::BITMAP, Layer::VECTOR };
+    mPropertyUsed[StrokeToolProperties::ANTI_ALIASING_ENABLED] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TIP_TYPE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::OPACITY_VALUE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::FLOW_VALUE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::SPACING_VALUE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::SPACING_PRESSURE_ENABLED] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::PRESSURE_OPACITY_ENABLED] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::ALWAYS_FEATHER_ENABLED] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::COMPOSITION_MODE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TEXTURE_MODE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TEXTURE_SCALE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TEXTURE_STRENGTH] = { Layer::BITMAP };
 
-    QSettings pencilSettings(PENCIL2D, PENCIL2D);
+    QSettings pencilSettings(VIBE2D, VIBE2D);
 
     QHash<int, PropertyInfo> info;
     info[StrokeToolProperties::WIDTH_VALUE] = { WIDTH_MIN, WIDTH_MAX, 24.0 };
@@ -63,9 +76,28 @@ void BrushTool::loadSettings()
     info[StrokeToolProperties::PRESSURE_ENABLED] = true;
     info[StrokeToolProperties::INVISIBILITY_ENABLED] = false;
     info[StrokeToolProperties::STABILIZATION_VALUE] = { StabilizationLevel::NONE, StabilizationLevel::STRONG, StabilizationLevel::STRONG } ;
+    info[StrokeToolProperties::ANTI_ALIASING_ENABLED] = false;
+    info[StrokeToolProperties::TIP_TYPE] = PropertyInfo(0, 1, 1);
+    info[StrokeToolProperties::PRESSURE_OPACITY_ENABLED] = true;
+    info[StrokeToolProperties::ALWAYS_FEATHER_ENABLED] = true;
+    info[StrokeToolProperties::COMPOSITION_MODE] = PropertyInfo(0, 1, 1);
+    info[StrokeToolProperties::OPACITY_VALUE] = { 1.0, 100.0, 100.0 };
+    info[StrokeToolProperties::FLOW_VALUE] = { 1.0, 100.0, 100.0 };
+    info[StrokeToolProperties::SPACING_VALUE] = { 1.0, 300.0, 12.5 };
+    info[StrokeToolProperties::SPACING_PRESSURE_ENABLED] = false;
+    info[StrokeToolProperties::TEXTURE_MODE] = PropertyInfo(0, 2, 0);
+    info[StrokeToolProperties::TEXTURE_SCALE] = PropertyInfo(10.0, 300.0, 100.0);
+    info[StrokeToolProperties::TEXTURE_STRENGTH] = PropertyInfo(0.0, 100.0, 100.0);
 
     toolProperties().insertProperties(info);
     toolProperties().loadFrom(typeName(), pencilSettings);
+
+    // The texture image path is not a numeric property, so it is stored in the
+    // same settings group as the rest of the brush options.
+    pencilSettings.beginGroup(typeName());
+    const QString texturePath = pencilSettings.value("TexturePath").toString();
+    pencilSettings.endGroup();
+    mTexture.load(texturePath);
 
     if (toolProperties().requireMigration(pencilSettings, ToolProperties::VERSION_1)) {
         toolProperties().setBaseValue(StrokeToolProperties::WIDTH_VALUE, pencilSettings.value("brushWidth", 24.0).toReal());
@@ -80,6 +112,11 @@ void BrushTool::loadSettings()
         pencilSettings.remove("brushInvisibility");
         pencilSettings.remove("brushLineStabilization");
     }
+
+    // The stroke engine options are no longer exposed in the UI, so force the
+    // brush defaults in case an older saved value is present.
+    toolProperties().setBaseValue(StrokeToolProperties::TIP_TYPE, 1);            // Soft
+    toolProperties().setBaseValue(StrokeToolProperties::COMPOSITION_MODE, 1);    // Source Over
 
     mQuickSizingProperties.insert(Qt::ShiftModifier, StrokeToolProperties::WIDTH_VALUE);
     mQuickSizingProperties.insert(Qt::ControlModifier, StrokeToolProperties::FEATHER_VALUE);
@@ -163,21 +200,22 @@ void BrushTool::pointerReleaseEvent(PointerEvent *event)
 // draw a single paint dab at the given location
 void BrushTool::paintAt(QPointF point)
 {
-    //qDebug() << "Made a single dab at " << point;
     Layer* layer = mEditor->layers()->currentLayer();
     if (layer->type() == Layer::BITMAP)
     {
-        qreal pressure = (mSettings.pressureEnabled()) ? mCurrentPressure : 1.0;
-        qreal opacity = (mSettings.pressureEnabled()) ? (mCurrentPressure * 0.5) : 1.0;
-        qreal brushWidth = mSettings.width() * pressure;
-        mCurrentWidth = brushWidth;
-        mScribbleArea->drawBrush(point,
-                                 brushWidth,
-                                 mSettings.feather(),
-                                 mEditor->color()->frontColor(),
-                                 QPainter::CompositionMode_SourceOver,
-                                 opacity,
-                                 true);
+        StrokeParameters parameters;
+        parameters.width = mSettings.width();
+        parameters.feather = mSettings.feather();
+        parameters.pressure = mCurrentPressure;
+        parameters.opacity = mSettings.opacity() / 100.0;
+        parameters.flow = mSettings.flow() / 100.0;
+        parameters.spacing = mSettings.spacing() / 100.0;
+        parameters.featherEnabled = mSettings.featherEnabled();
+        applyTexture(parameters);
+
+        const StrokeDab dab = StrokeEngine::dabAt(point, parameters, strokeStyle());
+        mCurrentWidth = dab.width;
+        mScribbleArea->drawDab(dab, mEditor->color()->frontColor());
     }
 }
 
@@ -190,52 +228,30 @@ void BrushTool::drawStroke()
 
     if (layer->type() == Layer::BITMAP)
     {
-        qreal pressure = (mSettings.pressureEnabled()) ? mCurrentPressure : 1.0;
-        qreal opacity = (mSettings.pressureEnabled()) ? (mCurrentPressure * 0.5) : 1.0;
-        qreal brushWidth = mSettings.width() * pressure;
-        mCurrentWidth = brushWidth;
+        StrokeParameters parameters;
+        parameters.width = mSettings.width();
+        parameters.feather = mSettings.feather();
+        parameters.pressure = mCurrentPressure;
+        parameters.opacity = mSettings.opacity() / 100.0;
+        parameters.flow = mSettings.flow() / 100.0;
+        parameters.spacing = mSettings.spacing() / 100.0;
+        parameters.featherEnabled = mSettings.featherEnabled();
+        applyTexture(parameters);
 
-        qreal brushStep = (0.5 * brushWidth);
-        brushStep = qMax(1.0, brushStep);
-
-        QPointF a = mLastBrushPoint;
-        QPointF b = getCurrentPoint();
-
-        qreal distance = 4 * QLineF(b, a).length();
-        int steps = qRound(distance / brushStep);
-
-        for (int i = 0; i < steps; i++)
+        const QVector<StrokeDab> dabs = StrokeEngine::segmentDabs(mLastBrushPoint,
+                                                                  getCurrentPoint(),
+                                                                  parameters,
+                                                                  strokeStyle());
+        if (!dabs.isEmpty())
         {
-            QPointF point = mLastBrushPoint + (i + 1) * brushStep * (getCurrentPoint() - mLastBrushPoint) / distance;
-
-            mScribbleArea->drawBrush(point,
-                                     brushWidth,
-                                     mSettings.feather(),
-                                     mEditor->color()->frontColor(),
-                                     QPainter::CompositionMode_SourceOver,
-                                     opacity,
-                                     true);
-            if (i == (steps - 1))
-            {
-                mLastBrushPoint = getCurrentPoint();
-            }
+            mCurrentWidth = dabs.first().width;
         }
 
-        // Line visualizer
-        // for debugging
-//        QPainterPath tempPath;
-
-//        QPointF mappedMousePos = mEditor->view()->mapScreenToCanvas(strokeManager()->getMousePos());
-//        tempPath.moveTo(getCurrentPoint());
-//        tempPath.lineTo(mappedMousePos);
-
-//        QPen pen( Qt::black,
-//                   1,
-//                   Qt::SolidLine,
-//                   Qt::RoundCap,
-//                   Qt::RoundJoin );
-//        mScribbleArea->drawPolyline(tempPath, pen, true);
-
+        const QColor color = mEditor->color()->frontColor();
+        for (const StrokeDab& dab : dabs)
+        {
+            mScribbleArea->drawDab(dab, color);
+        }
     }
     else if (layer->type() == Layer::VECTOR)
     {
@@ -258,6 +274,27 @@ void BrushTool::drawStroke()
     }
 }
 
+bool BrushTool::setTexturePath(const QString& path)
+{
+    const bool loaded = mTexture.load(path);
+
+    QSettings settings(VIBE2D, VIBE2D);
+    settings.beginGroup(typeName());
+    settings.setValue("TexturePath", mTexture.path());
+    settings.endGroup();
+
+    emit texturePathChanged(mTexture.path());
+    return loaded;
+}
+
+void BrushTool::applyTexture(StrokeParameters& parameters) const
+{
+    parameters.textureScale = mSettings.textureScale();
+    parameters.textureStrength = mSettings.textureStrength();
+    const bool active = mTexture.isValid() && strokeStyle().textureMode != TextureMode::Off;
+    parameters.texture = active ? &mTexture : nullptr;
+}
+
 // This function uses the points from DrawStroke
 // and turns them into vector lines.
 void BrushTool::paintVectorStroke(Layer* layer)
@@ -271,24 +308,14 @@ void BrushTool::paintVectorStroke(Layer* layer)
         mScribbleArea->clearDrawingBuffer();
         qreal tol = mScribbleArea->getCurveSmoothing() / mEditor->view()->scaling();
 
-        BezierCurve curve(mStrokePoints, mStrokePressures, tol);
-        curve.setWidth(mSettings.width());
-        curve.setFeather(mSettings.feather());
-        curve.setFilled(false);
-        curve.setInvisibility(mSettings.invisibilityEnabled());
-        curve.setVariableWidth(mSettings.pressureEnabled());
-        curve.setColorNumber(mEditor->color()->frontColorNumber());
+        VectorStrokeParameters parameters;
+        parameters.width = mSettings.width();
+        parameters.feather = mSettings.feather();
+        parameters.pressureEnabled = mSettings.pressureEnabled();
+        parameters.invisible = mSettings.invisibilityEnabled();
+        parameters.colorNumber = mEditor->color()->frontColorNumber();
 
-        VectorImage* vectorImage = static_cast<VectorImage*>(layer->getLastKeyFrameAtPosition(mEditor->currentFrame()));
-        vectorImage->addCurve(curve, mEditor->view()->scaling(), false);
-
-        if (vectorImage->isAnyCurveSelected() || mEditor->select()->somethingSelected())
-        {
-            mEditor->deselectAll();
-        }
-
-        vectorImage->setSelected(vectorImage->getLastCurveNumber(), true);
-
-        mEditor->setModified(mEditor->layers()->currentLayerIndex(), mEditor->currentFrame());
+        BezierCurve curve = StrokeEngine::bezierCurve(mStrokePoints, mStrokePressures, tol, parameters);
+        addVectorStroke(layer, curve);
     }
 }

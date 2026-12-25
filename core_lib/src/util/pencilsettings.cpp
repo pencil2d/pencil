@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -24,7 +24,7 @@ GNU General Public License for more details.
 
 QSettings& pencilSettings()
 {
-    static QSettings settings(PENCIL2D, PENCIL2D);
+    static QSettings settings(VIBE2D, VIBE2D);
 
     if ( !settings.contains("InitPencilSetting") )
     {
@@ -36,7 +36,7 @@ QSettings& pencilSettings()
 
 void restoreToDefaultSetting() // TODO: finish reset list
 {
-    QSettings s(PENCIL2D, PENCIL2D);
+    QSettings s(VIBE2D, VIBE2D);
 
     s.setValue(SETTING_AUTO_SAVE_NUMBER, 15);
     s.setValue(SETTING_TOOL_CURSOR, true);
@@ -49,7 +49,7 @@ void checkExistingShortcuts()
 {
     QSettings defaultKey(":resources/kb.ini", QSettings::IniFormat);
 
-    QSettings curSetting( PENCIL2D, PENCIL2D );
+    QSettings curSetting( VIBE2D, VIBE2D );
     foreach (QString pShortcutsKey, defaultKey.allKeys())
     {
         if ( ! curSetting.contains( pShortcutsKey ) )
@@ -76,7 +76,7 @@ void restoreShortcutsToDefault()
 {
     QSettings defaultKey(":resources/kb.ini", QSettings::IniFormat);
 
-    QSettings curSetting( PENCIL2D, PENCIL2D );
+    QSettings curSetting( VIBE2D, VIBE2D );
     curSetting.remove("shortcuts");
 
     foreach (QString pShortcutsKey, defaultKey.allKeys())

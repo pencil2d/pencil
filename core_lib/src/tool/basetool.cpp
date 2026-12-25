@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -64,7 +64,7 @@ void BaseTool::initialize(Editor* editor)
 
 void BaseTool::saveSettings()
 {
-    QSettings storedSettings(PENCIL2D, PENCIL2D);
+    QSettings storedSettings(VIBE2D, VIBE2D);
     toolProperties().storeTo(storedSettings);
 }
 

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en-US</string>
 	<key>CFBundleDisplayName</key>
-	<string>Pencil2D</string>
+	<string>Vibe2D</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -16,14 +16,14 @@
 			<key>CFBundleTypeIconFile</key>
 			<string>mac_pcl_icon.icns</string>
 			<key>CFBundleTypeName</key>
-			<string>Pencil2D Animation File</string>
+			<string>Vibe2D Animation File</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.pencil2d.pcl</string>
+				<string>org.vibe2d.pcl</string>
 			</array>
 		</dict>
 		<dict>
@@ -34,27 +34,27 @@
 			<key>CFBundleTypeIconFile</key>
 			<string>mac_pclx_icon.icns</string>
 			<key>CFBundleTypeName</key>
-			<string>New Pencil2D Animation File</string>
+			<string>New Vibe2D Animation File</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.pencil2d.pclx</string>
+				<string>org.vibe2d.pclx</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
-	<string>pencil2d</string>
+	<string>vibe2d</string>
 	<key>CFBundleIconFile</key>
-	<string>pencil2d.icns</string>
+	<string>vibe2d.icns</string>
 	<key>CFBundleIdentifier</key>
-	<string>org.pencil2d.Pencil2D</string>
+	<string>org.vibe2d.Vibe2D</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Pencil2D</string>
+	<string>Vibe2D</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -79,11 +79,11 @@
 				<string>public.xml</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Pencil2D Animation File</string>
+			<string>Vibe2D Animation File</string>
 			<key>UTTypeIconFile</key>
 			<string>mac_pcl_icon.icns</string>
 			<key>UTTypeIdentifier</key>
-			<string>org.pencil2d.pcl</string>
+			<string>org.vibe2d.pcl</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -98,11 +98,11 @@
 				<string>public.zip-archive</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>New Pencil2D Animation File</string>
+			<string>New Vibe2D Animation File</string>
 			<key>UTTypeIconFile</key>
 			<string>mac_pclx_icon.icns</string>
 			<key>UTTypeIdentifier</key>
-			<string>org.pencil2d.pclx</string>
+			<string>org.vibe2d.pclx</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

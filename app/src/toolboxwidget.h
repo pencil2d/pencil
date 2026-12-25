@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 Copyright (C) 2024-2099 Oliver S. Larsen
@@ -48,11 +48,9 @@ public slots:
 
 public:
 
-    void pencilOn();
     void eraserOn();
     void selectOn();
     void moveOn();
-    void penOn();
     void handOn();
     void polylineOn();
     void bucketOn();

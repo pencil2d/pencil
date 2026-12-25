@@ -9,7 +9,7 @@
 STRINGTABLE
 LANGUAGE LANG_ENGLISH, SUBLANG_NEUTRAL
 {
-    0 "Pencil2D"
-    1 "Pencil2D Animation"
-    2 "Pencil2D Animation (Old Format)"
+    0 "Vibe2D"
+    1 "Vibe2D Animation"
+    2 "Vibe2D Animation (Old Format)"
 }

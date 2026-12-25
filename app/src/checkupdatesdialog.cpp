@@ -1,6 +1,6 @@
 ﻿/*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -29,13 +29,16 @@ GNU General Public License for more details.
 #include <QVersionNumber>
 #include <QXmlStreamReader>
 
+#include "app_util.h"
 #include "util.h"
 
 
-CheckUpdatesDialog::CheckUpdatesDialog()
+CheckUpdatesDialog::CheckUpdatesDialog(QWidget* parent) :
+    QDialog(parent)
 {
     Qt::WindowFlags eFlags = Qt::Dialog | Qt::WindowTitleHint | Qt::WindowCloseButtonHint;
     setWindowFlags(eFlags);
+    makeDialogStayOnTop(*this);
     setMinimumSize(QSize(400, 150));
 
     QLabel* logoLabel = new QLabel;
@@ -112,7 +115,7 @@ void CheckUpdatesDialog::regularBuildCheck()
 
 void CheckUpdatesDialog::nightlyBuildCheck()
 {
-    mTitleLabel->setText(tr("<b>You are using a Pencil2D nightly build</b>"));
+    mTitleLabel->setText(tr("<b>You are using a Vibe2D nightly build</b>"));
     mDetailLabel->setText(tr("Please go %1 here %2 to check new nightly builds.")
                           .arg("<a href=\"https://www.pencil2d.org/download/nightly/\">", "</a>"));
     mDetailLabel->setOpenExternalLinks(true);
@@ -178,15 +181,15 @@ void CheckUpdatesDialog::networkRequestFinished(QNetworkReply* reply)
     bool isNewVersionAvailable = compareVersion(APP_VERSION, latestVersionString);
     if (isNewVersionAvailable)
     {
-        mTitleLabel->setText(tr("<b>A new version of Pencil2D is available!</b>"));
-        mDetailLabel->setText(tr("Pencil2D %1 is now available -- you have %2. Would you like to download it?")
+        mTitleLabel->setText(tr("<b>A new version of Vibe2D is available!</b>"));
+        mDetailLabel->setText(tr("Vibe2D %1 is now available -- you have %2. Would you like to download it?")
                               .arg(latestVersionString, APP_VERSION));
         mProgressBar->hide();
         mDownloadButton->setEnabled(true);
     }
     else
     {
-        mTitleLabel->setText(tr("<b>Pencil2D is up to date</b>"));
+        mTitleLabel->setText(tr("<b>Vibe2D is up to date</b>"));
         mDetailLabel->setText(tr("Version %1").arg(APP_VERSION));
         mProgressBar->setRange(0, 1);
         mProgressBar->setValue(1);

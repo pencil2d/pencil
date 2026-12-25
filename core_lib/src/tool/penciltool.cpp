@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -18,6 +18,7 @@ GNU General Public License for more details.
 
 #include <QSettings>
 #include <QPixmap>
+#include "strokeengine.h"
 #include "pointerevent.h"
 
 #include "layermanager.h"
@@ -43,10 +44,14 @@ void PencilTool::loadSettings()
 
     mPropertyUsed[StrokeToolProperties::WIDTH_VALUE] = { Layer::BITMAP };
     mPropertyUsed[StrokeToolProperties::PRESSURE_ENABLED] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::PRESSURE_OPACITY_ENABLED] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::OPACITY_VALUE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::FLOW_VALUE] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::SPACING_VALUE] = { Layer::BITMAP };
     mPropertyUsed[StrokeToolProperties::FILLCONTOUR_ENABLED] = { Layer::VECTOR };
     mPropertyUsed[StrokeToolProperties::STABILIZATION_VALUE] = { Layer::BITMAP, Layer::VECTOR };
 
-    QSettings pencilSettings(PENCIL2D, PENCIL2D);
+    QSettings pencilSettings(VIBE2D, VIBE2D);
 
     QHash<int, PropertyInfo> info;
 
@@ -56,6 +61,10 @@ void PencilTool::loadSettings()
     info[StrokeToolProperties::FEATHER_ENABLED] = false;
     info[StrokeToolProperties::STABILIZATION_VALUE] = { StabilizationLevel::NONE, StabilizationLevel::STRONG, StabilizationLevel::STRONG };
     info[StrokeToolProperties::FILLCONTOUR_ENABLED] = false;
+    info[StrokeToolProperties::PRESSURE_OPACITY_ENABLED] = true;
+    info[StrokeToolProperties::OPACITY_VALUE] = { 1.0, 100.0, 100.0 };
+    info[StrokeToolProperties::FLOW_VALUE] = { 1.0, 100.0, 100.0 };
+    info[StrokeToolProperties::SPACING_VALUE] = { 1.0, 100.0, 12.5 };
 
     toolProperties().insertProperties(info);
     toolProperties().loadFrom(typeName(), pencilSettings);
@@ -162,17 +171,18 @@ void PencilTool::paintAt(QPointF point)
     Layer* layer = mEditor->layers()->currentLayer();
     if (layer->type() == Layer::BITMAP)
     {
-        qreal opacity = (mSettings.pressureEnabled()) ? (mCurrentPressure * 0.5) : 1.0;
-        qreal pressure = (mSettings.pressureEnabled()) ? mCurrentPressure : 1.0;
-        qreal brushWidth = mSettings.width() * pressure;
-        qreal fixedBrushFeather = mSettings.feather();
+        StrokeParameters parameters;
+        parameters.width = mSettings.width();
+        parameters.feather = mSettings.feather();
+        parameters.pressure = mCurrentPressure;
+        parameters.opacity = mSettings.opacity() / 100.0;
+        parameters.flow = mSettings.flow() / 100.0;
+        parameters.spacing = mSettings.spacing() / 100.0;
+        parameters.featherEnabled = mSettings.featherEnabled();
 
-        mCurrentWidth = brushWidth;
-        mScribbleArea->drawPencil(point,
-                                  brushWidth,
-                                  fixedBrushFeather,
-                                  mEditor->color()->frontColor(),
-                                  opacity);
+        const StrokeDab dab = StrokeEngine::dabAt(point, parameters, strokeStyle());
+        mCurrentWidth = dab.width;
+        mScribbleArea->drawDab(dab, mEditor->color()->frontColor());
     }
 }
 
@@ -186,33 +196,28 @@ void PencilTool::drawStroke()
 
     if (layer->type() == Layer::BITMAP)
     {
-        qreal pressure = (mSettings.pressureEnabled()) ? mCurrentPressure : 1.0;
-        qreal opacity = (mSettings.pressureEnabled()) ? (mCurrentPressure * 0.5) : 1.0;
-        qreal brushWidth = mSettings.width() * pressure;
-        mCurrentWidth = brushWidth;
+        StrokeParameters parameters;
+        parameters.width = mSettings.width();
+        parameters.feather = mSettings.feather();
+        parameters.pressure = mCurrentPressure;
+        parameters.opacity = mSettings.opacity() / 100.0;
+        parameters.flow = mSettings.flow() / 100.0;
+        parameters.spacing = mSettings.spacing() / 100.0;
+        parameters.featherEnabled = mSettings.featherEnabled();
 
-        qreal fixedBrushFeather = mSettings.feather();
-        qreal brushStep = qMax(1.0, (0.5 * brushWidth));
-
-        QPointF a = mLastBrushPoint;
-        QPointF b = getCurrentPoint();
-
-        qreal distance = 4 * QLineF(b, a).length();
-        int steps = qRound(distance / brushStep);
-
-        for (int i = 0; i < steps; i++)
+        const QVector<StrokeDab> dabs = StrokeEngine::segmentDabs(mLastBrushPoint,
+                                                                  getCurrentPoint(),
+                                                                  parameters,
+                                                                  strokeStyle());
+        if (!dabs.isEmpty())
         {
-            QPointF point = mLastBrushPoint + (i + 1) * brushStep * (getCurrentPoint() - mLastBrushPoint) / distance;
-            mScribbleArea->drawPencil(point,
-                                      brushWidth,
-                                      fixedBrushFeather,
-                                      mEditor->color()->frontColor(),
-                                      opacity);
+            mCurrentWidth = dabs.first().width;
+        }
 
-            if (i == (steps - 1))
-            {
-                mLastBrushPoint = getCurrentPoint();
-            }
+        const QColor color = mEditor->color()->frontColor();
+        for (const StrokeDab& dab : dabs)
+        {
+            mScribbleArea->drawDab(dab, color);
         }
     }
     else if (layer->type() == Layer::VECTOR)

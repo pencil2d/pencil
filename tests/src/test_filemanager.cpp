@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -73,7 +73,7 @@ TEST_CASE("FileManager invalid operations")
         REQUIRE(fm.error().code() == Status::ERROR_INVALID_XML_FILE);
     }
 
-    SECTION("A valid xml, but doesn't follow pencil2d's rule")
+    SECTION("A valid xml, but doesn't follow vibe2d's rule")
     {
         QString strBadXMLPath = QDir::tempPath() + "/bad.pcl";
 

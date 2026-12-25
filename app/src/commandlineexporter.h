@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -39,7 +39,7 @@ public:
     explicit CommandLineExporter(Editor *editor);
 
     /**
-     * Exports a Pencil2D file according to the specified options.
+     * Exports a Vibe2D file according to the specified options.
      *
      * @param inputPath Path of the file to export
      * @param outputPaths At least one export destination file path

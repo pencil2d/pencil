@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -17,6 +17,8 @@ GNU General Public License for more details.
 
 #include "stroketool.h"
 
+#include "strokeprofile.h"
+
 #include <QKeyEvent>
 #include "scribblearea.h"
 #include "viewmanager.h"
@@ -24,6 +26,11 @@ GNU General Public License for more details.
 #include "editor.h"
 #include "toolmanager.h"
 #include "mathutils.h"
+#include "layervector.h"
+#include "vectorimage.h"
+#include "selectionmanager.h"
+#include "layermanager.h"
+#include "layer.h"
 
 #include "canvascursorpainter.h"
 
@@ -44,7 +51,7 @@ extern "C" {
 const qreal StrokeTool::FEATHER_MIN = 1.;
 const qreal StrokeTool::FEATHER_MAX = 99.;
 const qreal StrokeTool::WIDTH_MIN = 1.;
-const qreal StrokeTool::WIDTH_MAX = 200.;
+const qreal StrokeTool::WIDTH_MAX = 1000.;
 
 // ---- shared static variables ---- ( only one instance for all the tools )
 bool StrokeTool::mQuickSizingEnabled = false;
@@ -63,7 +70,7 @@ void StrokeTool::loadSettings()
     mQuickSizingEnabled = mEditor->preference()->isOn(SETTING::QUICK_SIZING);
     mCanvasCursorEnabled = mEditor->preference()->isOn(SETTING::CANVAS_CURSOR);
 
-    QSettings pencilSettings(PENCIL2D, PENCIL2D);
+    QSettings pencilSettings(VIBE2D, VIBE2D);
     QHash<int, PropertyInfo> info;
     info[StrokeToolProperties::WIDTH_VALUE] = { WIDTH_MIN, WIDTH_MAX, 24.0 };
     info[StrokeToolProperties::FEATHER_VALUE] = { FEATHER_MIN, FEATHER_MAX, 48.0 };
@@ -215,6 +222,24 @@ void StrokeTool::endStroke()
     mScribbleArea->endStroke();
 
     mEditor->undoRedo()->record(mUndoSaveStateId, typeName());
+}
+
+void StrokeTool::addVectorStroke(Layer* layer, BezierCurve& curve)
+{
+    auto* vectorLayer = static_cast<LayerVector*>(layer);
+    VectorImage* vectorImage = vectorLayer->getLastVectorImageAtFrame(mEditor->currentFrame());
+    if (vectorImage == nullptr) { return; } // Can happen if the first frame is deleted while drawing
+
+    vectorImage->addCurve(curve, mEditor->view()->scaling(), false);
+
+    if (vectorImage->isAnyCurveSelected() || mEditor->select()->somethingSelected())
+    {
+        mEditor->deselectAll();
+    }
+
+    vectorImage->setSelected(vectorImage->getLastCurveNumber(), true);
+
+    mEditor->setModified(mEditor->layers()->currentLayerIndex(), mEditor->currentFrame());
 }
 
 void StrokeTool::drawStroke()
@@ -434,4 +459,76 @@ void StrokeTool::setStrokeInvisibleEnabled(bool enabled)
 {
     toolProperties().setBaseValue(StrokeToolProperties::INVISIBILITY_ENABLED, enabled);
     emit invisibleStrokeEnabledChanged(enabled);
+}
+
+void StrokeTool::setTipType(int tipType)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TIP_TYPE, tipType);
+    emit tipTypeChanged(tipType);
+}
+
+void StrokeTool::setPressureOpacityEnabled(bool enabled)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::PRESSURE_OPACITY_ENABLED, enabled);
+    emit pressureOpacityEnabledChanged(enabled);
+}
+
+void StrokeTool::setAlwaysFeatherEnabled(bool enabled)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::ALWAYS_FEATHER_ENABLED, enabled);
+    emit alwaysFeatherEnabledChanged(enabled);
+}
+
+void StrokeTool::setCompositionMode(int compositionMode)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::COMPOSITION_MODE, compositionMode);
+    emit compositionModeChanged(compositionMode);
+}
+
+StrokeStyle StrokeTool::strokeStyle() const
+{
+    const StrokeProfile& profile = StrokeProfiles::forToolType(type());
+    return StrokeEngine::styleFor(profile, strokeToolProperties());
+}
+
+void StrokeTool::setOpacity(qreal opacity)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::OPACITY_VALUE, opacity);
+    emit opacityChanged(strokeToolProperties().opacity());
+}
+
+void StrokeTool::setFlow(qreal flow)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::FLOW_VALUE, flow);
+    emit flowChanged(strokeToolProperties().flow());
+}
+
+void StrokeTool::setSpacingPressureEnabled(bool enabled)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::SPACING_PRESSURE_ENABLED, enabled);
+    emit spacingPressureEnabledChanged(enabled);
+}
+
+void StrokeTool::setTextureMode(int mode)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TEXTURE_MODE, mode);
+    emit textureModeChanged(strokeToolProperties().textureMode());
+}
+
+void StrokeTool::setTextureScale(qreal scale)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TEXTURE_SCALE, scale);
+    emit textureScaleChanged(strokeToolProperties().textureScale());
+}
+
+void StrokeTool::setTextureStrength(qreal strength)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TEXTURE_STRENGTH, strength);
+    emit textureStrengthChanged(strokeToolProperties().textureStrength());
+}
+
+void StrokeTool::setSpacing(qreal spacing)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::SPACING_VALUE, spacing);
+    emit spacingChanged(strokeToolProperties().spacing());
 }

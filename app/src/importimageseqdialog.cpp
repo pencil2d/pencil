@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -190,7 +190,7 @@ void ImportImageSeqDialog::importArbitrarySequence(const ImportImageConfig impor
         Status st = mEditor->importImage(strImgFile, importImageConfig);
         if (!st.ok())
         {
-            ErrorDialog errorDialog(st.title(), st.description(), st.details().html());
+            ErrorDialog errorDialog(st.title(), st.description(), st.details().html(), this);
             errorDialog.exec();
             break;
         }
@@ -310,7 +310,7 @@ void ImportImageSeqDialog::importPredefinedSet(const ImportImageConfig importIma
         Status st = mEditor->importImage(filePath, importImageConfig);
         if (!st.ok())
         {
-            ErrorDialog errorDialog(st.title(), st.description(), st.details().html());
+            ErrorDialog errorDialog(st.title(), st.description(), st.details().html(), this);
             errorDialog.exec();
             break;
         }

@@ -12,7 +12,7 @@ permissions:
 jobs:
   sync:
     # Scheduled runs only on the main repository, not on forks
-    if: github.repository == 'pencil2d/pencil' || github.event_name != 'schedule'
+    if: github.repository == 'vibe2d/pencil' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

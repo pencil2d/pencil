@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -61,17 +61,9 @@ signals:
     void selectionChanged();
     void modification();
 
-    void deleteCurrentLayerClick();
-
     void insertKeyClick();
     void removeKeyClick();
-    void duplicateLayerClick();
     void duplicateKeyClick();
-
-    void newBitmapLayer();
-    void newVectorLayer();
-    void newSoundLayer();
-    void newCameraLayer();
 
     void soundClick( bool );
     void fpsChanged( int );
@@ -97,7 +89,6 @@ private:
 
     QTimer* mScrollingStoppedTimer = nullptr;
 
-    QToolButton* mLayerDeleteButton = nullptr;
     int mNumLayers = 0;
     int mLastUpdatedFrame = 0;
 };

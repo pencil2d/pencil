@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -16,6 +16,7 @@ GNU General Public License for more details.
 
 #include "actioncommands.h"
 
+#include <QCheckBox>
 #include <QInputDialog>
 #include <QMessageBox>
 #include <QProgressDialog>
@@ -102,7 +103,7 @@ Status ActionCommands::importAnimatedImage()
 
     if (!st.ok())
     {
-        ErrorDialog errorDialog(st.title(), st.description(), st.details().html());
+        ErrorDialog errorDialog(st.title(), st.description(), st.details().html(), mParent);
         errorDialog.exec();
         return Status::SAFE;
     }
@@ -174,7 +175,7 @@ Status ActionCommands::importSound(FileType type)
 
     if (layer->type() != Layer::SOUND)
     {
-        QMessageBox msg;
+        QMessageBox msg(mParent);
         msg.setText(tr("No sound layer exists as a destination for your import. Create a new sound layer?"));
         msg.addButton(tr("Create sound layer"), QMessageBox::AcceptRole);
         msg.addButton(tr("Don't create layer"), QMessageBox::RejectRole);
@@ -384,7 +385,7 @@ Status ActionCommands::exportMovie(bool isGif)
         if (QFile::exists(strMoviePath))
         {
             if (isGif) {
-                auto btn = QMessageBox::question(mParent, "Pencil2D",
+                auto btn = QMessageBox::question(mParent, "Vibe2D",
                                                  tr("Finished. Open file location?"));
 
                 if (btn == QMessageBox::Yes)
@@ -394,7 +395,7 @@ Status ActionCommands::exportMovie(bool isGif)
                 }
                 return Status::OK;
             }
-            auto btn = QMessageBox::question(mParent, "Pencil2D",
+            auto btn = QMessageBox::question(mParent, "Vibe2D",
                                              tr("Finished. Open movie now?", "When movie export done."));
             if (btn == QMessageBox::Yes)
             {
@@ -733,6 +734,9 @@ void ActionCommands::subtractExposureFromSelectedFrames()
 Status ActionCommands::insertKeyFrameAtCurrentPosition()
 {
     Layer* currentLayer = mEditor->layers()->currentLayer();
+    // Groups hold no frames, so there is nothing to create on them.
+    if (currentLayer->type() == Layer::GROUP) { return Status::FAIL; }
+
     int currentPosition = mEditor->currentFrame();
 
     currentLayer->insertExposureAt(currentPosition);
@@ -788,6 +792,7 @@ void ActionCommands::duplicateLayer()
     int currFrame = mEditor->currentFrame();
 
     Layer* toLayer = layerMgr->createLayer(fromLayer->type(), tr("%1 (copy)", "Default duplicate layer name").arg(fromLayer->name()));
+    toLayer->setBlendMode(fromLayer->blendMode());
     fromLayer->foreachKeyFrame([&] (KeyFrame* key) {
         key = key->clone();
         toLayer->addOrReplaceKeyFrame(key->pos(), key);
@@ -868,75 +873,188 @@ void ActionCommands::moveFrameBackward()
     emit mEditor->framesModified();
 }
 
+// New layers get an automatic name (e.g. "Bitmap Layer 2") without asking the user.
+// Renaming is still available through the regular rename dialog.
 Status ActionCommands::addNewBitmapLayer()
 {
-    bool ok;
-    QString text = QInputDialog::getText(nullptr, tr("Layer Properties"),
-                                         tr("Layer name:"), QLineEdit::Normal,
-                                         mEditor->layers()->nameSuggestLayer(tr("Bitmap Layer")), &ok);
-    if (ok && !text.isEmpty())
-    {
-        mEditor->layers()->createBitmapLayer(text);
-    }
+    mEditor->layers()->createBitmapLayer(mEditor->layers()->nameSuggestLayer(tr("Bitmap Layer")));
     return Status::OK;
+}
+
+Status ActionCommands::addNewGroupLayer()
+{
+    mEditor->layers()->createGroupLayer(mEditor->layers()->nameSuggestLayer(tr("Group")));
+    return Status::OK;
+}
+
+Status ActionCommands::moveCurrentLayerUp()
+{
+    // Higher index is drawn higher in the panel, so "up" is +1 in the layer list.
+    Layer* layer = mEditor->layers()->currentLayer();
+    return layer != nullptr && mEditor->layers()->moveLayerBlock(layer->id(), 1) ? Status::OK : Status::FAIL;
+}
+
+Status ActionCommands::moveCurrentLayerDown()
+{
+    Layer* layer = mEditor->layers()->currentLayer();
+    return layer != nullptr && mEditor->layers()->moveLayerBlock(layer->id(), -1) ? Status::OK : Status::FAIL;
+}
+
+Status ActionCommands::groupCurrentLayer()
+{
+    Layer* layer = mEditor->layers()->currentLayer();
+    if (layer == nullptr)
+    {
+        return Status::FAIL;
+    }
+    const QString name = mEditor->layers()->nameSuggestLayer(tr("Group"));
+    const QList<int> selected = mEditor->layers()->selectedLayerIds();
+    LayerGroup* group = selected.size() > 1
+                            ? mEditor->layers()->groupLayers(selected, name)
+                            : mEditor->layers()->groupLayer(layer->id(), name);
+    return group != nullptr ? Status::OK : Status::FAIL;
+}
+
+Status ActionCommands::ungroupCurrentLayer()
+{
+    Layer* layer = mEditor->layers()->currentLayer();
+    if (layer == nullptr)
+    {
+        return Status::FAIL;
+    }
+
+    // Several layers selected (possibly from different groups): handle each one.
+    const QList<int> selected = mEditor->layers()->selectedLayerIds();
+    if (selected.size() > 1)
+    {
+        // Take the plain layers out of their groups first, then dissolve the selected groups.
+        // A child of a selected group is moved out once here, and the group's ungroup
+        // then leaves it where it is, so nothing moves two levels.
+        bool changed = false;
+        QList<int> groupIds;
+        for (int id : selected)
+        {
+            const Layer* selectedLayer = mEditor->object()->findLayerById(id);
+            if (selectedLayer == nullptr)
+            {
+                continue;
+            }
+            if (selectedLayer->type() == Layer::GROUP)
+            {
+                groupIds << id;
+            }
+            else if (mEditor->layers()->moveLayerOutOfGroup(id))
+            {
+                changed = true;
+            }
+        }
+        for (int id : groupIds)
+        {
+            if (mEditor->layers()->ungroupLayer(id))
+            {
+                changed = true;
+            }
+        }
+        return changed ? Status::OK : Status::FAIL;
+    }
+
+    const bool done = layer->type() == Layer::GROUP
+                          ? mEditor->layers()->ungroupLayer(layer->id())
+                          : mEditor->layers()->moveLayerOutOfGroup(layer->id());
+    return done ? Status::OK : Status::FAIL;
 }
 
 Status ActionCommands::addNewVectorLayer()
 {
-    bool ok;
-    QString text = QInputDialog::getText(nullptr, tr("Layer Properties"),
-                                         tr("Layer name:"), QLineEdit::Normal,
-                                         mEditor->layers()->nameSuggestLayer(tr("Vector Layer")), &ok);
-    if (ok && !text.isEmpty())
-    {
-        mEditor->layers()->createVectorLayer(text);
-    }
+    mEditor->layers()->createVectorLayer(mEditor->layers()->nameSuggestLayer(tr("Vector Layer")));
     return Status::OK;
 }
 
 Status ActionCommands::addNewCameraLayer()
 {
-    bool ok;
-    QString text = QInputDialog::getText(nullptr, tr("Layer Properties", "A popup when creating a new layer"),
-                                         tr("Layer name:"), QLineEdit::Normal,
-                                         mEditor->layers()->nameSuggestLayer(tr("Camera Layer")), &ok);
-    if (ok && !text.isEmpty())
-    {
-        mEditor->layers()->createCameraLayer(text);
-    }
+    mEditor->layers()->createCameraLayer(mEditor->layers()->nameSuggestLayer(tr("Camera Layer")));
     return Status::OK;
 }
 
 Status ActionCommands::addNewSoundLayer()
 {
-    bool ok = false;
-    QString strLayerName = QInputDialog::getText(nullptr, tr("Layer Properties"),
-                                                 tr("Layer name:"), QLineEdit::Normal,
-                                                 mEditor->layers()->nameSuggestLayer(tr("Sound Layer")), &ok);
-    if (ok && !strLayerName.isEmpty())
+    Layer* layer = mEditor->layers()->createSoundLayer(mEditor->layers()->nameSuggestLayer(tr("Sound Layer")));
+    mEditor->layers()->setCurrentLayer(layer);
+    return Status::OK;
+}
+
+Status ActionCommands::deleteSelectedLayers(const QList<int>& ids)
+{
+    LayerManager* layerMgr = mEditor->layers();
+
+    if (mEditor->preference()->isOn(SETTING::CONFIRM_DELETE_LAYER))
     {
-        Layer* layer = mEditor->layers()->createSoundLayer(strLayerName);
-        mEditor->layers()->setCurrentLayer(layer);
-   }
+        const int ret = QMessageBox::warning(mParent,
+                                             tr("Delete Layer", "Windows title of Delete current layer pop-up."),
+                                             tr("Are you sure you want to delete %1 selected layers? This cannot be undone.").arg(ids.size()),
+                                             QMessageBox::Ok | QMessageBox::Cancel,
+                                             QMessageBox::Ok);
+        if (ret != QMessageBox::Ok) { return Status::CANCELED; }
+    }
+
+    // Look each layer up again before deleting it: removing a group also removes its
+    // children, which may be part of the selection too.
+    for (int id : ids)
+    {
+        const int index = layerMgr->indexOfLayerId(id);
+        if (index < 0 || !layerMgr->canDeleteLayer(index)) { continue; }
+
+        const Status st = layerMgr->deleteLayer(index);
+        if (st == Status::ERROR_NEED_AT_LEAST_ONE_CAMERA_LAYER)
+        {
+            QMessageBox::information(mParent, "",
+                                     tr("Please keep at least one camera layer in project", "text when failed to delete camera layer"));
+        }
+    }
     return Status::OK;
 }
 
 Status ActionCommands::deleteCurrentLayer()
 {
     LayerManager* layerMgr = mEditor->layers();
+
+    const QList<int> selected = layerMgr->selectedLayerIds();
+    if (selected.size() > 1)
+    {
+        return deleteSelectedLayers(selected);
+    }
+
     QString strLayerName = layerMgr->currentLayer()->name();
 
     if (!layerMgr->canDeleteLayer(mEditor->currentLayerIndex())) {
         return Status::CANCELED;
     }
 
-    int ret = QMessageBox::warning(mParent,
-                                   tr("Delete Layer", "Windows title of Delete current layer pop-up."),
-                                   tr("Are you sure you want to delete layer: %1? This cannot be undone.").arg(strLayerName),
-                                   QMessageBox::Ok | QMessageBox::Cancel,
-                                   QMessageBox::Ok);
-    if (ret == QMessageBox::Ok)
+    bool confirmed = true;
+    bool dontAskAgain = false;
+    if (mEditor->preference()->isOn(SETTING::CONFIRM_DELETE_LAYER))
     {
+        QMessageBox msgBox(QMessageBox::Warning,
+                           tr("Delete Layer", "Windows title of Delete current layer pop-up."),
+                           tr("Are you sure you want to delete layer: %1? This cannot be undone.").arg(strLayerName),
+                           QMessageBox::Ok | QMessageBox::Cancel,
+                           mParent);
+        msgBox.setDefaultButton(QMessageBox::Ok);
+        QCheckBox* dontAskCheck = new QCheckBox(tr("Don't ask me again"), &msgBox);
+        msgBox.setCheckBox(dontAskCheck);
+
+        confirmed = (msgBox.exec() == QMessageBox::Ok);
+        dontAskAgain = dontAskCheck->isChecked();
+    }
+
+    if (confirmed)
+    {
+        // Only remember "don't ask again" when the user actually confirmed the deletion.
+        if (dontAskAgain)
+        {
+            mEditor->preference()->set(SETTING::CONFIRM_DELETE_LAYER, false);
+        }
+
         Status st = layerMgr->deleteLayer(mEditor->currentLayerIndex());
         if (st == Status::ERROR_NEED_AT_LEAST_ONE_CAMERA_LAYER)
         {
@@ -994,9 +1112,9 @@ void ActionCommands::help()
 void ActionCommands::quickGuide()
 {
     QString sDocPath = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
-    QString sCopyDest = QDir(sDocPath).filePath("pencil2d_quick_guide.pdf");
+    QString sCopyDest = QDir(sDocPath).filePath("vibe2d_quick_guide.pdf");
 
-    QFile quickGuideFile(":/app/pencil2d_quick_guide.pdf");
+    QFile quickGuideFile(":/app/vibe2d_quick_guide.pdf");
     quickGuideFile.copy(sCopyDest);
 
     QDesktopServices::openUrl(QUrl::fromLocalFile(sCopyDest));
@@ -1028,7 +1146,7 @@ void ActionCommands::reportbug()
 
 void ActionCommands::checkForUpdates()
 {
-    CheckUpdatesDialog dialog;
+    CheckUpdatesDialog dialog(mParent);
     dialog.startChecking();
     dialog.exec();
 }
@@ -1036,10 +1154,10 @@ void ActionCommands::checkForUpdates()
 // This action is a temporary measure until we have an automated recover mechanism in place
 void ActionCommands::openTemporaryDirectory()
 {
-    int ret = QMessageBox::warning(mParent, tr("Warning"), tr("The temporary directory is meant to be used only by Pencil2D. Do not modify it unless you know what you are doing."), QMessageBox::Cancel, QMessageBox::Ok);
+    int ret = QMessageBox::warning(mParent, tr("Warning"), tr("The temporary directory is meant to be used only by Vibe2D. Do not modify it unless you know what you are doing."), QMessageBox::Cancel, QMessageBox::Ok);
     if (ret == QMessageBox::Ok)
     {
-        QDesktopServices::openUrl(QUrl::fromLocalFile(QDir::temp().filePath("Pencil2D")));
+        QDesktopServices::openUrl(QUrl::fromLocalFile(QDir::temp().filePath("Vibe2D")));
     }
 }
 

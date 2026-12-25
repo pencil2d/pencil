@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -41,6 +41,7 @@ public:
         MOVIE = 3, // not supported yet
         SOUND = 4,
         CAMERA = 5,
+        GROUP = 6, // organizes other layers; holds no keyframes
     };
 
     explicit Layer(int id, LAYER_TYPE eType);
@@ -52,6 +53,33 @@ public:
 
     void setName(QString name) { mName = name; }
     QString name() const { return mName; }
+
+    /** Id of the parent group layer, or 0 when the layer sits at the root. */
+    int parentId() const { return mParentId; }
+    void setParentId(int parentId) { mParentId = parentId; }
+
+    /** Whether a group shows its children in the timeline. Only meaningful for GROUP layers. */
+    bool expanded() const { return mExpanded; }
+    void setExpanded(bool expanded) { mExpanded = expanded; }
+
+    /** How this layer is blended with the layers below it. Stored per layer; the integer value is saved in files. */
+    enum BlendMode
+    {
+        BLEND_NORMAL = 0,
+        BLEND_MULTIPLY,
+        BLEND_SCREEN,
+        BLEND_OVERLAY,
+        BLEND_SOFT_LIGHT,
+        BLEND_ADD,
+        BLEND_COLOR_DODGE,
+        BLEND_COLOR,
+        BLEND_LUMINOSITY,
+        BLEND_MODE_COUNT
+    };
+
+    BlendMode blendMode() const { return mBlendMode; }
+    /** Camera layers are guides and never take a blend mode, so they always stay Normal. */
+    void setBlendMode(BlendMode mode);
 
     void switchVisibility() { mVisible = !mVisible; }
 
@@ -183,6 +211,9 @@ private:
     int        mId = 0;
     bool       mVisible = true;
     QString    mName;
+    int        mParentId = 0;
+    bool       mExpanded = true;
+    BlendMode  mBlendMode = BLEND_NORMAL;
 
     std::map<int, KeyFrame*, std::greater<int>> mKeyFrames;
 

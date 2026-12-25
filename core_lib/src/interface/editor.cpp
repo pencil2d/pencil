@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -339,6 +339,18 @@ void Editor::pasteToFrames()
     layers()->notifyAnimationLengthChanged();
 }
 
+// Center used when pasting external images: the center of the current camera
+// (the camera's viewRect is centered on the origin, so mapping (0,0) gives its center
+// in canvas coordinates). Falls back to the viewport center if there is no camera.
+QPointF Editor::pasteCenter()
+{
+    LayerCamera* camera = layers()->getCameraLayerBelow(currentLayerIndex());
+    if (camera != nullptr) {
+        return camera->getViewAtFrame(mFrame).map(QPointF(0, 0));
+    }
+    return mScribbleArea->getCentralPoint();
+}
+
 void Editor::paste()
 {
     Layer* currentLayer = layers()->currentLayer();
@@ -351,7 +363,7 @@ void Editor::paste()
 
         backup(tr("Paste"));
 
-        clipboards()->setFromSystemClipboard(mScribbleArea->getCentralPoint(), currentLayer);
+        clipboards()->setFromSystemClipboard(pasteCenter(), currentLayer);
 
         BitmapImage clipboardImage = clipboards()->getBitmapClipboard();
         VectorImage clipboardVectorImage = clipboards()->getVectorClipboard();
@@ -408,13 +420,24 @@ void Editor::clipboardChanged()
 {
     Layer* layer = layers()->currentLayer();
 
-    clipboards()->setFromSystemClipboard(mScribbleArea->getCentralPoint(), layer);
+    clipboards()->setFromSystemClipboard(pasteCenter(), layer);
 
     bool canCopyState = canCopy();
     bool canPasteState = canPaste();
 
     emit canCopyChanged(canCopyState);
     emit canPasteChanged(canPasteState);
+}
+
+void Editor::setIsolateFilter(bool active, int mode)
+{
+    if (mScribbleArea != nullptr) { mScribbleArea->setIsolateFilter(active, mode); }
+}
+
+void Editor::setTypeFilter(int mode)
+{
+    mTypeFilter = mode;
+    emit updateTimeLine();
 }
 
 void Editor::setLayerVisibility(LayerVisibility visibility) {
@@ -1055,6 +1078,8 @@ bool Editor::canCopy() const
         return canCopyBitmapImage(static_cast<BitmapImage*>(keyframe)) || canCopyFrames(layer);
     case Layer::VECTOR:
         return canCopyVectorImage(static_cast<VectorImage*>(keyframe)) || canCopyFrames(layer);
+    case Layer::GROUP:
+        return false; // groups hold no drawable content
     default:
         Q_UNREACHABLE();
     }

@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -26,7 +26,7 @@ LayerCamera::LayerCamera(int id) : Layer(id, Layer::CAMERA)
 {
     setName(tr("Camera Layer"));
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     mFieldW = settings.value("FieldW").toInt();
     mFieldH = settings.value("FieldH").toInt();
     if (mFieldW < 2 || mFieldH < 2)

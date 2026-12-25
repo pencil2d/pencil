@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -36,8 +36,11 @@ GNU General Public License for more details.
 #include "vectorimage.h"
 #include "blitrect.h"
 #include "tile.h"
+#include "strokeengine.h"
+#include "brushtexture.h"
 
 #include "onionskinpainteroptions.h"
+#include "preferencemanager.h"
 
 #include "colormanager.h"
 #include "toolmanager.h"
@@ -46,6 +49,56 @@ GNU General Public License for more details.
 #include "viewmanager.h"
 #include "selectionmanager.h"
 #include "overlaymanager.h"
+
+namespace
+{
+// Reads the onion skin settings. Each onion frame has its own opacity (0% = not shown).
+OnionSkinPainterOptions buildOnionSkinOptions(PreferenceManager* prefs, bool isPlaying)
+{
+    OnionSkinPainterOptions o;
+    o.enabledWhilePlaying = prefs->getInt(SETTING::ONION_WHILE_PLAYBACK);
+    o.isPlaying = isPlaying;
+    o.isAbsolute = (prefs->getString(SETTING::ONION_TYPE) == "absolute");
+    o.skinPrevFrames = prefs->isOn(SETTING::PREV_ONION);
+    o.skinNextFrames = prefs->isOn(SETTING::NEXT_ONION);
+    o.framesToSkinPrev = 10;
+    o.framesToSkinNext = 10;
+    o.colorizePrevFrames = true;
+    o.colorizeNextFrames = true;
+    // Switch of each frame, independent of its opacity
+    const QStringList enabled = prefs->getString(SETTING::ONION_FRAME_ENABLED).split(',');
+    for (int i = 0; i < 20; ++i)
+    {
+        const bool on = (i < enabled.size()) ? enabled[i].trimmed() != "0" : true;
+        if (i < 10) o.prevEnabled[i] = on;
+        else o.nextEnabled[i - 10] = on;
+    }
+    o.tint = prefs->getInt(SETTING::ONION_TINT);
+    o.prevColor = QColor(prefs->getString(SETTING::ONION_PREV_COLOR));
+    o.nextColor = QColor(prefs->getString(SETTING::ONION_NEXT_COLOR));
+
+    // 10 values for the previous frames (nearest first), then 10 for the next frames
+    const QStringList parts = prefs->getString(SETTING::ONION_FRAME_OPACITY).split(',');
+    for (int i = 0; i < 20; ++i)
+    {
+        bool ok = false;
+        int v = (i < parts.size()) ? parts[i].trimmed().toInt(&ok) : 0;
+        if (!ok) v = 0;
+        v = qBound(0, v, 100);
+        if (i < 10) o.prevOpacity[i] = v;
+        else o.nextOpacity[i - 10] = v;
+    }
+
+    // Global opacity scales every onion skin frame
+    const int global = qBound(0, prefs->getInt(SETTING::ONION_GLOBAL_OPACITY), 100);
+    for (int i = 0; i < 10; ++i)
+    {
+        o.prevOpacity[i] = o.prevOpacity[i] * global / 100;
+        o.nextOpacity[i] = o.nextOpacity[i] * global / 100;
+    }
+    return o;
+}
+} // namespace
 
 ScribbleArea::ScribbleArea(QWidget* parent) : QWidget(parent),
     mCanvasPainter(mCanvas),
@@ -119,6 +172,14 @@ void ScribbleArea::settingUpdated(SETTING setting)
     case SETTING::ONION_NEXT_FRAMES_NUM:
     case SETTING::ONION_MIN_OPACITY:
     case SETTING::ONION_MAX_OPACITY:
+    case SETTING::ONION_TINT:
+    case SETTING::ONION_FRAME_OPACITY:
+    case SETTING::ONION_FRAME_ENABLED:
+    case SETTING::ONION_GLOBAL_OPACITY:
+    case SETTING::ONION_PREV_COLOR:
+    case SETTING::ONION_NEXT_COLOR:
+    case SETTING::CAMERA_OUTSIDE_OPACITY:
+    case SETTING::CAMERA_OUTSIDE_DRAW_OVER:
         invalidateAllCache();
         break;
     case SETTING::ANTIALIAS:
@@ -396,6 +457,13 @@ void ScribbleArea::keyPressEvent(QKeyEvent *event)
 
     if (isPointerInUse()) { return; } // prevents shortcuts calls while drawing
 
+    // Escape stops an animation that is currently playing
+    if (event->key() == Qt::Key_Escape && mEditor->playback()->isPlaying())
+    {
+        mEditor->playback()->stop();
+        return;
+    }
+
     if (currentTool()->keyPressEvent(event))
     {
         return; // has been handled by tool
@@ -456,6 +524,7 @@ void ScribbleArea::keyEventForSelection(QKeyEvent* event)
         mEditor->deselectAll();
         return;
     case Qt::Key_Backspace:
+    case Qt::Key_Delete:
         deleteSelection();
         mEditor->deselectAll();
         return;
@@ -837,42 +906,14 @@ void ScribbleArea::handleDrawingOnEmptyFrame()
     int frameNumber = mEditor->currentFrame();
     if (layer->getKeyFrameAt(frameNumber)) { return; }
 
-    // Drawing on an empty frame; take action based on preference.
-    int action = mPrefs->getInt(SETTING::DRAW_ON_EMPTY_FRAME_ACTION);
-    auto previousKeyFrame = layer->getLastKeyFrameAtPosition(frameNumber);
-    switch (action)
-    {
-    case KEEP_DRAWING_ON_PREVIOUS_KEY:
-    {
-        if (previousKeyFrame == nullptr) {
-            mEditor->addNewKey();
-        } else {
-            onFrameModified(previousKeyFrame->pos());
-        }
-        break;
-    }
-    case DUPLICATE_PREVIOUS_KEY:
-    {
-        if (previousKeyFrame != nullptr) {
-            KeyFrame* dupKey = previousKeyFrame->clone();
-            layer->addKeyFrame(frameNumber, dupKey);
-            mEditor->scrubTo(frameNumber);
-            break;
-        }
-    }
-    // if the previous keyframe doesn't exist,
-    // an empty keyframe needs to be created, so
-    // fallthrough
-    case CREATE_NEW_KEY:
-        mEditor->addNewKey();
+    // Drawing on an empty frame of the current layer always creates a new keyframe
+    // in that layer only (never in other layers, e.g. the camera layer).
+    // The DRAW_ON_EMPTY_FRAME_ACTION preference no longer applies here.
+    mEditor->addNewKey();
 
-        // Refresh canvas
-        drawCanvas(frameNumber, mCanvas.rect());
-        update();
-        break;
-    default:
-        break;
-    }
+    // Refresh canvas
+    drawCanvas(frameNumber, mCanvas.rect());
+    update();
 }
 
 void ScribbleArea::paintEvent(QPaintEvent* event)
@@ -1080,20 +1121,9 @@ void ScribbleArea::prepCameraPainter(int frame)
                                   mPrefs->getFloat(SETTING::LAYER_VISIBILITY_THRESHOLD),
                                   mEditor->view()->getScaleInversed());
 
-    OnionSkinPainterOptions onionSkinOptions;
-    onionSkinOptions.enabledWhilePlaying = mPrefs->getInt(SETTING::ONION_WHILE_PLAYBACK);
-    onionSkinOptions.isPlaying = mEditor->playback()->isPlaying();
-    onionSkinOptions.isAbsolute = (mPrefs->getString(SETTING::ONION_TYPE) == "absolute");
-    onionSkinOptions.skinPrevFrames = mPrefs->isOn(SETTING::PREV_ONION);
-    onionSkinOptions.skinNextFrames = mPrefs->isOn(SETTING::NEXT_ONION);
-    onionSkinOptions.colorizePrevFrames = mPrefs->isOn(SETTING::ONION_RED);
-    onionSkinOptions.colorizeNextFrames = mPrefs->isOn(SETTING::ONION_BLUE);
-    onionSkinOptions.framesToSkinPrev = mPrefs->getInt(SETTING::ONION_PREV_FRAMES_NUM);
-    onionSkinOptions.framesToSkinNext = mPrefs->getInt(SETTING::ONION_NEXT_FRAMES_NUM);
-    onionSkinOptions.maxOpacity = mPrefs->getInt(SETTING::ONION_MAX_OPACITY);
-    onionSkinOptions.minOpacity = mPrefs->getInt(SETTING::ONION_MIN_OPACITY);
-
-    mCameraPainter.setOnionSkinPainterOptions(onionSkinOptions);
+    mCameraPainter.setOnionSkinPainterOptions(buildOnionSkinOptions(mPrefs, mEditor->playback()->isPlaying()));
+    mCameraPainter.setOutsideCameraOpacity(mPrefs->getInt(SETTING::CAMERA_OUTSIDE_OPACITY));
+    mCameraPainter.setDrawOverBorders(mPrefs->isOn(SETTING::CAMERA_OUTSIDE_DRAW_OVER));
 }
 
 void ScribbleArea::prepCanvas(int frame)
@@ -1103,27 +1133,18 @@ void ScribbleArea::prepCanvas(int frame)
     CanvasPainterOptions o;
     o.bOnionSkinMultiLayer = mPrefs->isOn(SETTING::ONION_MUTLIPLE_LAYERS);
     o.bAntiAlias = mPrefs->isOn(SETTING::ANTIALIAS);
+    o.outsideCameraOpacity = mPrefs->getInt(SETTING::CAMERA_OUTSIDE_OPACITY);
+    o.outsideCameraDrawOver = mPrefs->isOn(SETTING::CAMERA_OUTSIDE_DRAW_OVER);
     o.bThinLines = mPrefs->isOn(SETTING::INVISIBLE_LINES);
     o.bOutlines = mPrefs->isOn(SETTING::OUTLINES);
     o.eLayerVisibility = mLayerVisibility;
+    o.bIsolate = mIsolateActive;
+    o.nIsolateMode = mIsolateMode;
     o.fLayerVisibilityThreshold = mPrefs->getFloat(SETTING::LAYER_VISIBILITY_THRESHOLD);
     o.scaling = mEditor->view()->scaling();
     o.cmBufferBlendMode = mEditor->tools()->currentTool()->type() == ToolType::ERASER ? QPainter::CompositionMode_DestinationOut : QPainter::CompositionMode_SourceOver;
 
-    OnionSkinPainterOptions onionSkinOptions;
-    onionSkinOptions.enabledWhilePlaying = mPrefs->getInt(SETTING::ONION_WHILE_PLAYBACK);
-    onionSkinOptions.isPlaying = mEditor->playback()->isPlaying();
-    onionSkinOptions.isAbsolute = (mPrefs->getString(SETTING::ONION_TYPE) == "absolute");
-    onionSkinOptions.skinPrevFrames = mPrefs->isOn(SETTING::PREV_ONION);
-    onionSkinOptions.skinNextFrames = mPrefs->isOn(SETTING::NEXT_ONION);
-    onionSkinOptions.colorizePrevFrames = mPrefs->isOn(SETTING::ONION_RED);
-    onionSkinOptions.colorizeNextFrames = mPrefs->isOn(SETTING::ONION_BLUE);
-    onionSkinOptions.framesToSkinPrev = mPrefs->getInt(SETTING::ONION_PREV_FRAMES_NUM);
-    onionSkinOptions.framesToSkinNext = mPrefs->getInt(SETTING::ONION_NEXT_FRAMES_NUM);
-    onionSkinOptions.maxOpacity = mPrefs->getInt(SETTING::ONION_MAX_OPACITY);
-    onionSkinOptions.minOpacity = mPrefs->getInt(SETTING::ONION_MIN_OPACITY);
-
-    mCanvasPainter.setOnionSkinOptions(onionSkinOptions);
+    mCanvasPainter.setOnionSkinOptions(buildOnionSkinOptions(mPrefs, mEditor->playback()->isPlaying()));
     mCanvasPainter.setOptions(o);
 
     ViewManager* vm = mEditor->view();
@@ -1168,31 +1189,57 @@ void ScribbleArea::drawPath(QPainterPath path, QPen pen, QBrush brush, QPainter:
     mTiledBuffer.drawPath(mEditor->view()->mapScreenToCanvas(path), pen, brush, cm, mPrefs->isOn(SETTING::ANTIALIAS));
 }
 
-void ScribbleArea::drawPen(QPointF thePoint, qreal brushWidth, QColor fillColor, bool useAA)
-{
-    // We use Source as opposed to SourceOver here to avoid the dabs being added on top of each other
-    mTiledBuffer.drawBrush(thePoint, brushWidth, Qt::NoPen, QBrush(fillColor, Qt::SolidPattern), QPainter::CompositionMode_Source, useAA);
-}
-
 void ScribbleArea::drawPencil(QPointF thePoint, qreal brushWidth, qreal fixedBrushFeather, QColor fillColor, qreal opacity)
 {
     drawBrush(thePoint, brushWidth, fixedBrushFeather, fillColor, QPainter::CompositionMode_SourceOver, opacity, true);
 }
 
-void ScribbleArea::drawBrush(QPointF thePoint, qreal brushWidth, qreal mOffset, QColor fillColor, QPainter::CompositionMode compMode, qreal opacity, bool usingFeather, bool useAA)
+void ScribbleArea::drawDab(const StrokeDab& dab, const QColor& fillColor)
 {
-    QBrush brush;
-    if (usingFeather)
+    // The dab deposits its flow load scaled by the stroke opacity ceiling.
+    const qreal alpha = qBound(0.0, dab.opacity * dab.flow, 1.0);
+
+    // Textured dabs are composited as images. SourceOver is forced because a
+    // Source composition would erase the transparent area around the texture.
+    if (dab.texture && dab.texture->isValid() && dab.textureMode != TextureMode::Off)
     {
-        QRadialGradient radialGrad(thePoint, 0.5 * brushWidth);
-        setGaussianGradient(radialGrad, fillColor, opacity, mOffset);
+        QPoint origin;
+        const QImage image = dab.texture->renderDab(dab, fillColor, origin);
+        if (!image.isNull())
+        {
+            mTiledBuffer.drawImage(image, QRect(origin, image.size()),
+                                   QPainter::CompositionMode_SourceOver, false, alpha);
+        }
+        return;
+    }
+
+    QBrush brush;
+    if (dab.useFeather)
+    {
+        QRadialGradient radialGrad(dab.point, 0.5 * dab.width);
+        setGaussianGradient(radialGrad, fillColor, alpha, dab.feather);
         brush = radialGrad;
     }
     else
     {
-        brush = QBrush(fillColor, Qt::SolidPattern);
+        QColor color = fillColor;
+        color.setAlphaF(fillColor.alphaF() * alpha);
+        brush = QBrush(color, Qt::SolidPattern);
     }
-    mTiledBuffer.drawBrush(thePoint, brushWidth, Qt::NoPen, brush, compMode, useAA);
+    mTiledBuffer.drawBrush(dab.point, dab.width, Qt::NoPen, brush, dab.compositionMode, dab.antialiasing);
+}
+
+void ScribbleArea::drawBrush(QPointF thePoint, qreal brushWidth, qreal mOffset, QColor fillColor, QPainter::CompositionMode compMode, qreal opacity, bool usingFeather, bool useAA)
+{
+    StrokeDab dab;
+    dab.point = thePoint;
+    dab.width = brushWidth;
+    dab.feather = mOffset;
+    dab.opacity = opacity;
+    dab.useFeather = usingFeather;
+    dab.antialiasing = useAA;
+    dab.compositionMode = compMode;
+    drawDab(dab, fillColor);
 }
 
 void ScribbleArea::drawPolyline(QPainterPath path, QPen pen, bool useAA)
@@ -1339,7 +1386,7 @@ void ScribbleArea::liquifyBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPoi
 
 QPointF ScribbleArea::getCentralPoint()
 {
-    return mEditor->view()->mapScreenToCanvas(QPointF(width() / 2, height() / 2));
+    return mEditor->view()->mapScreenToCanvas(QPointF(width() / 2.0, height() / 2.0));
 }
 
 void ScribbleArea::applyTransformedSelection()
@@ -1428,6 +1475,15 @@ void ScribbleArea::setLayerVisibility(LayerVisibility visibility)
     invalidateAllCache();
 }
 
+void ScribbleArea::setIsolateFilter(bool active, int mode)
+{
+    if (mIsolateActive == active && mIsolateMode == mode) { return; }
+    mIsolateActive = active;
+    mIsolateMode = mode;
+    invalidateAllCache();
+    update();
+}
+
 void ScribbleArea::increaseLayerVisibilityIndex()
 {
     ++mLayerVisibility;
@@ -1475,7 +1531,21 @@ void ScribbleArea::deleteSelection()
         {
             BitmapImage* bitmapImage = currentBitmapImage(layer);
             Q_CHECK_PTR(bitmapImage);
-            bitmapImage->clear(selectMan->mySelectionRect());
+
+            // mySelectionRect() is the untransformed rect. If the selection was moved/scaled
+            // but not yet committed, the content is displayed at the transformed location,
+            // so we must delete there instead of at the original rect.
+            QRectF deleteRect = selectMan->mySelectionRect();
+            if (!selectMan->selectionTransform().isIdentity())
+            {
+                deleteRect = selectMan->selectionTransform().mapRect(deleteRect);
+                // Commit the pending transform so the pixels sit at the displayed location.
+                applyTransformedSelection();
+                selectMan->resetSelectionProperties();
+                mOriginalPolygonF = QPolygonF();
+            }
+
+            bitmapImage->clear(deleteRect.toRect());
         }
         mEditor->setModified(mEditor->currentLayerIndex(), mEditor->currentFrame());
     }

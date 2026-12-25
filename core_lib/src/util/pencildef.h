@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -213,6 +213,7 @@ const static int MaxFramesBound = 9999;
 #define CMD_TOGGLE_COLOR_LIBRARY "CmdToggleColorLibrary"
 #define CMD_TOGGLE_ONION_SKIN "CmdToggleOnionSkin"
 #define CMD_TOGGLE_TIMELINE "CmdToggleTimeline"
+#define CMD_TOGGLE_CANVAS_ONLY "CmdToggleCanvasOnly"
 #define CMD_INCREASE_SIZE "CmdIncreaseSize"
 #define CMD_DECREASE_SIZE "CmdDecreaseSize"
 #define CMD_EXIT "CmdExit"
@@ -224,7 +225,7 @@ const static int MaxFramesBound = 9999;
 #define IMPORT_REPOSITION_TYPE      "ImportRepositionType"
 
 // Settings Group/Key Name
-#define PENCIL2D "Pencil"
+#define VIBE2D "Pencil"
 #define SHORTCUTS_GROUP             "Shortcuts"
 #define SETTING_AUTO_SAVE           "AutoSave"
 #define SETTING_AUTO_SAVE_NUMBER    "AutosaveNumber"
@@ -238,6 +239,8 @@ const static int MaxFramesBound = 9999;
 #define SETTING_WINDOW_GEOMETRY     "WindowGeometry"
 #define SETTING_WINDOW_STATE        "WindowState"
 #define SETTING_SHOW_STATUS_BAR     "ShowStatusBar"
+#define SETTING_CAMERA_OUTSIDE_OPACITY "CameraOutsideOpacity"
+#define SETTING_CAMERA_OUTSIDE_DRAW_OVER "CameraOutsideDrawOver"
 #define SETTING_CURVE_SMOOTHING     "CurveSmoothing"
 #define SETTING_DISPLAY_EFFECT      "RenderEffect"
 #define SETTING_SHORT_SCRUB         "ShortScrub"
@@ -298,6 +301,12 @@ const static int MaxFramesBound = 9999;
 #define SETTING_ONION_NEXT_FRAMES_NUM   "OnionNextFramesNum"
 #define SETTING_ONION_WHILE_PLAYBACK    "OnionWhilePlayback"
 #define SETTING_ONION_TYPE              "OnionType"
+#define SETTING_ONION_TINT              "OnionTint"
+#define SETTING_ONION_FRAME_OPACITY     "OnionFrameOpacity"
+#define SETTING_ONION_FRAME_ENABLED     "OnionFrameEnabled"
+#define SETTING_ONION_GLOBAL_OPACITY    "OnionGlobalOpacity"
+#define SETTING_ONION_PREV_COLOR        "OnionPrevColor"
+#define SETTING_ONION_NEXT_COLOR        "OnionNextColor"
 #define SETTING_FLIP_ROLL_MSEC          "FlipRoll"
 #define SETTING_FLIP_ROLL_DRAWINGS      "FlipRollDrawings"
 #define SETTING_FLIP_INBETWEEN_MSEC     "FlipInbetween"
@@ -312,5 +321,7 @@ const static int MaxFramesBound = 9999;
 #define SETTING_DRAW_ON_EMPTY_FRAME_ACTION  "DrawOnEmptyFrameAction"
 
 #define SETTING_LANGUAGE        "Language"
+#define SETTING_DARK_MODE       "DarkMode"
+#define SETTING_CONFIRM_DELETE_LAYER "ConfirmDeleteLayer"
 
 #endif // PENCILDEF_H

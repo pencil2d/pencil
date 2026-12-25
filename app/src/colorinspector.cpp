@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -46,7 +46,7 @@ void ColorInspector::initUI()
 {
     mCurrentColor = editor()->color()->frontColor();
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     isRgbColors = settings.value("isRgb").toBool();
 
     if (isRgbColors) {
@@ -191,7 +191,7 @@ void ColorInspector::onColorSpecChanged()
     // assume hsv if not checked
     isRgbColors = ui->colorSpecTabWidget->currentWidget() == ui->rgbTab;
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("isRgb", isRgbColors);
 
     if (isRgbColors)

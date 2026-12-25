@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -35,6 +35,11 @@ public:
     void   setCurrentColor(QColor c) { mCurrentColor = c; }
     QColor getCurrentColor() const { return mCurrentColor; }
 
+    bool hasCanvasColor() const { return mHasCanvasColor; }
+    QColor canvasColor() const { return mCanvasColor; }
+    void setCanvasColor(const QColor& c) { mCanvasColor = c; mHasCanvasColor = true; }
+    void clearCanvasColor() { mHasCanvasColor = false; }
+
     void setCurrentLayer(int n) { mCurrentLayer = n; }
     int  getCurrentLayer() const { return mCurrentLayer; }
 
@@ -59,6 +64,8 @@ public:
 private:
     int mCurrentFrame = 1;
     QColor mCurrentColor{ 0, 0, 0, 255 };
+    bool mHasCanvasColor = false;
+    QColor mCanvasColor{ 255, 255, 255, 255 };
     int mCurrentLayer = 0;
     // view manager
     QTransform mCurrentView;

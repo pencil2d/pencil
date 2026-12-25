@@ -76,15 +76,15 @@ runs:
         ditto -x -k "$APP_PATH" ./app_notarization
 
         echo "Code signing app..."
-        codesign --force --deep --options runtime --sign "$CERT_IDENTITY" "./app_notarization/Pencil2D.app"
+        codesign --force --deep --options runtime --sign "$CERT_IDENTITY" "./app_notarization/Vibe2D.app"
 
         echo "Verifying code signature..."
-        codesign --verify --verbose=4 "./app_notarization/Pencil2D.app"
+        codesign --verify --verbose=4 "./app_notarization/Vibe2D.app"
         echo "Code signature verification successful!"
 
         echo "Creating DMG with app and Applications symlink..."
         mkdir -p ./dmg_contents
-        mv "./app_notarization/Pencil2D.app" ./dmg_contents/
+        mv "./app_notarization/Vibe2D.app" ./dmg_contents/
         ln -s /Applications ./dmg_contents/Applications
 
         # Get base name without extension
@@ -92,7 +92,7 @@ runs:
         base_name="${base_path%.zip}"
 
         echo "Creating read-write DMG..."
-        hdiutil create -volname "Pencil2D" -srcfolder ./dmg_contents -ov -format UDRW -fs HFS+ "${base_name}-temp.dmg"
+        hdiutil create -volname "Vibe2D" -srcfolder ./dmg_contents -ov -format UDRW -fs HFS+ "${base_name}-temp.dmg"
 
         echo "Converting to compressed read-only DMG for notarization..."
         hdiutil convert "${base_name}-temp.dmg" -format ULFO -o "${base_name}.dmg"

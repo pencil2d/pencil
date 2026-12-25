@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -34,6 +34,7 @@ class LayerBitmap;
 class LayerVector;
 class LayerCamera;
 class LayerSound;
+class LayerGroup;
 class ObjectData;
 class ActiveFramePool;
 
@@ -70,6 +71,10 @@ public:
     bool loadXML(const QDomElement& element, ProgressCallback progressForward);
 
     void paintImage(QPainter& painter, int frameNumber, bool background, bool antialiasing) const;
+    /** Paints the visible children of parentId (0 = root), recursing into groups. */
+    void paintLayerTree(QPainter& painter, int frameNumber, bool antialiasing, int parentId) const;
+    /** True when a group needs its own buffer: opacity below 1, a blend mode, or blended children. */
+    bool groupNeedsBuffer(const LayerGroup* group) const;
 
     QString copyFileToDataFolder(const QString& strFilePath);
 
@@ -99,6 +104,10 @@ public:
     void loadDefaultPalette();
 
     LayerBitmap* addNewBitmapLayer();
+    LayerGroup* addNewGroupLayer();
+    /** Direct access to the ordered layer list, for hierarchy operations. Callers must keep it valid. */
+    QList<Layer*>& layerList() { return mLayers; }
+    const QList<Layer*>& layerList() const { return mLayers; }
     LayerVector* addNewVectorLayer();
     LayerSound* addNewSoundLayer();
     LayerCamera* addNewCameraLayer();

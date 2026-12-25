@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -16,6 +16,7 @@ GNU General Public License for more details.
 */
 
 #include <QApplication>
+#include <QSettings>
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 9, 0)
   #include <QOperatingSystemVersion>
@@ -24,6 +25,7 @@ GNU General Public License for more details.
 #include <CoreFoundation/CoreFoundation.h>
 
 #include "macosxnative.h"
+#include "pencildef.h"
 
 namespace PlatformHandler
 {
@@ -34,6 +36,11 @@ namespace PlatformHandler
 
     bool isDarkMode()
     {
+        QSettings settings(VIBE2D, VIBE2D);
+        if (settings.contains(SETTING_DARK_MODE))
+        {
+            return settings.value(SETTING_DARK_MODE).toBool();
+        }
         return MacOSXNative::isDarkMode();
     }
 

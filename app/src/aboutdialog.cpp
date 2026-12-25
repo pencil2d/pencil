@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -21,6 +21,7 @@ GNU General Public License for more details.
 #include <QSysInfo>
 #include <QClipboard>
 
+#include "app_util.h"
 #include "pencildef.h"
 
 
@@ -31,6 +32,7 @@ AboutDialog::AboutDialog(QWidget* parent) :
     ui->setupUi(this);
 
     setWindowFlags(Qt::Dialog | Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
+    makeDialogStayOnTop(*this);
 }
 
 AboutDialog::~AboutDialog()

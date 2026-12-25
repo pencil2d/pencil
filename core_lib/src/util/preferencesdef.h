@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -33,6 +33,8 @@ enum class SETTING
     CANVAS_CURSOR,
     HIGH_RESOLUTION,
     WINDOW_OPACITY,
+    CAMERA_OUTSIDE_OPACITY,
+    CAMERA_OUTSIDE_DRAW_OVER,
     SHOW_STATUS_BAR,
     CURVE_SMOOTHING,
     BACKGROUND_STYLE,
@@ -55,6 +57,12 @@ enum class SETTING
     ONION_WHILE_PLAYBACK,
     ONION_MUTLIPLE_LAYERS,
     ONION_TYPE,
+    ONION_TINT,
+    ONION_FRAME_OPACITY,
+    ONION_FRAME_ENABLED,
+    ONION_GLOBAL_OPACITY,
+    ONION_PREV_COLOR,
+    ONION_NEXT_COLOR,
     FLIP_ROLL_MSEC,
     FLIP_ROLL_DRAWINGS,
     FLIP_INBETWEEN_MSEC,
@@ -93,6 +101,8 @@ enum class SETTING
     LOAD_MOST_RECENT,
     LOAD_DEFAULT_PRESET,
     DEFAULT_PRESET,
+    DARK_MODE,
+    CONFIRM_DELETE_LAYER,
     COUNT, // COUNT must always be the last one.
 };
 

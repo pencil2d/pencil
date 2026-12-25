@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2008-2009 Mj Mendoza IV
 Copyright (C) 2012-2020 Matthew Chiawen Chang
@@ -19,6 +19,8 @@ GNU General Public License for more details.
 #include "mainwindow2.h"
 #include "ui_mainwindow2.h"
 
+#include <algorithm>
+
 // Qt headers
 #include <QActionGroup>
 #include <QDir>
@@ -32,10 +34,16 @@ GNU General Public License for more details.
 #include <QDateTime>
 #include <QLabel>
 #include <QClipboard>
-#include <QToolBar>
-#include <QToolButton>
 #include <QDebug>
 #include <QLineEdit>
+#include <QShortcut>
+#include <QEvent>
+#include <QAbstractButton>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QColorDialog>
+#include <QPushButton>
+#include <initializer_list>
 #include <QSpinBox>
 
 // core_lib headers
@@ -43,6 +51,9 @@ GNU General Public License for more details.
 #include "pencilsettings.h"
 #include "object.h"
 #include "editor.h"
+#include "layerbitmap.h"
+#include "layercamera.h"
+#include "bitmapimage.h"
 
 #include "filemanager.h"
 #include "colormanager.h"
@@ -66,7 +77,9 @@ GNU General Public License for more details.
 #include "colorpalettewidget.h"
 #include "tooloptionwidget.h"
 #include "preferencesdialog.h"
+#include "theme.h"
 #include "timeline.h"
+#include "layerpanel.h"
 #include "toolbox.h"
 #include "onionskinwidget.h"
 #include "pegbaralignmentdialog.h"
@@ -83,8 +96,20 @@ GNU General Public License for more details.
 #include "shortcutfilter.h"
 #include "app_util.h"
 #include "presetdialog.h"
+#include "createnewdocumentdialog.h"
+#include "documenttemplates.h"
+#include "layer.h"
+#include "layerbitmap.h"
+#include "layercamera.h"
+#include "layergroup.h"
+#include "layersound.h"
+#include "layervector.h"
 #include "pegbaralignmentdialog.h"
 #include "autosaverbytime.h"
+#include "startscreen.h"
+
+#include <QStackedWidget>
+#include <QDockWidget>
 
 
 #ifdef GIT_TIMESTAMP
@@ -94,14 +119,69 @@ GNU General Public License for more details.
 #endif
 
 namespace {
+    // Keyboard answers for any dialog with a standard button box:
+    //   Y   confirms (Save, Yes, Ok, Apply)
+    //   N   declines (Discard, No); if there is none, it cancels (Cancel)
+    //   Esc cancels (Cancel)
+    // Dialogs with a text field are left alone so that typing y/n still works in them.
+    class DialogKeys : public QObject
+    {
+    public:
+        using QObject::QObject;
+
+    protected:
+        bool eventFilter(QObject* watched, QEvent* event) override
+        {
+            if (event->type() != QEvent::Show) { return QObject::eventFilter(watched, event); }
+            QDialog* dialog = qobject_cast<QDialog*>(watched);
+            if (dialog == nullptr || dialog->property("dialogKeys").isValid()) { return false; }
+            if (!dialog->findChildren<QLineEdit*>().isEmpty()) { return false; }
+
+            QDialogButtonBox* buttons = dialog->findChild<QDialogButtonBox*>();
+            if (buttons == nullptr) { return false; }
+
+            QAbstractButton* confirm = firstOf(buttons, {QDialogButtonBox::Save, QDialogButtonBox::Yes,
+                                                         QDialogButtonBox::Ok, QDialogButtonBox::Apply});
+            QAbstractButton* cancel = firstOf(buttons, {QDialogButtonBox::Cancel, QDialogButtonBox::Close,
+                                                        QDialogButtonBox::Abort});
+            QAbstractButton* decline = firstOf(buttons, {QDialogButtonBox::Discard, QDialogButtonBox::No});
+            if (decline == nullptr) { decline = cancel; }
+
+            bind(dialog, Qt::Key_Y, confirm);
+            bind(dialog, Qt::Key_N, decline);
+            bind(dialog, Qt::Key_Escape, cancel);
+
+            dialog->setProperty("dialogKeys", true);
+            return false;
+        }
+
+    private:
+        static QAbstractButton* firstOf(QDialogButtonBox* buttons, std::initializer_list<QDialogButtonBox::StandardButton> kinds)
+        {
+            for (auto kind : kinds)
+            {
+                if (QAbstractButton* button = buttons->button(kind)) { return button; }
+            }
+            return nullptr;
+        }
+
+        static void bind(QDialog* dialog, Qt::Key key, QAbstractButton* target)
+        {
+            if (target == nullptr) { return; }
+            auto* shortcut = new QShortcut(QKeySequence(key), dialog);
+            shortcut->setContext(Qt::WindowShortcut);
+            QObject::connect(shortcut, &QShortcut::activated, target, &QAbstractButton::click);
+        }
+    };
+
     QString getWindowTitle() {
         QString version(APP_VERSION);
         if (version.startsWith("99.0.0")) {
-            return QString("[*]Pencil2D Nightly Build %1").arg(BUILD_DATE);
+            return QString("[*]Vibe2D Nightly Build %1").arg(BUILD_DATE);
         } else if (version == "0.0.0.0") {
-            return QString("[*]Pencil2D Development Build %1").arg(BUILD_DATE);
+            return QString("[*]Vibe2D Development Build %1").arg(BUILD_DATE);
         } else {
-            return QString("[*]Pencil2D %1").arg(APP_VERSION);
+            return QString("[*]Vibe2D %1").arg(APP_VERSION);
         }
     }
 }
@@ -113,6 +193,17 @@ MainWindow2::MainWindow2(QWidget* parent) :
     ui(new Ui::MainWindow2)
 {
     ui->setupUi(this);
+
+    // Y/N/Esc shortcuts for dialogs with Accept/Cancel buttons (see DialogKeys).
+    qApp->installEventFilter(new DialogKeys(this));
+
+    // Page stack: start screen (0) and the editor (1, the existing central widget).
+    mPageStack = new QStackedWidget(this);
+    mStartScreen = new StartScreen(this);
+    mPageStack->addWidget(mStartScreen);
+    mPageStack->addWidget(ui->background);
+    setCentralWidget(mPageStack);
+    mPageStack->setCurrentWidget(ui->background);
 
     // Initialize order
     // 1. editor 2. object 3. scribble area 4. other widgets
@@ -134,7 +225,6 @@ MainWindow2::MainWindow2(QWidget* parent) :
 
     createDockWidgets();
     createMenus();
-    createToolbars();
     setupKeyboardShortcuts();
 
     readSettings();
@@ -169,6 +259,9 @@ void MainWindow2::createDockWidgets()
     mTimeLine = new TimeLine(this);
     mTimeLine->setObjectName("TimeLine");
 
+    mLayerPanel = new LayerPanel(this);
+    mLayerPanel->setObjectName("LayerPanel");
+
     mColorBox = new ColorBox(this);
     mColorBox->setToolTip(tr("color palette:<br>use <b>(C)</b><br>toggle at cursor"));
     mColorBox->setObjectName("ColorWheel");
@@ -197,7 +290,8 @@ void MainWindow2::createDockWidgets()
         << mColorPalette
         << mOnionSkinWidget
         << mToolOptions
-        << mToolBox;
+        << mToolBox
+        << mLayerPanel;
 
     mStartIcon = QIcon(":icons/controls/play.png");
     mStopIcon = QIcon(":icons/controls/stop.png");
@@ -222,6 +316,7 @@ void MainWindow2::createDockWidgets()
     addDockWidget(Qt::LeftDockWidgetArea, mToolOptions);
     addDockWidget(Qt::LeftDockWidgetArea, mOnionSkinWidget);
     addDockWidget(Qt::BottomDockWidgetArea, mTimeLine);
+    addDockWidget(Qt::RightDockWidgetArea, mLayerPanel);
     setDockNestingEnabled(true);
 
     /*
@@ -297,6 +392,7 @@ void MainWindow2::createMenus()
     connect(ui->actionAdd_Transparency_to_paper, &QAction::triggered, this, &MainWindow2::openAddTranspToPaperDialog);
     connect(ui->actionSelect_All, &QAction::triggered, mCommands, &ActionCommands::selectAll);
     connect(ui->actionDeselect_All, &QAction::triggered, mCommands, &ActionCommands::deselectAll);
+    connect(ui->actionCanvas_Color, &QAction::triggered, this, &MainWindow2::changeCanvasColor);
     connect(ui->actionReposition_Selected_Frames, &QAction::triggered, this, &MainWindow2::openRepositionDialog);
     connect(ui->actionPreference, &QAction::triggered, [=] { preferences(); });
 
@@ -347,6 +443,7 @@ void MainWindow2::createMenus()
     PreferenceManager* prefs = mEditor->preference();
     connect(ui->actionStatusBar, &QAction::triggered, ui->statusBar, &QStatusBar::setVisible);
     bindPreferenceSetting(ui->actionStatusBar, prefs, SETTING::SHOW_STATUS_BAR);
+    connect(ui->actionCanvasOnly, &QAction::toggled, this, &MainWindow2::setCanvasOnly);
     bindPreferenceSetting(ui->actionThreePointPerspective, prefs, SETTING::OVERLAY_PERSPECTIVE3);
     bindPreferenceSetting(ui->actionTwoPointPerspective, prefs, SETTING::OVERLAY_PERSPECTIVE2);
     bindPreferenceSetting(ui->actionOnePointPerspective, prefs, SETTING::OVERLAY_PERSPECTIVE1);
@@ -414,6 +511,15 @@ void MainWindow2::createMenus()
     connect(ui->actionFlip_rolling, &QAction::triggered, pPlaybackManager, &PlaybackManager::playFlipRoll);
 
     connect(ui->actionAdd_Frame, &QAction::triggered, mCommands, &ActionCommands::insertKeyFrameAtCurrentPosition);
+
+    // "Add Frame" is unavailable while a group is the current layer.
+    auto updateAddFrameAvailability = [this] {
+        Layer* layer = mEditor->layers()->currentLayer(0);
+        ui->actionAdd_Frame->setEnabled(layer == nullptr || layer->type() != Layer::GROUP);
+    };
+    connect(mEditor->layers(), &LayerManager::currentLayerChanged, this, updateAddFrameAvailability);
+    connect(mEditor->layers(), &LayerManager::layerCountChanged, this, updateAddFrameAvailability);
+    updateAddFrameAvailability();
     connect(ui->actionRemove_Frame, &QAction::triggered, mCommands, &ActionCommands::removeKey);
     connect(ui->actionAdd_Frame_Exposure, &QAction::triggered, mCommands, &ActionCommands::addExposureToSelectedFrames);
     connect(ui->actionSubtract_Frame_Exposure, &QAction::triggered, mCommands, &ActionCommands::subtractExposureFromSelectedFrames);
@@ -436,9 +542,7 @@ void MainWindow2::createMenus()
     toolsActionGroup->addAction(ui->actionBrush);
     toolsActionGroup->addAction(ui->actionPolyline);
     toolsActionGroup->addAction(ui->actionSmudge);
-    toolsActionGroup->addAction(ui->actionPen);
     toolsActionGroup->addAction(ui->actionHand);
-    toolsActionGroup->addAction(ui->actionPencil);
     toolsActionGroup->addAction(ui->actionBucket);
     toolsActionGroup->addAction(ui->actionEyedropper);
     toolsActionGroup->addAction(ui->actionEraser);
@@ -450,9 +554,7 @@ void MainWindow2::createMenus()
         else if (action == ui->actionBrush) mToolBox->setActiveTool(BRUSH);
         else if (action == ui->actionPolyline) mToolBox->setActiveTool(POLYLINE);
         else if (action == ui->actionSmudge) mToolBox->setActiveTool(SMUDGE);
-        else if (action == ui->actionPen) mToolBox->setActiveTool(PEN);
         else if (action == ui->actionHand) mToolBox->setActiveTool(HAND);
-        else if (action == ui->actionPencil) mToolBox->setActiveTool(PENCIL);
         else if (action == ui->actionBucket) mToolBox->setActiveTool(BUCKET);
         else if (action == ui->actionEyedropper) mToolBox->setActiveTool(EYEDROPPER);
         else if (action == ui->actionEraser) mToolBox->setActiveTool(ERASER);
@@ -462,7 +564,13 @@ void MainWindow2::createMenus()
 
     //--- Window Menu ---
     QMenu* winMenu = ui->menuWindows;
-    const std::vector<QAction*> actions
+
+    // "Dockers" submenu: toggle actions for every dock, sorted alphabetically
+    QMenu* dockersMenu = new QMenu(tr("Dockers"), winMenu);
+    winMenu->insertMenu(ui->actionResetWindows, dockersMenu);
+    winMenu->insertSeparator(ui->actionResetWindows);
+
+    std::vector<QAction*> dockActions
     {
         mToolBox->toggleViewAction(),
         mToolOptions->toggleViewAction(),
@@ -470,16 +578,25 @@ void MainWindow2::createMenus()
         mColorPalette->toggleViewAction(),
         mTimeLine->toggleViewAction(),
         mColorInspector->toggleViewAction(),
-        mOnionSkinWidget->toggleViewAction()
+        mOnionSkinWidget->toggleViewAction(),
+        mLayerPanel->toggleViewAction()
     };
+    std::sort(dockActions.begin(), dockActions.end(), [](const QAction* a, const QAction* b)
+    {
+        return a->text().localeAwareCompare(b->text()) < 0;
+    });
 
-    for (QAction* action : actions)
+    for (QAction* action : dockActions)
     {
         action->setMenuRole(QAction::NoRole);
-        winMenu->insertAction(ui->menuToolbars->menuAction(), action);
+        dockersMenu->addAction(action);
     }
-    winMenu->insertSeparator(ui->menuToolbars->menuAction());
+    dockersMenu->addAction(ui->actionStatusBar);
     connect(ui->actionResetWindows, &QAction::triggered, this, &MainWindow2::resetAndDockAllSubWidgets);
+
+    QAction* saveLayoutAction = new QAction(tr("Set Layout as Default"), this);
+    ui->menuWindows->insertAction(ui->actionResetWindows, saveLayoutAction);
+    connect(saveLayoutAction, &QAction::triggered, this, &MainWindow2::saveDefaultLayout);
     connect(ui->actionLockWindows, &QAction::toggled, this, &MainWindow2::lockWidgets);
     bindPreferenceSetting(ui->actionLockWindows, prefs, SETTING::LAYOUT_LOCK);
 
@@ -500,6 +617,13 @@ void MainWindow2::createMenus()
     ui->menuFile->insertMenu(ui->actionSave, mRecentFileMenu);
 
     connect(mRecentFileMenu, &RecentFileMenu::loadRecentFile, this, &MainWindow2::openFile);
+
+    //--- Start screen ---
+    connect(mStartScreen, &StartScreen::newProjectRequested, ui->actionNew, &QAction::trigger);
+    connect(mStartScreen, &StartScreen::openProjectRequested, ui->actionOpen, &QAction::trigger);
+    connect(mStartScreen, &StartScreen::templateRequested, this, &MainWindow2::startFromTemplate);
+    connect(mStartScreen, &StartScreen::recentProjectRequested, this, &MainWindow2::openFile);
+    connect(mStartScreen, &StartScreen::clearRecentRequested, this, &MainWindow2::clearRecentProjects);
 }
 
 void MainWindow2::replaceUndoRedoActions()
@@ -543,12 +667,7 @@ void MainWindow2::openPegAlignDialog()
 
     mPegAlign = new PegBarAlignmentDialog(mEditor, this);
     mPegAlign->setAttribute(Qt::WA_DeleteOnClose);
-
-    Qt::WindowFlags flags = mPegAlign->windowFlags();
-    flags |= Qt::WindowStaysOnTopHint;
-    flags &= (~Qt::WindowContextHelpButtonHint);
-    mPegAlign->setWindowFlags(flags);
-    mPegAlign->show();
+    showDialogAndRaise(mPegAlign);
     connect(mPegAlign, &PegBarAlignmentDialog::finished, [=]
     {
         mPegAlign = nullptr;
@@ -568,8 +687,7 @@ void MainWindow2::openLayerOpacityDialog()
     mLayerOpacityDialog->setAttribute(Qt::WA_DeleteOnClose);
     mLayerOpacityDialog->setCore(mEditor);
     mLayerOpacityDialog->initUI();
-    mLayerOpacityDialog->setWindowFlags(mLayerOpacityDialog->windowFlags() | Qt::WindowStaysOnTopHint);
-    mLayerOpacityDialog->show();
+    showDialogAndRaise(mLayerOpacityDialog);
 
     connect(mLayerOpacityDialog, &LayerOpacityDialog::finished, [=]
     {
@@ -589,8 +707,7 @@ void MainWindow2::openAddTranspToPaperDialog()
     mAddTranspToPaper = new AddTransparencyToPaperDialog(this);
     mAddTranspToPaper->setCore(mEditor);
     mAddTranspToPaper->initUI();
-    mAddTranspToPaper->setWindowFlag(Qt::WindowStaysOnTopHint);
-    mAddTranspToPaper->show();
+    showDialogAndRaise(mAddTranspToPaper);
 
     connect(mAddTranspToPaper, &AddTransparencyToPaperDialog::finished, [=](int result)
     {
@@ -621,13 +738,12 @@ void MainWindow2::openRepositionDialog()
 
     mReposDialog = new RepositionFramesDialog(this);
     mReposDialog->setAttribute(Qt::WA_DeleteOnClose);
-    mReposDialog->setWindowFlags(mReposDialog->windowFlags() | Qt::WindowStaysOnTopHint);
     hideQuestionMark(*mReposDialog);
     mReposDialog->setCore(mEditor);
     mReposDialog->initUI();
     mEditor->tools()->setCurrentTool(ToolType::MOVE);
     connect(mReposDialog, &RepositionFramesDialog::finished, this, &MainWindow2::closeRepositionDialog);
-    mReposDialog->show();
+    showDialogAndRaise(mReposDialog);
 }
 
 void MainWindow2::closeRepositionDialog()
@@ -648,8 +764,6 @@ void MainWindow2::currentLayerChanged()
 
 void MainWindow2::selectionChanged()
 {
-    bool somethingSelected = mEditor->select()->somethingSelected();
-    ui->menuSelection->setEnabled(somethingSelected);
 }
 
 void MainWindow2::viewFlipped()
@@ -672,6 +786,12 @@ void MainWindow2::closeEvent(QCloseEvent* event)
         event->ignore();
         return;
     }
+    // Docks are hidden while the start page is shown. Restore them first so the
+    // saved window state doesn't store them as hidden for the next launch.
+    if (mPageStack->currentWidget() == mStartScreen)
+    {
+        showEditorPage();
+    }
     writeSettings();
     event->accept();
     m2ndCloseEvent = true;
@@ -684,10 +804,19 @@ void MainWindow2::tabletEvent(QTabletEvent* event)
 
 void MainWindow2::newDocument()
 {
-    if (maybeSave() && !tryLoadPreset())
+    if (!maybeSave())
     {
-        newObject();
+        return;
     }
+
+    CreateNewDocumentDialog dialog(this);
+    if (dialog.exec() != QDialog::Accepted)
+    {
+        return;
+    }
+
+    newObjectWithSettings(dialog.imageWidth(), dialog.imageHeight(), dialog.backgroundColor(), dialog.layers());
+    showEditorPage();
 }
 
 void MainWindow2::openDocument()
@@ -717,6 +846,7 @@ void MainWindow2::openStartupFile(const QString& filename)
 {
     if (checkForRecoverableProjects())
     {
+        showEditorPage();
         return;
     }
 
@@ -725,7 +855,110 @@ void MainWindow2::openStartupFile(const QString& filename)
         return;
     }
 
-    loadMostRecent() || tryLoadPreset();
+    if (loadMostRecent())
+    {
+        return;
+    }
+
+    showStartPage();
+}
+
+void MainWindow2::showStartPage()
+{
+    mStartScreen->refresh(mRecentFileMenu->getRecentFiles());
+
+    // Hide the docks and status bar while the start page is visible.
+    // Only docks that are currently shown are remembered, so the ones the user closed stay closed.
+    mDocksHiddenByStart.clear();
+    for (QDockWidget* dock : findChildren<QDockWidget*>(QString(), Qt::FindDirectChildrenOnly))
+    {
+        if (!dock->isHidden())
+        {
+            mDocksHiddenByStart.append(dock);
+            dock->hide();
+        }
+    }
+    ui->statusBar->setVisible(false);
+
+    mPageStack->setCurrentWidget(mStartScreen);
+}
+
+void MainWindow2::showEditorPage()
+{
+    for (QDockWidget* dock : mDocksHiddenByStart)
+    {
+        dock->show();
+    }
+    mDocksHiddenByStart.clear();
+
+    ui->statusBar->setVisible(!mCanvasOnly && mEditor->preference()->isOn(SETTING::SHOW_STATUS_BAR));
+    mPageStack->setCurrentWidget(ui->background);
+}
+
+void MainWindow2::setCanvasOnly(bool enabled)
+{
+    if (enabled == mCanvasOnly)
+    {
+        return;
+    }
+    mCanvasOnly = enabled;
+
+    if (enabled)
+    {
+        // Remember only the docks that are visible now, so docks the user had closed stay closed on exit.
+        mDocksHiddenByCanvasOnly.clear();
+        for (QDockWidget* dock : findChildren<QDockWidget*>(QString(), Qt::FindDirectChildrenOnly))
+        {
+            if (!dock->isHidden())
+            {
+                mDocksHiddenByCanvasOnly.append(dock);
+                dock->hide();
+            }
+        }
+        ui->statusBar->setVisible(false);
+    }
+    else
+    {
+        for (QDockWidget* dock : mDocksHiddenByCanvasOnly)
+        {
+            dock->show();
+        }
+        mDocksHiddenByCanvasOnly.clear();
+        ui->statusBar->setVisible(mEditor->preference()->isOn(SETTING::SHOW_STATUS_BAR));
+    }
+
+    ui->actionCanvasOnly->setChecked(enabled);
+}
+
+void MainWindow2::startFromTemplate(const QString& name)
+{
+    if (!maybeSave())
+    {
+        return;
+    }
+
+    bool found = false;
+    for (const DocumentTemplate& t : DocumentTemplates::load())
+    {
+        if (t.name == name)
+        {
+            newObjectWithSettings(t.width, t.height, t.background, t.layers);
+            found = true;
+            break;
+        }
+    }
+    if (!found)
+    {
+        newObject();
+    }
+    showEditorPage();
+}
+
+void MainWindow2::clearRecentProjects()
+{
+    mRecentFileMenu->clearRecentFiles();
+    mRecentFileMenu->saveToDisk();
+    mStartScreen->refresh(mRecentFileMenu->getRecentFiles());
 }
 
 void MainWindow2::openFile(const QString& filename)
@@ -754,13 +987,13 @@ bool MainWindow2::openObject(const QString& strFilePath)
 
     if (!s.ok())
     {
-        ErrorDialog errorDialog(s.title(), s.description(), s.details().str());
+        ErrorDialog errorDialog(s.title(), s.description(), s.details().str(), this);
         errorDialog.exec();
         emptyDocumentWhenErrorOccurred();
         return false;
     }
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue(LAST_PCLX_PATH, mEditor->object()->filePath());
 
     // Add to recent file list, but only if we are
@@ -780,6 +1013,7 @@ bool MainWindow2::openObject(const QString& strFilePath)
 
     updateSaveState();
     updateBackupActionState();
+    showEditorPage();
 
     if (!QFileInfo(strFilePath).isWritable())
     {
@@ -839,9 +1073,9 @@ bool MainWindow2::saveObject(QString strSavedFileName)
 
         ErrorDialog errorDialog(st.title(),
                                 st.description().append(tr("<br><br>An error has occurred and your file may not have saved successfully."
-                                                           "\nIf you believe that this error is an issue with Pencil2D, please create a new issue at:"
+                                                           "\nIf you believe that this error is an issue with Vibe2D, please create a new issue at:"
                                                            "<br><a href='https://github.com/pencil2d/pencil/issues'>https://github.com/pencil2d/pencil/issues</a><br>"
-                                                           "Please be sure to include the following details in your issue:")), st.details().html());
+                                                           "Please be sure to include the following details in your issue:")), st.details().html(), this);
         errorDialog.exec();
         return false;
     }
@@ -851,13 +1085,15 @@ bool MainWindow2::saveObject(QString strSavedFileName)
 
     mEditor->clearTemporary();
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue(LAST_PCLX_PATH, strSavedFileName);
 
     mRecentFileMenu->addRecentFile(strSavedFileName);
     mRecentFileMenu->saveToDisk();
 
     mTimeLine->updateContent();
+
+    StartScreen::saveThumbnail(mEditor->object(), strSavedFileName);
 
     setWindowTitle(strSavedFileName.prepend("[*]"));
     updateSaveState();
@@ -956,7 +1192,7 @@ void MainWindow2::importImage()
     Status st = mEditor->importImage(strFilePath, importImageConfig);
     if (!st.ok())
     {
-        ErrorDialog errorDialog(st.title(), st.description(), st.details().html());
+        ErrorDialog errorDialog(st.title(), st.description(), st.details().html(), this);
         errorDialog.exec();
         return;
     }
@@ -1028,7 +1264,7 @@ void MainWindow2::importLayers()
     ImportLayersDialog* importLayers = new ImportLayersDialog(this);
     importLayers->setCore(mEditor);
     importLayers->setAttribute(Qt::WA_DeleteOnClose);
-    importLayers->open();
+    showDialogAndRaise(importLayers);
 }
 
 void MainWindow2::importAnimatedImage()
@@ -1065,11 +1301,13 @@ void MainWindow2::preferences()
         return;
     }
     mPrefDialog = new PreferencesDialog(this);
-    mPrefDialog->setWindowFlags(Qt::Dialog | Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
     mPrefDialog->setAttribute(Qt::WA_DeleteOnClose);
     mPrefDialog->init(mEditor->preference());
 
     connect(mPrefDialog, &PreferencesDialog::windowOpacityChange, this, &MainWindow2::setOpacity);
+    connect(mPrefDialog, &PreferencesDialog::darkModeChanged, this, [](bool enabled) {
+        Theme::apply(enabled);
+    });
     connect(mPrefDialog, &PreferencesDialog::soundScrubChanged, mEditor->playback(), &PlaybackManager::setSoundScrubActive);
     connect(mPrefDialog, &PreferencesDialog::soundScrubMsecChanged, mEditor->playback(), &PlaybackManager::setSoundScrubMsec);
     connect(mPrefDialog, &PreferencesDialog::finished, [&]
@@ -1079,14 +1317,43 @@ void MainWindow2::preferences()
         mPrefDialog = nullptr;
     });
 
-    mPrefDialog->show();
+    showDialogAndRaise(mPrefDialog);
+}
+
+namespace {
+    const char* DEFAULT_WINDOW_STATE = "DefaultWindowState";
+}
+
+void MainWindow2::saveDefaultLayout()
+{
+    if (mPageStack->currentWidget() == mStartScreen)
+    {
+        QMessageBox::information(this, tr("Save Layout"),
+                                 tr("Open a project first, then save the layout."));
+        return;
+    }
+
+    QSettings settings(VIBE2D, VIBE2D);
+    settings.setValue(DEFAULT_WINDOW_STATE, saveState());
 }
 
 void MainWindow2::resetAndDockAllSubWidgets()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.remove(SETTING_WINDOW_GEOMETRY);
     settings.remove(SETTING_WINDOW_STATE);
+
+    const QByteArray defaultState = settings.value(DEFAULT_WINDOW_STATE).toByteArray();
+    if (!defaultState.isEmpty())
+    {
+        restoreState(defaultState);
+        // Make sure every dock is visible, even if the saved layout had some hidden.
+        for (BaseDockWidget* dock : mDockWidgets)
+        {
+            dock->show();
+        }
+        return;
+    }
 
     for (BaseDockWidget* dock : mDockWidgets)
     {
@@ -1102,6 +1369,7 @@ void MainWindow2::resetAndDockAllSubWidgets()
     addDockWidget(Qt::LeftDockWidgetArea, mToolOptions);
     addDockWidget(Qt::LeftDockWidgetArea, mOnionSkinWidget);
     addDockWidget(Qt::BottomDockWidgetArea, mTimeLine);
+    addDockWidget(Qt::RightDockWidgetArea, mLayerPanel);
 }
 
 void MainWindow2::newObject()
@@ -1122,6 +1390,98 @@ void MainWindow2::newObject()
     closeDialogs();
 
     setWindowTitle(getWindowTitle());
+    updateBackupActionState();
+}
+
+void MainWindow2::changeCanvasColor()
+{
+    Object* object = mEditor->object();
+    if (object == nullptr)
+    {
+        return;
+    }
+
+    const QColor current = object->data()->hasCanvasColor() ? object->data()->canvasColor() : QColor(Qt::white);
+    const QColor color = QColorDialog::getColor(current, this, tr("Canvas Color"), QColorDialog::ShowAlphaChannel);
+    if (!color.isValid())
+    {
+        return;
+    }
+
+    object->data()->setCanvasColor(color);
+    object->setModified(true);
+    // The color is baked into the cached canvas pixmaps of every frame, so all of them must be rebuilt.
+    ui->scribbleArea->invalidateAllCache();
+}
+
+void MainWindow2::newObjectWithSettings(int width, int height, const QColor& backgroundColor,
+                                        const QList<TemplateLayer>& layers)
+{
+    auto object = new Object();
+    object->init();
+
+    const QRect canvasRect(-width / 2, -height / 2, width, height);
+
+    // The view rect is kept by a camera layer, which every document has below the others.
+    LayerCamera* cameraLayer = object->addNewCameraLayer();
+    cameraLayer->setViewRect(canvasRect);
+
+    // The background is the canvas color only: no background layer is created.
+    object->data()->setCanvasColor(backgroundColor);
+
+    // The dialog lists layers top first, while the object stores them bottom first.
+    // The camera created above is the project's only camera, so camera entries only set its name.
+    // created[i] is the layer made from layers[i], so parent indexes can be resolved afterwards.
+    QVector<Layer*> created(layers.size(), nullptr);
+    for (int i = layers.size() - 1; i >= 0; --i)
+    {
+        const TemplateLayer& spec = layers.at(i);
+        if (spec.type == Layer::CAMERA)
+        {
+            cameraLayer->setName(spec.name);
+            continue;
+        }
+
+        Layer* layer = nullptr;
+        switch (spec.type)
+        {
+        case Layer::VECTOR: layer = object->addNewVectorLayer(); break;
+        case Layer::GROUP:  layer = object->addNewGroupLayer(); break;
+        case Layer::SOUND:  layer = object->addNewSoundLayer(); break;
+        default:            layer = object->addNewBitmapLayer(); break;
+        }
+        if (layer != nullptr)
+        {
+            layer->setName(spec.name);
+            created[i] = layer;
+        }
+    }
+
+    // Groups are created before their children are linked, so the hierarchy is set last.
+    // Only a layer that is a group in the template can be a parent; anything else stays at the root.
+    for (int i = 0; i < layers.size(); ++i)
+    {
+        Layer* child = created.at(i);
+        const int parentIndex = layers.at(i).parent;
+        if (child == nullptr || parentIndex < 0 || parentIndex >= layers.size())
+        {
+            continue;
+        }
+        const Layer* group = created.at(parentIndex);
+        if (group != nullptr && group->type() == Layer::GROUP && group != child)
+        {
+            child->setParentId(group->id());
+        }
+    }
+
+    object->data()->setCurrentLayer(object->getLayerCount() - 1);
+
+    mEditor->setObject(object);
+
+    closeDialogs();
+
+    setWindowTitle(getWindowTitle());
+    updateSaveState();
     updateBackupActionState();
 }
 
@@ -1159,45 +1519,13 @@ bool MainWindow2::loadMostRecent()
         return false;
     }
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     QString myPath = settings.value(LAST_PCLX_PATH, QVariant("")).toString();
     if (myPath.isEmpty() || !QFile::exists(myPath))
     {
         return false;
     }
     return openObject(myPath);
-}
-
-bool MainWindow2::tryLoadPreset()
-{
-    if (!mEditor->preference()->isOn(SETTING::ASK_FOR_PRESET))
-    {
-        int defaultPreset = mEditor->preference()->getInt(SETTING::DEFAULT_PRESET);
-        return newObjectFromPresets(defaultPreset);
-    }
-
-    PresetDialog* presetDialog = new PresetDialog(mEditor->preference(), this);
-    presetDialog->setAttribute(Qt::WA_DeleteOnClose);
-    connect(presetDialog, &PresetDialog::finished, [=](int result)
-    {
-        if (result != QDialog::Accepted)
-        {
-            return;
-        }
-
-        int presetIndex = presetDialog->getPresetIndex();
-        if (presetDialog->shouldAlwaysUse())
-        {
-            mEditor->preference()->set(SETTING::ASK_FOR_PRESET, false);
-            mEditor->preference()->set(SETTING::DEFAULT_PRESET, presetIndex);
-        }
-        if (!newObjectFromPresets(presetIndex))
-        {
-            newObject();
-        }
-    });
-    presetDialog->open();
-    return true;
 }
 
 void MainWindow2::closeDialogs()
@@ -1209,7 +1537,7 @@ void MainWindow2::closeDialogs()
 
 void MainWindow2::readSettings()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
 
     QVariant winGeometry = settings.value(SETTING_WINDOW_GEOMETRY);
     restoreGeometry(winGeometry.toByteArray());
@@ -1226,7 +1554,7 @@ void MainWindow2::readSettings()
 
 void MainWindow2::writeSettings()
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue(SETTING_WINDOW_GEOMETRY, saveGeometry());
     settings.setValue(SETTING_WINDOW_STATE, saveState());
 }
@@ -1310,6 +1638,7 @@ void MainWindow2::setupKeyboardShortcuts()
     ui->actionOnionPrev->setShortcut(cmdKeySeq(CMD_ONIONSKIN_PREV));
     ui->actionOnionNext->setShortcut(cmdKeySeq(CMD_ONIONSKIN_NEXT));
     ui->actionStatusBar->setShortcut(cmdKeySeq(CMD_TOGGLE_STATUS_BAR));
+    ui->actionCanvasOnly->setShortcut(cmdKeySeq(CMD_TOGGLE_CANVAS_ONLY));
 
     // Animation menu
     ui->actionPlay->setShortcut(cmdKeySeq(CMD_PLAY));
@@ -1338,9 +1667,7 @@ void MainWindow2::setupKeyboardShortcuts()
     ui->actionBrush->setShortcut(cmdKeySeq(CMD_TOOL_BRUSH));
     ui->actionPolyline->setShortcut(cmdKeySeq(CMD_TOOL_POLYLINE));
     ui->actionSmudge->setShortcut(cmdKeySeq(CMD_TOOL_SMUDGE));
-    ui->actionPen->setShortcut(cmdKeySeq(CMD_TOOL_PEN));
     ui->actionHand->setShortcut(cmdKeySeq(CMD_TOOL_HAND));
-    ui->actionPencil->setShortcut(cmdKeySeq(CMD_TOOL_PENCIL));
     ui->actionBucket->setShortcut(cmdKeySeq(CMD_TOOL_BUCKET));
     ui->actionEyedropper->setShortcut(cmdKeySeq(CMD_TOOL_EYEDROPPER));
     ui->actionEraser->setShortcut(cmdKeySeq(CMD_TOOL_ERASER));
@@ -1352,9 +1679,7 @@ void MainWindow2::setupKeyboardShortcuts()
     ui->actionBrush->installEventFilter(shortcutFilter);
     ui->actionPolyline->installEventFilter(shortcutFilter);
     ui->actionSmudge->installEventFilter(shortcutFilter);
-    ui->actionPen->installEventFilter(shortcutFilter);
     ui->actionHand->installEventFilter(shortcutFilter);
-    ui->actionPencil->installEventFilter(shortcutFilter);
     ui->actionBucket->installEventFilter(shortcutFilter);
     ui->actionEyedropper->installEventFilter(shortcutFilter);
     ui->actionEraser->installEventFilter(shortcutFilter);
@@ -1424,7 +1749,7 @@ void MainWindow2::openPalette()
             continue;
         }
 
-        QMessageBox msgBox;
+        QMessageBox msgBox(this);
         msgBox.setText(tr("Opening a palette will replace the old palette.\n"
                           "Color(s) in strokes will be altered by this action!"));
         msgBox.addButton(tr("Open Palette"), QMessageBox::AcceptRole);
@@ -1493,7 +1818,7 @@ void MainWindow2::makeConnections(Editor* editor, ScribbleArea* scribbleArea)
 void MainWindow2::makeConnections(Editor* pEditor, TimeLine* pTimeline)
 {
     PlaybackManager* pPlaybackManager = pEditor->playback();
-    connect(pTimeline, &TimeLine::duplicateLayerClick, mCommands, &ActionCommands::duplicateLayer);
+    connect(mLayerPanel, &LayerPanel::duplicateLayerClick, mCommands, &ActionCommands::duplicateLayer);
     connect(pTimeline, &TimeLine::duplicateKeyClick, mCommands, &ActionCommands::duplicateKey);
 
     connect(pTimeline, &TimeLine::soundClick, pPlaybackManager, &PlaybackManager::enableSound);
@@ -1503,12 +1828,17 @@ void MainWindow2::makeConnections(Editor* pEditor, TimeLine* pTimeline)
     connect(pTimeline, &TimeLine::insertKeyClick, mCommands, &ActionCommands::insertKeyFrameAtCurrentPosition);
     connect(pTimeline, &TimeLine::removeKeyClick, mCommands, &ActionCommands::removeKey);
 
-    connect(pTimeline, &TimeLine::newBitmapLayer, mCommands, &ActionCommands::addNewBitmapLayer);
-    connect(pTimeline, &TimeLine::newVectorLayer, mCommands, &ActionCommands::addNewVectorLayer);
-    connect(pTimeline, &TimeLine::newSoundLayer, mCommands, &ActionCommands::addNewSoundLayer);
-    connect(pTimeline, &TimeLine::newCameraLayer, mCommands, &ActionCommands::addNewCameraLayer);
+    connect(mLayerPanel, &LayerPanel::newBitmapLayer, mCommands, &ActionCommands::addNewBitmapLayer);
+    connect(mLayerPanel, &LayerPanel::newGroupLayer, mCommands, &ActionCommands::addNewGroupLayer);
+    connect(mLayerPanel, &LayerPanel::groupLayerClick, mCommands, &ActionCommands::groupCurrentLayer);
+    connect(mLayerPanel, &LayerPanel::ungroupLayerClick, mCommands, &ActionCommands::ungroupCurrentLayer);
+    connect(mLayerPanel, &LayerPanel::newVectorLayer, mCommands, &ActionCommands::addNewVectorLayer);
+    connect(mLayerPanel, &LayerPanel::newSoundLayer, mCommands, &ActionCommands::addNewSoundLayer);
+    connect(mLayerPanel, &LayerPanel::newCameraLayer, mCommands, &ActionCommands::addNewCameraLayer);
     connect(mTimeLine, &TimeLine::playButtonTriggered, mCommands, &ActionCommands::PlayStop);
-    connect(pTimeline, &TimeLine::deleteCurrentLayerClick, mCommands, &ActionCommands::deleteCurrentLayer);
+    connect(mLayerPanel, &LayerPanel::deleteCurrentLayerClick, mCommands, &ActionCommands::deleteCurrentLayer);
+    connect(mLayerPanel, &LayerPanel::moveLayerUpClick, mCommands, &ActionCommands::moveCurrentLayerUp);
+    connect(mLayerPanel, &LayerPanel::moveLayerDownClick, mCommands, &ActionCommands::moveCurrentLayerDown);
 
     // Clipboard state handling
     connect(QApplication::clipboard(), &QClipboard::dataChanged, mEditor, &Editor::clipboardChanged);
@@ -1655,7 +1985,7 @@ bool MainWindow2::checkForRecoverableProjects()
 bool MainWindow2::tryRecoverProject(const QString recoverPath)
 {
     QString caption = tr("Restore Project?");
-    QString text = tr("Pencil2D didn't close correctly. Would you like to restore the project?");
+    QString text = tr("Vibe2D didn't close correctly. Would you like to restore the project?");
 
     QMessageBox msgBox(this);
     hideQuestionMark(msgBox); // Must be before setDefaultButton
@@ -1693,7 +2023,7 @@ bool MainWindow2::startProjectRecovery(const QString recoverPath)
     {
         Q_ASSERT(o == nullptr);
         const QString title = tr("Recovery Failed.");
-        const QString text = tr("Sorry! Pencil2D is unable to restore your project");
+        const QString text = tr("Sorry! Vibe2D is unable to restore your project");
         QMessageBox::information(this, title, QString("<h4>%1</h4>%2").arg(title, text));
         return false;
     }
@@ -1708,59 +2038,4 @@ bool MainWindow2::startProjectRecovery(const QString recoverPath)
     QMessageBox::information(this, title, QString("<h4>%1</h4>%2").arg(title, text));
 
     return true;
-}
-
-void MainWindow2::createToolbars()
-{
-    mMainToolbar = addToolBar(tr("Main Toolbar"));
-    mMainToolbar->setObjectName("mMainToolbar");
-    mMainToolbar->addAction(ui->actionNew);
-    mMainToolbar->addAction(ui->actionOpen);
-    mMainToolbar->addAction(ui->actionSave);
-    mMainToolbar->addSeparator();
-    mMainToolbar->addAction(ui->actionUndo);
-    mMainToolbar->addAction(ui->actionRedo);
-    mMainToolbar->addSeparator();
-    mMainToolbar->addAction(ui->actionCut);
-    mMainToolbar->addAction(ui->actionCopy);
-    mMainToolbar->addAction(ui->actionPaste);
-    mMainToolbar->addAction(ui->actionClearFrame);
-
-    mViewToolbar = addToolBar(tr("View Toolbar"));
-    mViewToolbar->setObjectName("mViewToolbar");
-    mViewToolbar->addAction(ui->actionZoom_In);
-    mViewToolbar->addAction(ui->actionZoom_Out);
-    mViewToolbar->addAction(ui->actionReset_View);
-    mViewToolbar->addSeparator();
-    mViewToolbar->addAction(ui->actionHorizontal_Flip);
-    mViewToolbar->addAction(ui->actionVertical_Flip);
-    mViewToolbar->addSeparator();
-    mViewToolbar->addAction(ui->actionShowInvisibleLines);
-    mViewToolbar->addAction(ui->actionShowOutlinesOnly);
-
-    mOverlayToolbar = addToolBar(tr("Overlay Toolbar"));
-    mOverlayToolbar->setObjectName("mOverlayToolbar");
-    mOverlayToolbar->addAction(ui->actionGrid);
-    mOverlayToolbar->addAction(ui->actionCenter);
-    mOverlayToolbar->addAction(ui->actionThirds);
-    mOverlayToolbar->addAction(ui->actionGoldenRatio);
-    mOverlayToolbar->addAction(ui->actionSafeAreas);
-    mOverlayToolbar->addAction(ui->actionOnePointPerspective);
-    mOverlayToolbar->addAction(ui->actionTwoPointPerspective);
-    mOverlayToolbar->addAction(ui->actionThreePointPerspective);
-    mOverlayToolbar->setIconSize(QSize(22,22));
-    mViewToolbar->setIconSize(QSize(22,22));
-    mMainToolbar->setIconSize(QSize(22,22));
-
-    QToolButton* perspectiveLinesAngleButton = new QToolButton(this);
-    perspectiveLinesAngleButton->setDefaultAction(ui->menuPerspectiveLinesAngle->menuAction());
-    perspectiveLinesAngleButton->setPopupMode(QToolButton::InstantPopup);
-    mOverlayToolbar->addWidget(perspectiveLinesAngleButton);
-
-    mToolbars = { mMainToolbar, mViewToolbar, mOverlayToolbar };
-
-    for (QToolBar* tb : mToolbars)
-    {
-        ui->menuToolbars->addAction(tb->toggleViewAction());
-    }
 }

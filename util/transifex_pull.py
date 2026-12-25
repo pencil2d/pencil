@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Simple Transifex Translation Puller for Pencil2D
+Simple Transifex Translation Puller for Vibe2D
 
-Downloads all translation files from Transifex for the Pencil2D project.
+Downloads all translation files from Transifex for the Vibe2D project.
 
 Usage:
     python3 transifex_pull.py <API_TOKEN>
@@ -46,8 +46,8 @@ def pull_translations():
         print_help()
     
     # Configuration
-    organization_slug = "pencil2d"
-    project_slug = "pencil2d"
+    organization_slug = "vibe2d"
+    project_slug = "vibe2d"
     resource_slug = "pencil-ts-master"
     output_dir = Path(__file__).parent.parent / "translations"
     
@@ -57,7 +57,7 @@ def pull_translations():
         "Content-Type": "application/json"
     }
     
-    print("Fetching Pencil2D translations from Transifex...")
+    print("Fetching Vibe2D translations from Transifex...")
     print(f"Output: {output_dir}\n")
     
     try:

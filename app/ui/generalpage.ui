@@ -89,6 +89,13 @@
          </property>
          <layout class="QVBoxLayout" name="appearanceLayout">
           <item>
+           <widget class="QCheckBox" name="darkModeBox">
+            <property name="text">
+             <string>Dark mode</string>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QCheckBox" name="shadowsBox">
             <property name="text">
              <string>Shadows</string>
@@ -166,6 +173,33 @@
            <widget class="QCheckBox" name="antialiasingBox">
             <property name="text">
              <string>Antialiasing</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="cameraOutsideOpacityLabel">
+            <property name="text">
+             <string>Camera Outside Opacity</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSlider" name="cameraOutsideOpacitySlider">
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="2">
+           <widget class="QCheckBox" name="cameraDrawOverBorderBox">
+            <property name="text">
+             <string>Draw Over Borders</string>
             </property>
            </widget>
           </item>
@@ -578,6 +612,7 @@
   <tabstop>scrollArea</tabstop>
   <tabstop>languageCombo</tabstop>
   <tabstop>windowOpacityLevel</tabstop>
+  <tabstop>darkModeBox</tabstop>
   <tabstop>shadowsBox</tabstop>
   <tabstop>toolCursorsBox</tabstop>
   <tabstop>canvasCursorBox</tabstop>

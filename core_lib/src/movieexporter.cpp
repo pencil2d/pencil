@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -306,7 +306,7 @@ Status MovieExporter::generateMovie(
      * a new background image for each frame.
      */
     QImage imageToExportBase(exportSize, QImage::Format_ARGB32_Premultiplied);
-    QColor bgColor = Qt::white;
+    QColor bgColor = obj->data()->hasCanvasColor() ? obj->data()->canvasColor() : QColor(Qt::white);
     if (transparency)
     {
         bgColor.setAlpha(0);
@@ -457,7 +457,7 @@ Status MovieExporter::generateGif(
      * a new background image for each frame.
      */
     QImage imageToExportBase(exportSize, QImage::Format_ARGB32_Premultiplied);
-    QColor bgColor = Qt::white;
+    QColor bgColor = obj->data()->hasCanvasColor() ? obj->data()->canvasColor() : QColor(Qt::white);
     if (transparency)
     {
         bgColor.setAlpha(0);

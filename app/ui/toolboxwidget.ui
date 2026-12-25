@@ -75,41 +75,6 @@
           <number>0</number>
          </property>
          <item>
-          <widget class="QToolButton" name="pencilButton">
-           <property name="minimumSize">
-            <size>
-             <width>32</width>
-             <height>32</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>32</width>
-             <height>32</height>
-            </size>
-           </property>
-           <property name="icon">
-            <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-pencil.svg</normaloff>:/icons/themes/playful/tools/tool-pencil.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>22</width>
-             <height>22</height>
-            </size>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-           <property name="checked">
-            <bool>true</bool>
-           </property>
-           <property name="autoRaise">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
           <widget class="QToolButton" name="eraserButton">
            <property name="minimumSize">
             <size>
@@ -190,38 +155,6 @@
            <property name="icon">
             <iconset resource="../data/app.qrc">
              <normaloff>:/icons/themes/playful/tools/tool-move.svg</normaloff>:/icons/themes/playful/tools/tool-move.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>22</width>
-             <height>22</height>
-            </size>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-           <property name="autoRaise">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QToolButton" name="penButton">
-           <property name="minimumSize">
-            <size>
-             <width>32</width>
-             <height>32</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>32</width>
-             <height>32</height>
-            </size>
-           </property>
-           <property name="icon">
-            <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-pen.svg</normaloff>:/icons/themes/playful/tools/tool-pen.svg</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -443,11 +376,9 @@
  </resources>
  <connections/>
  <slots>
-  <slot>pencilOn()</slot>
   <slot>selectOn()</slot>
   <slot>moveOn()</slot>
   <slot>handOn()</slot>
-  <slot>penOn()</slot>
   <slot>eraserOn()</slot>
   <slot>polylineOn()</slot>
   <slot>bucketOn()</slot>

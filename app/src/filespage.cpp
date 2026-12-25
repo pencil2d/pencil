@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -96,9 +96,9 @@ void FilesPage::addPreset()
     {
         ErrorDialog errorDialog(st.title(),
                                 st.description().append(tr("<br><br>Error: your preset may not have saved successfully. "
-                                                           "If you believe that this error is an issue with Pencil2D, please create a new issue at:"
+                                                           "If you believe that this error is an issue with Vibe2D, please create a new issue at:"
                                                            "<br><a href='https://github.com/pencil2d/pencil/issues'>https://github.com/pencil2d/pencil/issues</a><br>"
-                                                           "Please include the following details in your issue:")), st.details().html());
+                                                           "Please include the following details in your issue:")), st.details().html(), this);
         errorDialog.exec();
         return;
     }

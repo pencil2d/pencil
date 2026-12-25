@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -45,9 +45,11 @@ public slots:
 
 signals:
     void windowOpacityChange(int value);
+    void darkModeChanged(bool enabled);
 
 private slots:
     void languageChanged(int i);
+    void darkModeCheckboxStateChanged(int b);
     void shadowsCheckboxStateChanged(int b);
     void antiAliasCheckboxStateChanged(int b);
     void toolCursorsCheckboxStateChanged(int b);

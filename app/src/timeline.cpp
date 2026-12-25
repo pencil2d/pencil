@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -66,48 +66,8 @@ void TimeLine::initUI()
     rightToolBar->setFixedHeight(30);
 
     // --- left widget ---
-    // --------- layer buttons ---------
-    QToolBar* layerButtons = new QToolBar(this);
-    layerButtons->setIconSize(QSize(22,22));
-    QLabel* layerLabel = new QLabel(tr("Layers:"));
-    layerLabel->setIndent(5);
-
-    QToolButton* addLayerButton = new QToolButton(this);
-    addLayerButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-add.svg"));
-    addLayerButton->setToolTip(tr("Add Layer"));
-
-    mLayerDeleteButton = new QToolButton(this);
-    mLayerDeleteButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-remove.svg"));
-    mLayerDeleteButton->setToolTip(tr("Delete Layer"));
-
-    QToolButton* duplicateLayerButton = new QToolButton(this);
-    duplicateLayerButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-duplicate.svg"));
-    duplicateLayerButton->setToolTip(tr("Duplicate Layer"));
-
-    layerButtons->addWidget(layerLabel);
-    layerButtons->addWidget(addLayerButton);
-    layerButtons->addWidget(mLayerDeleteButton);
-    layerButtons->addWidget(duplicateLayerButton);
-    layerButtons->setFixedHeight(30);
-
-    QHBoxLayout* leftToolBarLayout = new QHBoxLayout();
-    leftToolBarLayout->setContentsMargins(0, 0, 0, 0);
-    leftToolBarLayout->addWidget(layerButtons);
-    leftToolBar->setLayout(leftToolBarLayout);
-
-    QAction* newBitmapLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-bitmap.svg"), tr("New Bitmap Layer"), this);
-    QAction* newVectorLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-vector.svg"), tr("New Vector Layer"), this);
-    QAction* newSoundLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-sound.svg"), tr("New Sound Layer"), this);
-    QAction* newCameraLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-camera.svg"), tr("New Camera Layer"), this);
-
-    QMenu* layerMenu = new QMenu(tr("Layer", "Timeline add-layer menu"), this);
-    layerMenu->addAction(newBitmapLayerAct);
-    layerMenu->addAction(newVectorLayerAct);
-    layerMenu->addAction(newSoundLayerAct);
-    layerMenu->addAction(newCameraLayerAct);
-    addLayerButton->setMenu(layerMenu);
-    addLayerButton->setPopupMode(QToolButton::InstantPopup);
-
+    // Layer buttons now live in the Layers dock (LayerPanel).
+    // The empty bar keeps the layer rows aligned with the track rows.
     QGridLayout* leftLayout = new QGridLayout();
     leftLayout->addWidget(leftToolBar, 0, 0);
     leftLayout->addWidget(mLayerList, 1, 0);
@@ -208,7 +168,6 @@ void TimeLine::initUI()
 
     connect(addKeyButton, &QToolButton::clicked, this, &TimeLine::insertKeyClick);
     connect(removeKeyButton, &QToolButton::clicked, this, &TimeLine::removeKeyClick);
-    connect(duplicateLayerButton, &QToolButton::clicked, this , &TimeLine::duplicateLayerClick);
     connect(duplicateKeyButton, &QToolButton::clicked, this, &TimeLine::duplicateKeyClick);
     connect(zoomSlider, &QSlider::valueChanged, mTracks, &TimeLineCells::setFrameSize);
 
@@ -220,11 +179,6 @@ void TimeLine::initUI()
     connect(mTimeControls, &TimeControls::fpsChanged, mTimeControls, &TimeControls::setFps);
     connect(this, &TimeLine::fpsChanged, mTimeControls, &TimeControls::setFps);
 
-    connect(newBitmapLayerAct, &QAction::triggered, this, &TimeLine::newBitmapLayer);
-    connect(newVectorLayerAct, &QAction::triggered, this, &TimeLine::newVectorLayer);
-    connect(newSoundLayerAct, &QAction::triggered, this, &TimeLine::newSoundLayer);
-    connect(newCameraLayerAct, &QAction::triggered, this, &TimeLine::newCameraLayer);
-    connect(mLayerDeleteButton, &QPushButton::clicked, this, &TimeLine::deleteCurrentLayerClick);
 
     connect(mLayerList, &TimeLineCells::mouseMovedY, mLayerList, &TimeLineCells::setMouseMoveY);
     connect(mLayerList, &TimeLineCells::mouseMovedY, mTracks, &TimeLineCells::setMouseMoveY);
@@ -246,7 +200,8 @@ void TimeLine::initUI()
 
 void TimeLine::updateUI()
 {
-    updateContent();
+    // Also recomputes the vertical range, since the type filter changes the visible rows.
+    updateLayerView();
 }
 
 void TimeLine::updateUICached()
@@ -312,8 +267,9 @@ void TimeLine::updateLayerView()
 {
     int pageDisplay = (mTracks->height() - mTracks->getOffsetY()) / mTracks->getLayerHeight();
 
+    // Only the rows the type filter lets through take part in scrolling.
     mVScrollbar->setMinimum(0);
-    mVScrollbar->setMaximum(qMax(0, mNumLayers - pageDisplay));
+    mVScrollbar->setMaximum(qMax(0, mTracks->visibleLayerCount() - pageDisplay));
     updateContent();
 }
 
@@ -373,15 +329,15 @@ void TimeLine::onObjectLoaded()
 void TimeLine::onCurrentLayerChanged()
 {
     updateVerticalScrollbarPosition();
-    mLayerDeleteButton->setEnabled(editor()->layers()->canDeleteLayer(editor()->currentLayerIndex()));
 }
 
 void TimeLine::updateVerticalScrollbarPosition()
 {
-    // invert index so 0 is at the top
-    int idx = mNumLayers - editor()->currentLayerIndex() - 1;
+    // row of the current layer among the visible rows, 0 at the top
+    int idx = mTracks->visibleRowOfLayer(editor()->currentLayerIndex());
+    if (idx < 0) { return; } // hidden by the type filter
     // number of visible layers
-    int height = mNumLayers - mVScrollbar->maximum();
+    int height = mTracks->visibleLayerCount() - mVScrollbar->maximum();
     // scroll bar position/offset
     int pos = mVScrollbar->value();
 

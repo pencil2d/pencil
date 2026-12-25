@@ -9,9 +9,9 @@
 #define STRINGIFY_(x) #x
 #define STRINGIFY(x) STRINGIFY_(x)
 
-#if defined(PENCIL2D_RELEASE_BUILD)
+#if defined(VIBE2D_RELEASE_BUILD)
 #define BUILD_FILEFLAG 0
-#elif defined(PENCIL2D_NIGHTLY_BUILD)
+#elif defined(VIBE2D_NIGHTLY_BUILD)
 #define BUILD_FILEFLAG VS_FF_PRERELEASE
 #else
 #define BUILD_FILEFLAG VS_FF_PRIVATEBUILD
@@ -23,7 +23,7 @@
 #define DEBUG_FILEFLAG VS_FF_DEBUG
 #endif
 
-IDI_ICON1 ICON "pencil2d.ico"
+IDI_ICON1 ICON "vibe2d.ico"
 
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION RC_APP_VERSION
@@ -37,23 +37,23 @@ FILETYPE VFT_APP
     {
         BLOCK "000904B0"
         {
-            VALUE "ProductName", "Pencil2D"
+            VALUE "ProductName", "Vibe2D"
 #ifdef __GNUC__
             VALUE "ProductVersion", STRINGIFY(RC_APP_VERSION_STR)
 #else
             VALUE "ProductVersion", RC_APP_VERSION_STR
 #endif
-            VALUE "CompanyName", "The Pencil2D Team"
-            VALUE "LegalCopyright", "\xA9 The Pencil2D Team"
-            VALUE "FileDescription", "Pencil2D"
+            VALUE "CompanyName", "The Vibe2D Team"
+            VALUE "LegalCopyright", "\xA9 The Vibe2D Team"
+            VALUE "FileDescription", "Vibe2D"
 #ifdef __GNUC__
             VALUE "FileVersion", STRINGIFY(RC_APP_VERSION_STR)
 #else
             VALUE "FileVersion", RC_APP_VERSION_STR
 #endif
-            VALUE "InternalName", "pencil2d"
-            VALUE "OriginalFilename", "pencil2d.exe"
-#if !defined(PENCIL2D_RELEASE_BUILD) && !defined(PENCIL2D_NIGHTLY_BUILD)
+            VALUE "InternalName", "vibe2d"
+            VALUE "OriginalFilename", "vibe2d.exe"
+#if !defined(VIBE2D_RELEASE_BUILD) && !defined(VIBE2D_NIGHTLY_BUILD)
             VALUE "PrivateBuild", "Private Build"
 #endif
         }

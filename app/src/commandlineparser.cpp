@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -27,7 +27,7 @@ const auto qEndl = endl;
 
 CommandLineParser::CommandLineParser() : mParser(), mInputPath(), mOutputPaths(), mCamera()
 {
-    mParser.setApplicationDescription(tr("Pencil2D is an animation/drawing software for Mac OS X, Windows, and Linux. "
+    mParser.setApplicationDescription(tr("Vibe2D is an animation/drawing software for Mac OS X, Windows, and Linux. "
                                          "It lets you create traditional hand-drawn animation (cartoon) using both bitmap and vector graphics."));
     mParser.addHelpOption();
     mParser.addVersionOption();

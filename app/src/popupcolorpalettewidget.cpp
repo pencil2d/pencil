@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -48,7 +48,8 @@ PopupColorPaletteWidget::PopupColorPaletteWidget( ScribbleArea *parent ) :
     setAutoFillBackground(true);
     setWindowTitle(tr("Color palette"));
     setWindowFlags( ( (windowFlags()
-                       | Qt::CustomizeWindowHint)
+                       | Qt::CustomizeWindowHint
+                       | Qt::WindowStaysOnTopHint)
                       & ~Qt::WindowMaximizeButtonHint
                       & ~Qt::WindowMinimizeButtonHint) );
 
@@ -84,6 +85,8 @@ void PopupColorPaletteWidget::popup()
 
     move( cPos );
     show();
+    raise();
+    activateWindow();
     return;
 }
 

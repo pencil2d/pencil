@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -50,7 +50,7 @@ bool PlaybackManager::init()
     mScrubTimer->setTimerType(Qt::PreciseTimer);
     mSoundclipsToPLay.clear();
 
-    QSettings settings (PENCIL2D, PENCIL2D);
+    QSettings settings (VIBE2D, VIBE2D);
     mFps = settings.value(SETTING_FPS).toInt();
     mMsecSoundScrub = settings.value(SETTING_SOUND_SCRUB_MSEC).toInt();
     if (mMsecSoundScrub == 0) { mMsecSoundScrub = 100; }
@@ -136,7 +136,7 @@ void PlaybackManager::playFlipRoll()
     int start = editor()->currentFrame();
     int tmp = start;
     mFlipList.clear();
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     mFlipRollMax = settings.value(SETTING_FLIP_ROLL_DRAWINGS).toInt();
     for (int i = 0; i < mFlipRollMax; i++)
     {
@@ -186,7 +186,7 @@ void PlaybackManager::playFlipInBetween()
         return;
     }
     // run the flip in-between...
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     mFlipInbetweenInterval = settings.value(SETTING_FLIP_INBETWEEN_MSEC).toInt();
 
     mFlipTimer->setInterval(mFlipInbetweenInterval);
@@ -228,7 +228,7 @@ void PlaybackManager::setFps(int fps)
     if (mFps != fps)
     {
         mFps = fps;
-        QSettings settings (PENCIL2D, PENCIL2D);
+        QSettings settings (VIBE2D, VIBE2D);
         settings.setValue(SETTING_FPS, fps);
         emit fpsChanged(mFps);
 

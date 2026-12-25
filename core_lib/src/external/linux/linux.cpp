@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2009 Mj Mendoza IV
 Copyright (C) 2012-2020 Matthew Chiawen Chang
@@ -28,7 +28,11 @@ namespace PlatformHandler
 {
     void configurePlatformSpecificSettings() {}
 
-    bool isDarkMode() { return false; }
+    bool isDarkMode()
+    {
+        QSettings settings(VIBE2D, VIBE2D);
+        return settings.value(SETTING_DARK_MODE, false).toBool();
+    }
 
     void initialise()
     {
@@ -55,7 +59,7 @@ namespace PlatformHandler
         // Temporary solution for high DPI displays
         // EnableHighDpiScaling is a just in case mechanism in the event that we
         // want to disable this without recompiling, see #922
-        QSettings settings(PENCIL2D, PENCIL2D);
+        QSettings settings(VIBE2D, VIBE2D);
         if (settings.value("EnableHighDpiScaling", "true").toBool())
         {
             // Enable auto screen scaling on high dpi display, for example, a 4k monitor

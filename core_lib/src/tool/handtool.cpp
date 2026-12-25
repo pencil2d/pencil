@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -96,7 +96,8 @@ void HandTool::pointerDoubleClickEvent(PointerEvent* event)
 void HandTool::transformView(Qt::KeyboardModifiers keyMod, const QPointF& pos, Qt::MouseButtons buttons)
 {
     bool isTranslate = keyMod == Qt::NoModifier;
-    bool isRotate = keyMod & Qt::AltModifier;
+    // Alt+drag or Shift+drag (Shift+Space while held) rotates the view.
+    bool isRotate = (keyMod & Qt::AltModifier) || (keyMod & Qt::ShiftModifier);
     bool isScale = (keyMod & Qt::ControlModifier) || (buttons & Qt::RightButton);
 
     ViewManager* viewMgr = mEditor->view();

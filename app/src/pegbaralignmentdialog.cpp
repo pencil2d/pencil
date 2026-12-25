@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -21,6 +21,7 @@ GNU General Public License for more details.
 #include <QListWidgetItem>
 #include <QMessageBox>
 
+#include "app_util.h"
 #include "keyframe.h"
 #include "layermanager.h"
 #include "selectionmanager.h"
@@ -34,6 +35,7 @@ PegBarAlignmentDialog::PegBarAlignmentDialog(Editor *editor, QWidget *parent) :
     ui(new Ui::PegBarAlignmentDialog), mEditor(editor)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
     connect(ui->btnAlign, &QPushButton::clicked, this, &PegBarAlignmentDialog::alignPegs);
     connect(ui->btnCancel, &QPushButton::clicked, this, &PegBarAlignmentDialog::closeClicked);
     connect(ui->lwLayers, &QListWidget::clicked, this, &PegBarAlignmentDialog::updatePegRegDialog);
@@ -159,7 +161,7 @@ void PegBarAlignmentDialog::alignPegs()
     const QStringList bitmaplayers = getLayerList();
     if (bitmaplayers.isEmpty())
     {
-        QMessageBox::information(this, "Pencil2D",
+        QMessageBox::information(this, "Vibe2D",
                                  tr("No layers selected!", "PegBar Dialog error message"),
                                  QMessageBox::Ok);
         return;
@@ -169,7 +171,7 @@ void PegBarAlignmentDialog::alignPegs()
     Status result = PegBarAligner(mEditor, mEditor->select()->mySelectionRect().toAlignedRect()).align(bitmaplayers);
     if (!result.ok())
     {
-        QMessageBox::information(this, "Pencil2D",
+        QMessageBox::information(this, "Vibe2D",
                                  result.description(),
                                  QMessageBox::Ok);
         return;

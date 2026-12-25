@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -45,6 +45,7 @@ class BaseTool;
 class PointerEvent;
 class BitmapImage;
 class VectorImage;
+struct StrokeDab;
 
 
 class ScribbleArea : public QWidget
@@ -137,6 +138,8 @@ public slots:
     void increaseLayerVisibilityIndex();
     void decreaseLayerVisibilityIndex();
     void setLayerVisibility(LayerVisibility visibility);
+    // Canvas-only Isolate. Does not affect the layer panel list or any layer data.
+    void setIsolateFilter(bool active, int mode);
 
     void updateToolCursor();
     void paletteColorChanged(QColor);
@@ -161,7 +164,7 @@ protected:
 public:
     void drawPolyline(QPainterPath path, QPen pen, bool useAA);
     void drawPath(QPainterPath path, QPen pen, QBrush brush, QPainter::CompositionMode cm);
-    void drawPen(QPointF thePoint, qreal brushWidth, QColor fillColor, bool useAA = true);
+    void drawDab(const StrokeDab& dab, const QColor& fillColor);
     void drawPencil(QPointF thePoint, qreal brushWidth, qreal fixedBrushFeather, QColor fillColor, qreal opacity);
     void drawBrush(QPointF thePoint, qreal brushWidth, qreal offset, QColor fillColor, QPainter::CompositionMode compMode, qreal opacity, bool usingFeather = true, bool useAA = false);
     void blurBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPointF thePoint_, qreal brushWidth_, qreal offset_, qreal opacity_);
@@ -186,14 +189,19 @@ private:
      * Call this in most situations where the layer rendering order is affected.
      * Peviously known as setAllDirty.
     */
+
+public:
+    /** Drops every cached frame and layer image. Use after a change that affects how layers look. */
+    void invalidateAllCache();
+    /** Invalidate the layer pixmap and camera painter caches. */
     void invalidatePainterCaches();
+private:
 
     /** Invalidate cache for the given frame */
     void invalidateCacheForFrame(int frameNumber);
 
     /** Invalidate all cache.
      * call this if you're certain that the change you've made affects all frames */
-    void invalidateAllCache();
 
     /** invalidate cache for dirty keyframes. */
     void invalidateCacheForDirtyFrames();
@@ -214,6 +222,8 @@ private:
     Editor* mEditor = nullptr;
 
     LayerVisibility mLayerVisibility = LayerVisibility::ALL;
+    bool mIsolateActive = false;
+    int mIsolateMode = -1; // LayerHierarchy::kFilterAll
     bool mMakeInvisible = false;
     qreal mCurveSmoothingLevel = 0.0;
     int mDeltaFactor = 1;

@@ -77,7 +77,7 @@ void TiledBuffer::drawBrush(QPointF point, qreal brushWidth, QPen pen, QBrush br
 
             Tile* tile = getTileFromIndex({tileX, tileY});
 
-            QPainter painter(&tile->pixmap());
+            QPainter painter(&tile->highPrecision());
 
             painter.translate(-tile->pos());
             painter.setRenderHint(QPainter::Antialiasing, antialiasing);
@@ -90,13 +90,14 @@ void TiledBuffer::drawBrush(QPointF point, qreal brushWidth, QPen pen, QBrush br
                 painter.drawEllipse(brushRect);
             }
             painter.end();
+            tile->syncPixmap();
 
             mTileBounds.extend(tile->bounds());
         }
     }
 }
 
-void TiledBuffer::drawImage(const QImage& image, const QRect& imageBounds, QPainter::CompositionMode cm, bool antialiasing) {
+void TiledBuffer::drawImage(const QImage& image, const QRect& imageBounds, QPainter::CompositionMode cm, bool antialiasing, qreal opacity) {
     const float tileSize = UNIFORM_TILE_SIZE;
     const float imageXRad = image.width();
     const float imageYRad = image.height();
@@ -111,13 +112,15 @@ void TiledBuffer::drawImage(const QImage& image, const QRect& imageBounds, QPain
 
             Tile* tile = getTileFromIndex({tileX, tileY});
 
-            QPainter painter(&tile->pixmap());
+            QPainter painter(&tile->highPrecision());
 
             painter.translate(-tile->pos());
             painter.setRenderHint(QPainter::Antialiasing, antialiasing);
             painter.setCompositionMode(cm);
+            painter.setOpacity(opacity);
             painter.drawImage(imageBounds.topLeft(), image);
             painter.end();
+            tile->syncPixmap();
 
             mTileBounds.extend(tile->bounds());
         }
@@ -143,7 +146,7 @@ void TiledBuffer::drawPath(QPainterPath path, QPen pen, QBrush brush,
 
             Tile* tile = getTileFromIndex({tileX, tileY});
 
-            QPainter painter(&tile->pixmap());
+            QPainter painter(&tile->highPrecision());
 
             painter.translate(-tile->pos());
             painter.setRenderHint(QPainter::Antialiasing, antialiasing);
@@ -152,6 +155,7 @@ void TiledBuffer::drawPath(QPainterPath path, QPen pen, QBrush brush,
             painter.setCompositionMode(cm);
             painter.drawPath(path);
             painter.end();
+            tile->syncPixmap();
 
             mTileBounds.extend(tile->bounds());
         }

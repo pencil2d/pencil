@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -16,13 +16,13 @@ GNU General Public License for more details.
 */
 
 #include "log.h"
-#include "pencil2d.h"
+#include "vibe2d.h"
 #include "pencilerror.h"
 #include "platformhandler.h"
 
 /**
  * This is the entrypoint of the program. It performs basic initialization, then
- * boots the actual application (@ref Pencil2D).
+ * boots the actual application (@ref Vibe2D).
  */
 int main(int argc, char* argv[])
 {
@@ -30,12 +30,12 @@ int main(int argc, char* argv[])
     PlatformHandler::initialise();
     initCategoryLogging();
 
-    Pencil2D app(argc, argv);
+    Vibe2D app(argc, argv);
 
     switch (app.handleCommandLineOptions().code())
     {
         case Status::OK:
-            return Pencil2D::exec();
+            return Vibe2D::exec();
         case Status::SAFE:
             return EXIT_SUCCESS;
         default:

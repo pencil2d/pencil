@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2020 Jakob Gahde
 
 This program is free software; you can redistribute it and/or
@@ -28,7 +28,7 @@ class QLabel;
 class QSlider;
 
 /**
- * The status bar of Pencil2D's main window.
+ * The status bar of Vibe2D's main window.
  */
 class StatusBar : public QStatusBar
 {

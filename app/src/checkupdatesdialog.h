@@ -1,6 +1,6 @@
 ﻿/*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -32,7 +32,7 @@ class CheckUpdatesDialog : public QDialog
     Q_OBJECT
 
 public:
-    CheckUpdatesDialog();
+    explicit CheckUpdatesDialog(QWidget* parent = nullptr);
     ~CheckUpdatesDialog();
 
     void startChecking();

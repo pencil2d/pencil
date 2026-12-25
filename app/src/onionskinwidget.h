@@ -1,6 +1,7 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
+
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -25,6 +26,8 @@ namespace Ui
 }
 
 class Editor;
+class OnionFrameStrip;
+class QTimer;
 class QToolButton;
 class ViewManager;
 
@@ -41,20 +44,32 @@ public:
 
 private slots:
     void playbackStateChanged(int);
-    void prevFramesGroupClicked(bool);
-    void nextFramesGroupClicked(bool);
-    void onionBlueButtonClicked(bool);
-    void onionRedButtonClicked(bool);
-    void onionMaxOpacityChange(int);
-    void onionMinOpacityChange(int);
-    void onionPrevFramesNumChange(int);
-    void onionNextFramesNumChange(int);
+    void choosePrevColor();
+    void chooseNextColor();
+    void onionTintChange(int);
     void onionSkinModeChange(int);
     void onionSkinMultipleLayersEnabled(bool value);
+    void resetOnionOpacity();
 
 private:
+    void applyGaussianOpacities();
     void makeConnections();
+    void updateStrip();
+    void styleTint(int percent);
+    void chooseColor(bool previous);
+    void styleColorButton(QToolButton* button, const QString& color);
+    void flushPendingSettings();
+    void scheduleSave();
     Ui::OnionSkin* ui = nullptr;
+    OnionFrameStrip* mStrip = nullptr;
+    // Dragging changes many times per second; settings are saved in batches
+    QTimer* mSaveTimer = nullptr;
+    QString mPendingOpacities;
+    QString mPendingEnabled;
+    int mPendingTint = 100;
+    bool mTintDirty = false;
+    int mPendingGlobal = 100;
+    bool mGlobalDirty = false;
 };
 
 #endif // ONIONSKINWIDGET_H

@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -19,6 +19,7 @@ GNU General Public License for more details.
 
 #include <QSettings>
 #include <QStandardItemModel>
+#include "app_util.h"
 #include "editor.h"
 #include "layermanager.h"
 
@@ -27,6 +28,7 @@ ImportPositionDialog::ImportPositionDialog(Editor* editor, QWidget *parent) :
     ui(new Ui::ImportPositionDialog), mEditor(editor)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
 
     ui->cbImagePosition->addItem(tr("Center of current view"));
     ui->cbImagePosition->addItem(tr("Center of canvas (0,0)"));
@@ -42,7 +44,7 @@ ImportPositionDialog::ImportPositionDialog(Editor* editor, QWidget *parent) :
     connect(ui->cbImagePosition, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this, &ImportPositionDialog::didChangeComboBoxIndex);
     connect(ui->buttonBox, &QDialogButtonBox::accepted, this, &ImportPositionDialog::changeImportView);
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     int value = settings.value(IMPORT_REPOSITION_TYPE).toInt();
 
     ui->cbImagePosition->setCurrentIndex(value);
@@ -65,6 +67,6 @@ void ImportPositionDialog::changeImportView()
         mImportConfig.importFrame = mEditor->currentFrame();
     }
 
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     settings.setValue(IMPORT_REPOSITION_TYPE, ui->cbImagePosition->currentIndex());
 }

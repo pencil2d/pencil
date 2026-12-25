@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2020 David Lamhauge
 
 This program is free software; you can redistribute it and/or
@@ -21,6 +21,7 @@ GNU General Public License for more details.
 #include <QProgressDialog>
 #include <QPushButton>
 
+#include "app_util.h"
 #include "editor.h"
 #include "layermanager.h"
 #include "selectionmanager.h"
@@ -33,6 +34,7 @@ AddTransparencyToPaperDialog::AddTransparencyToPaperDialog(QWidget *parent) :
     ui(new Ui::AddTransparencyToPaperDialog)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
 
     connect(ui->sb_threshold, static_cast<void(QSpinBox::*)(int)>(&QSpinBox::valueChanged), this, &AddTransparencyToPaperDialog::thresholdSpinboxChanged);
     connect(ui->sliderThreshold, &QSlider::valueChanged, this, &AddTransparencyToPaperDialog::thresholdSliderChanged);

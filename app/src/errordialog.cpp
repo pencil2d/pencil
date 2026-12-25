@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
 This program is free software; you can redistribute it and/or
@@ -20,11 +20,14 @@ GNU General Public License for more details.
 #include <QPushButton>
 #include <QClipboard>
 
+#include "app_util.h"
+
 ErrorDialog::ErrorDialog( QString title, QString description, QString details, QWidget *parent ) :
     QDialog( parent ),
     ui(new Ui::ErrorDialog)
 {
     ui->setupUi( this );
+    makeDialogStayOnTop(*this);
 
     setWindowTitle( title );
     ui->title->setText( QString( "<h3>%1</h3>" ).arg( title ) );

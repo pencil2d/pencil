@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2008-2009 Mj Mendoza IV
 Copyright (C) 2012-2020 Matthew Chiawen Chang
@@ -206,6 +206,28 @@ private:
     qreal redoRotationAngle;
 
     bool roundPixels;
+};
+
+/** Changes the blend mode of one layer. Looked up by id, so it survives layer list changes. */
+class LayerBlendModeCommand : public UndoRedoCommand
+{
+public:
+    LayerBlendModeCommand(int layerId,
+                          Layer::BlendMode oldMode,
+                          Layer::BlendMode newMode,
+                          Editor* editor,
+                          QUndoCommand* parent = nullptr);
+    ~LayerBlendModeCommand() = default;
+
+    void undo() override;
+    void redo() override;
+
+private:
+    void apply(Layer::BlendMode mode);
+
+    int mLayerId = 0;
+    Layer::BlendMode mOldMode = Layer::BLEND_NORMAL;
+    Layer::BlendMode mNewMode = Layer::BLEND_NORMAL;
 };
 
 #endif // UNDOREDOCOMMAND_H

@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -19,6 +19,7 @@ GNU General Public License for more details.
 #include "ui_importexportdialog.h"
 #include <QFileInfo>
 #include <QDialogButtonBox>
+#include "app_util.h"
 #include "filedialog.h"
 
 ImportExportDialog::ImportExportDialog(QWidget* parent, Mode eMode, FileType eFileType) : QDialog(parent)
@@ -33,6 +34,7 @@ ImportExportDialog::ImportExportDialog(QWidget* parent, Mode eMode, FileType eFi
 
     Qt::WindowFlags eFlags = Qt::Dialog | Qt::WindowTitleHint | Qt::WindowCloseButtonHint;
     setWindowFlags(eFlags);
+    makeDialogStayOnTop(*this);
 }
 
 ImportExportDialog::~ImportExportDialog()

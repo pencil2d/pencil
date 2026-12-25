@@ -5,6 +5,7 @@
 #include <QListWidgetItem>
 #include <QMessageBox>
 
+#include "app_util.h"
 #include "selectionmanager.h"
 #include "selectionpainter.h"
 #include "viewmanager.h"
@@ -20,6 +21,7 @@ RepositionFramesDialog::RepositionFramesDialog(QWidget* parent) :
     ui(new Ui::RepositionFramesDialog)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
 }
 
 RepositionFramesDialog::~RepositionFramesDialog()

@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -127,6 +127,12 @@ public:
      * @brief The visibility value should match any of the VISIBILITY enum values
      */
     void setLayerVisibility(LayerVisibility visibility);
+    void setIsolateFilter(bool active, int mode);
+
+    // Type filter from the layer panel (LayerHierarchy::kFilterAll shows everything).
+    // The timeline hides the layers that do not pass it.
+    void setTypeFilter(int mode);
+    int typeFilter() const { return mTypeFilter; }
     LayerVisibility layerVisibility();
 
     qreal viewScaleInversed();
@@ -238,6 +244,7 @@ private:
     void pasteToCanvas(BitmapImage* bitmapImage, int frameNumber);
     void pasteToCanvas(VectorImage* vectorImage, int frameNumber);
     void pasteToFrames();
+    QPointF pasteCenter();
 
     bool canCopyBitmapImage(BitmapImage* bitmapImage) const;
     bool canCopyFrames(const Layer* layer) const;
@@ -250,6 +257,7 @@ private:
     int mCurrentLayerIndex = 0; // the current layer to be edited/displayed
 
     ScribbleArea* mScribbleArea = nullptr;
+    int mTypeFilter = -1;        // LayerHierarchy::kFilterAll
 
     ColorManager*      mColorManager = nullptr;
     ToolManager*       mToolManager = nullptr;

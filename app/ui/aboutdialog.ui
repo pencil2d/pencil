@@ -39,7 +39,7 @@
    <item>
     <widget class="QLabel" name="logoText">
      <property name="text">
-      <string notr="true">&lt;b&gt;Pencil2D&lt;/b&gt;</string>
+      <string notr="true">&lt;b&gt;Vibe2D&lt;/b&gt;</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>

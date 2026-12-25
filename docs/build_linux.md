@@ -1,17 +1,17 @@
-Building Pencil2D on Linux {#build_linux}
+Building Vibe2D on Linux {#build_linux}
 ==========================
 
-These are instructions for building Pencil2D on Linux. If you are using Windows go [here](@ref build_windows), and macOS go [here](@ref build_macos). This guide is primarily targeted towards developers. If you just want to use the latest version you can just download one of our [nightly builds](https://www.pencil2d.org/download/nightly/).
+These are instructions for building Vibe2D on Linux. If you are using Windows go [here](@ref build_windows), and macOS go [here](@ref build_macos). This guide is primarily targeted towards developers. If you just want to use the latest version you can just download one of our [nightly builds](https://www.pencil2d.org/download/nightly/).
 
 This tutorial was made with Ubuntu and Arch Linux in mind, however you should be able to adapt this guide to other distributions if necessary.
 
 ## Installing Dependencies
 
-There are a few things that must be installed in order to build Pencil2D. In this section, we will go over the installation of each of these components in detail. For Ubuntu we describe both graphical and command-line methods of installation, choose whichever one you feel more comfortable with (and if you don't know the difference, choose graphical). For Arch Linux we describe only the command-line method since that is what most Arch users are used to.
+There are a few things that must be installed in order to build Vibe2D. In this section, we will go over the installation of each of these components in detail. For Ubuntu we describe both graphical and command-line methods of installation, choose whichever one you feel more comfortable with (and if you don't know the difference, choose graphical). For Arch Linux we describe only the command-line method since that is what most Arch users are used to.
 
 ### Installing Qt
 
-Pencil2D relies on the %Qt application framework so you must install it before you can successfully build the program.
+Vibe2D relies on the %Qt application framework so you must install it before you can successfully build the program.
 
 #### Ubuntu
 
@@ -26,7 +26,7 @@ Pencil2D relies on the %Qt application framework so you must install it before y
 
 ##### Command-line method
 
-Pencil2D must be built with the %Qt framework, version 5.6 or newer. Therefore, you will need at least Ubuntu 16.10 (Yakkety Yak) to use this method, as Canonical does not provide recent enough versions of Qt for older versions of Ubuntu. To install %Qt 5, run this command:
+Vibe2D must be built with the %Qt framework, version 5.6 or newer. Therefore, you will need at least Ubuntu 16.10 (Yakkety Yak) to use this method, as Canonical does not provide recent enough versions of Qt for older versions of Ubuntu. To install %Qt 5, run this command:
 
     sudo apt install qt5-default qtbase5-dev qtmultimedia5-dev qttools5-dev-tools libqt5svg5-dev
 
@@ -54,7 +54,7 @@ For a more pleasant development experience, you might want to install %Qt Creato
 
 ### Make and GCC/Clang
 
-You will need GNU Make and either GCC or Clang to build Pencil2D.
+You will need GNU Make and either GCC or Clang to build Vibe2D.
 
 #### Ubuntu
 
@@ -85,7 +85,7 @@ On most Arch systems, these are installed early on, but if your system does not 
 # Get the source code
 
 - Simply download a [source code archive](https://github.com/pencil2d/pencil/archive/master.zip), or
-- Clone the [Git Repo](https://github.com/pencil2d/pencil.git) if you plan to contribute to the Pencil2D project.
+- Clone the [Git Repo](https://github.com/pencil2d/pencil.git) if you plan to contribute to the Vibe2D project.
 
 ## Building the application
 
@@ -93,16 +93,16 @@ Now it's time to build the application.
 
 ### With Qt Creator (recommended)
 
-- Launch %Qt Creator, and from the menu bar select **File** and then **Open File or Project**. Navigate to Pencil2D's root folder and open the *pencil2d.pro* file.
+- Launch %Qt Creator, and from the menu bar select **File** and then **Open File or Project**. Navigate to Vibe2D's root folder and open the *vibe2d.pro* file.
 - Next, you'll be asked to configure your kits for the project. Kits determine compilers, target environment, and various build settings among other things. The Desktop option should be the only one checked. Click Configure Project to complete the kit selection.
 - Now all you have to do is clicking the **green arrow** in the bottom left corner to build the application (pressing `Ctrl+R` works, too). A small progress bar will show up on the bottom right and console output will appear in the bottom section.
-- If everything goes well then the version of Pencil2D that you build will open up automatically and you're done!
+- If everything goes well then the version of Vibe2D that you build will open up automatically and you're done!
 
-If there is an error, the issues tab will open up at the bottom and display the error messages. Try searching it on the [Pencil2D Issue tracker](https://github.com/pencil2d/pencil/issues) or create an issue If you can't find anything. Be sure to include as much detail as you can in your report!
+If there is an error, the issues tab will open up at the bottom and display the error messages. Try searching it on the [Vibe2D Issue tracker](https://github.com/pencil2d/pencil/issues) or create an issue If you can't find anything. Be sure to include as much detail as you can in your report!
 
 ### With QMake/GNU Make
 
-If you do not have or do not want to use %Qt Creator for some reason then you can follow this two-step process. First you have to use QMake to let %Qt do its preprocessing and generate the Makefiles. Cd to the root git directory for Pencil2D. To avoid cluttering the source directories with generated files, we’ll create a subdirectory named build for those. For the next step you will need to know the correct mkspec for your computer. Use the table below to find it.
+If you do not have or do not want to use %Qt Creator for some reason then you can follow this two-step process. First you have to use QMake to let %Qt do its preprocessing and generate the Makefiles. Cd to the root git directory for Vibe2D. To avoid cluttering the source directories with generated files, we’ll create a subdirectory named build for those. For the next step you will need to know the correct mkspec for your computer. Use the table below to find it.
 
 | Compiler | 32-bit       | 64-bit       |
 | -------- | ------------ | ------------ |
@@ -119,10 +119,10 @@ Next you have to use GNU Make to actually compile the source code. Run the comma
 
     make -C build
 
-You can then open Pencil2D by running this from the source directory:
+You can then open Vibe2D by running this from the source directory:
 
-    ./build/bin/pencil2d
+    ./build/bin/vibe2d
 
 ## Next steps
 
-Now that you can build Pencil2D, the next step is to learn about [navigating the source code](@ref code_overview).
+Now that you can build Vibe2D, the next step is to learn about [navigating the source code](@ref code_overview).

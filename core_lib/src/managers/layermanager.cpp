@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -23,6 +23,7 @@ GNU General Public License for more details.
 #include "layersound.h"
 #include "layerbitmap.h"
 #include "layervector.h"
+#include "layergroup.h"
 #include "layercamera.h"
 
 LayerManager::LayerManager(Editor* editor) : BaseManager(editor, __FUNCTION__)
@@ -212,6 +213,256 @@ Layer* LayerManager::createLayer(Layer::LAYER_TYPE type, const QString& strLayer
     return layer;
 }
 
+Status LayerManager::deleteGroupWithChildren(int index)
+{
+    Layer* group = object()->getLayer(index);
+    // Ids are listed group first, then its descendants.
+    const QList<int> ids = LayerHierarchy::subtreeIds(object()->layerList(), group->id());
+
+    if (ids.size() >= object()->getLayerCount())
+    {
+        return Status::FAIL; // the project must keep at least one layer
+    }
+
+    int cameraCount = 0;
+    for (int id : ids)
+    {
+        if (object()->findLayerById(id)->type() == Layer::CAMERA) { cameraCount++; }
+    }
+    if (cameraCount > 0 && static_cast<int>(object()->getLayersByType<LayerCamera>().size()) <= cameraCount)
+    {
+        return Status::ERROR_NEED_AT_LEAST_ONE_CAMERA_LAYER;
+    }
+
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+
+    // The editor's current index must stay valid while layers are removed, so if the
+    // selection is inside the subtree, move it to a layer that survives first.
+    if (ids.contains(currentId))
+    {
+        const int survivorIndex = index > 0 ? index - 1 : ids.size();
+        setCurrentLayer(survivorIndex);
+    }
+
+    // Delete children first (last to first), then the group itself.
+    for (int i = ids.size() - 1; i >= 0; --i)
+    {
+        object()->deleteLayer(object()->findLayerById(ids.at(i)));
+    }
+
+    keepCurrentLayer(currentId, index - 1);
+
+    emit layerDeleted(index);
+    emit layerCountChanged(count());
+    return Status::OK;
+}
+
+void LayerManager::keepCurrentLayer(int layerId, int fallbackIndex)
+{
+    // Called after the list changed, so the old index may be stale. Set it directly
+    // instead of going through setCurrentLayer, which reads the previous layer by index.
+    int target = indexOfLayerId(layerId);
+    if (target < 0)
+    {
+        target = qBound(0, fallbackIndex, getLastLayerIndex());
+    }
+    editor()->setCurrentLayerIndex(target);
+    emit currentLayerChanged(target);
+}
+
+int LayerManager::indexOfLayerId(int layerId)
+{
+    for (int i = 0; i < count(); ++i)
+    {
+        if (object()->getLayer(i)->id() == layerId) { return i; }
+    }
+    return -1;
+}
+
+LayerGroup* LayerManager::groupLayer(int layerId, const QString& name)
+{
+    Layer* layer = object()->findLayerById(layerId);
+    if (layer == nullptr)
+    {
+        return nullptr;
+    }
+
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    QList<Layer*>& list = object()->layerList();
+
+    // Create the group at the layer's position, under the layer's current parent.
+    LayerGroup* group = object()->addNewGroupLayer();
+    list.removeOne(group);
+    group->setName(name);
+    group->setParentId(layer->parentId());
+    list.insert(list.indexOf(layer), group);
+
+    if (!LayerHierarchy::moveIntoGroup(list, layerId, group->id()))
+    {
+        list.removeOne(group);
+        delete group;
+        return nullptr;
+    }
+
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return group;
+}
+
+bool LayerManager::moveLayerIntoGroup(int layerId, int groupId)
+{
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    if (!LayerHierarchy::moveIntoGroup(object()->layerList(), layerId, groupId))
+    {
+        return false;
+    }
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return true;
+}
+
+bool LayerManager::moveLayerOutOfGroup(int layerId)
+{
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    if (!LayerHierarchy::moveOutOfGroup(object()->layerList(), layerId))
+    {
+        return false;
+    }
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return true;
+}
+
+bool LayerManager::canMoveLayerBlock(int layerId, int direction)
+{
+    return LayerHierarchy::canMoveBlock(object()->layerList(), layerId, direction);
+}
+
+bool LayerManager::moveLayerBlock(int layerId, int direction)
+{
+    if (!canMoveLayerBlock(layerId, direction))
+    {
+        return false;
+    }
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    if (!LayerHierarchy::moveBlock(object()->layerList(), layerId, direction))
+    {
+        return false;
+    }
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return true;
+}
+
+LayerGroup* LayerManager::groupLayers(const QList<int>& layerIds, const QString& name)
+{
+    if (layerIds.isEmpty())
+    {
+        return nullptr;
+    }
+
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    QList<Layer*>& list = object()->layerList();
+
+    // Create the group in the list, then let the hierarchy place it. On failure the
+    // group is removed again, so the list is left as it was.
+    LayerGroup* group = object()->addNewGroupLayer();
+    group->setName(name);
+    if (!LayerHierarchy::groupMany(list, layerIds, group->id()))
+    {
+        list.removeOne(group);
+        delete group;
+        return nullptr;
+    }
+
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return group;
+}
+
+bool LayerManager::dropLayers(const QList<int>& srcLayerIds, int targetLayerId, bool into, bool above)
+{
+    if (srcLayerIds.isEmpty() || srcLayerIds.contains(targetLayerId))
+    {
+        return false;
+    }
+
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    QList<Layer*>& list = object()->layerList();
+    const bool moved = into
+                           ? LayerHierarchy::moveManyIntoGroup(list, srcLayerIds, targetLayerId)
+                           : LayerHierarchy::placeManyNextTo(list, srcLayerIds, targetLayerId, above);
+    if (!moved)
+    {
+        return false;
+    }
+
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return true;
+}
+
+bool LayerManager::dropLayer(int srcLayerId, int targetLayerId, bool into, bool above)
+{
+    if (srcLayerId == targetLayerId)
+    {
+        return false;
+    }
+
+    const int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    QList<Layer*>& list = object()->layerList();
+    const bool moved = into
+                           ? LayerHierarchy::moveIntoGroup(list, srcLayerId, targetLayerId)
+                           : LayerHierarchy::placeNextTo(list, srcLayerId, targetLayerId, above);
+    if (!moved)
+    {
+        return false;
+    }
+
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId, 0);
+    return true;
+}
+
+bool LayerManager::ungroupLayer(int groupId)
+{
+    int currentId = currentLayer() != nullptr ? currentLayer()->id() : -1;
+    const int groupIndex = indexOfLayerId(groupId);
+    if (groupIndex < 0)
+    {
+        return false;
+    }
+
+    // Keep the selection valid: if the group itself is selected, select a neighbour first.
+    if (currentId == groupId && count() > 1)
+    {
+        setCurrentLayer(groupIndex > 0 ? groupIndex - 1 : 1);
+        currentId = currentLayer()->id();
+    }
+
+    Layer* removed = LayerHierarchy::ungroup(object()->layerList(), groupId);
+    if (removed == nullptr)
+    {
+        return false;
+    }
+    delete removed;
+
+    emit layerCountChanged(count());
+    keepCurrentLayer(currentId == groupId ? -1 : currentId, groupIndex);
+    return true;
+}
+
+LayerGroup* LayerManager::createGroupLayer(const QString& strLayerName)
+{
+    LayerGroup* group = object()->addNewGroupLayer();
+    group->setName(strLayerName);
+
+    emit layerCountChanged(count());
+    setCurrentLayer(getLastLayerIndex());
+
+    return group;
+}
+
 LayerBitmap* LayerManager::createBitmapLayer(const QString& strLayerName)
 {
     LayerBitmap* layer = object()->addNewBitmapLayer();
@@ -304,6 +555,10 @@ bool LayerManager::canDeleteLayer(int index) const
 Status LayerManager::deleteLayer(int index)
 {
     Layer* layer = object()->getLayer(index);
+    if (layer->type() == Layer::GROUP)
+    {
+        return deleteGroupWithChildren(index);
+    }
     if (layer->type() == Layer::CAMERA)
     {
         std::vector<LayerCamera*> camLayers = object()->getLayersByType<LayerCamera>();

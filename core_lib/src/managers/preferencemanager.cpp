@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -46,7 +46,7 @@ Status PreferenceManager::save(Object*)
 
 void PreferenceManager::loadPrefs()
 {
-    QSettings settings( PENCIL2D, PENCIL2D );
+    QSettings settings( VIBE2D, VIBE2D );
 
     // Display
     set(SETTING::GRID,                     settings.value(SETTING_SHOW_GRID,              false).toBool());
@@ -85,6 +85,8 @@ void PreferenceManager::loadPrefs()
     set(SETTING::ROTATION_INCREMENT,       settings.value(SETTING_ROTATION_INCREMENT,     15).toInt());
 
     set(SETTING::WINDOW_OPACITY,           settings.value(SETTING_WINDOW_OPACITY,         0).toInt());
+    set(SETTING::CAMERA_OUTSIDE_OPACITY,   settings.value(SETTING_CAMERA_OUTSIDE_OPACITY, 31).toInt());
+    set(SETTING::CAMERA_OUTSIDE_DRAW_OVER, settings.value(SETTING_CAMERA_OUTSIDE_DRAW_OVER, false).toBool());
     set(SETTING::SHOW_STATUS_BAR,          settings.value(SETTING_SHOW_STATUS_BAR,        true).toBool());
     set(SETTING::CURVE_SMOOTHING,          settings.value(SETTING_CURVE_SMOOTHING,        20).toInt());
 
@@ -121,8 +123,8 @@ void PreferenceManager::loadPrefs()
                                                               KEEP_DRAWING_ON_PREVIOUS_KEY).toInt() );
 
     // Onion Skin
-    set(SETTING::PREV_ONION,               settings.value(SETTING_PREV_ONION,             false).toBool());
-    set(SETTING::NEXT_ONION,               settings.value(SETTING_NEXT_ONION,             false).toBool());
+    set(SETTING::PREV_ONION,               settings.value(SETTING_PREV_ONION,             true).toBool());
+    set(SETTING::NEXT_ONION,               settings.value(SETTING_NEXT_ONION,             true).toBool());
     set(SETTING::ONION_MUTLIPLE_LAYERS,    settings.value(SETTING_MULTILAYER_ONION,       false).toBool());
     set(SETTING::ONION_BLUE,               settings.value(SETTING_ONION_BLUE,             false).toBool());
     set(SETTING::ONION_RED,                settings.value(SETTING_ONION_RED,              false).toBool());
@@ -133,6 +135,13 @@ void PreferenceManager::loadPrefs()
     set(SETTING::ONION_NEXT_FRAMES_NUM,    settings.value(SETTING_ONION_NEXT_FRAMES_NUM,  5).toInt());
     set(SETTING::ONION_WHILE_PLAYBACK,     settings.value(SETTING_ONION_WHILE_PLAYBACK,   0).toInt());
     set(SETTING::ONION_TYPE,               settings.value(SETTING_ONION_TYPE,             "relative").toString());
+    set(SETTING::ONION_TINT,               settings.value(SETTING_ONION_TINT,             100).toInt());
+    // 10 opacities for the previous frames (nearest first), then 10 for the next frames
+    set(SETTING::ONION_FRAME_OPACITY,      settings.value(SETTING_ONION_FRAME_OPACITY,    "50,0,0,0,0,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0").toString());
+    set(SETTING::ONION_FRAME_ENABLED,      settings.value(SETTING_ONION_FRAME_ENABLED,    "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1").toString());
+    set(SETTING::ONION_GLOBAL_OPACITY,     settings.value(SETTING_ONION_GLOBAL_OPACITY,   100).toInt());
+    set(SETTING::ONION_PREV_COLOR,         settings.value(SETTING_ONION_PREV_COLOR,       "#ff0000").toString());
+    set(SETTING::ONION_NEXT_COLOR,         settings.value(SETTING_ONION_NEXT_COLOR,       "#0000ff").toString());
     set(SETTING::LAYER_VISIBILITY,         settings.value(SETTING_LAYER_VISIBILITY,       2).toInt());
     set(SETTING::LAYER_VISIBILITY_THRESHOLD, settings.value(SETTING_LAYER_VISIBILITY_THRESHOLD, 0.5f).toFloat());
 
@@ -143,6 +152,12 @@ void PreferenceManager::loadPrefs()
     set(SETTING::SOUND_SCRUB_MSEC,         settings.value(SETTING_SOUND_SCRUB_MSEC,       100).toInt());
 
     set(SETTING::LANGUAGE,                 settings.value(SETTING_LANGUAGE).toString());
+
+    // Appearance
+    set(SETTING::DARK_MODE,                settings.value(SETTING_DARK_MODE, false).toBool());
+
+    // Layers
+    set(SETTING::CONFIRM_DELETE_LAYER,     settings.value(SETTING_CONFIRM_DELETE_LAYER, true).toBool());
 }
 
 void PreferenceManager::turnOn(SETTING option)
@@ -196,7 +211,7 @@ QString PreferenceManager::getString(SETTING option)
 
 void PreferenceManager::set(SETTING option, QString value)
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     switch (option)
     {
     case SETTING::BACKGROUND_STYLE:
@@ -204,6 +219,21 @@ void PreferenceManager::set(SETTING option, QString value)
         break;
     case SETTING::ONION_TYPE:
         settings.setValue(SETTING_ONION_TYPE, value);
+        break;
+    case SETTING::ONION_FRAME_OPACITY:
+        settings.setValue(SETTING_ONION_FRAME_OPACITY, value);
+        break;
+    case SETTING::ONION_FRAME_ENABLED:
+        settings.setValue(SETTING_ONION_FRAME_ENABLED, value);
+        break;
+    case SETTING::ONION_GLOBAL_OPACITY:
+        settings.setValue(SETTING_ONION_GLOBAL_OPACITY, value);
+        break;
+    case SETTING::ONION_PREV_COLOR:
+        settings.setValue(SETTING_ONION_PREV_COLOR, value);
+        break;
+    case SETTING::ONION_NEXT_COLOR:
+        settings.setValue(SETTING_ONION_NEXT_COLOR, value);
         break;
     case SETTING::LANGUAGE:
         settings.setValue(SETTING_LANGUAGE, value);
@@ -222,7 +252,7 @@ void PreferenceManager::set(SETTING option, QString value)
 
 void PreferenceManager::set(SETTING option, float value)
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     switch(option)
     {
     case SETTING::LAYER_VISIBILITY_THRESHOLD:
@@ -245,11 +275,14 @@ void PreferenceManager::set(SETTING option, float value)
 
 void PreferenceManager::set(SETTING option, int value)
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     switch (option)
     {
     case SETTING::WINDOW_OPACITY:
         settings.setValue(SETTING_WINDOW_OPACITY, value);
+        break;
+    case SETTING::CAMERA_OUTSIDE_OPACITY:
+        settings.setValue(SETTING_CAMERA_OUTSIDE_OPACITY, value);
         break;
     case SETTING::CURVE_SMOOTHING:
         settings.setValue(SETTING_CURVE_SMOOTHING, value);
@@ -275,6 +308,9 @@ void PreferenceManager::set(SETTING option, int value)
         break;
     case SETTING::ONION_MAX_OPACITY:
         settings.setValue(SETTING_ONION_MAX_OPACITY, value);
+        break;
+    case SETTING::ONION_TINT:
+        settings.setValue(SETTING_ONION_TINT, value);
         break;
     case SETTING::ONION_MIN_OPACITY:
         settings.setValue(SETTING_ONION_MIN_OPACITY, value);
@@ -362,7 +398,7 @@ void PreferenceManager::set(SETTING option, int value)
 //
 void PreferenceManager::set(SETTING option, bool value)
 {
-    QSettings settings(PENCIL2D, PENCIL2D);
+    QSettings settings(VIBE2D, VIBE2D);
     switch (option)
     {
     case SETTING::SHOW_STATUS_BAR:
@@ -370,6 +406,9 @@ void PreferenceManager::set(SETTING option, bool value)
         break;
     case SETTING::ANTIALIAS:
         settings.setValue(SETTING_ANTIALIAS, value);
+        break;
+    case SETTING::CAMERA_OUTSIDE_DRAW_OVER:
+        settings.setValue(SETTING_CAMERA_OUTSIDE_DRAW_OVER, value);
         break;
     case SETTING::GRID:
         settings.setValue(SETTING_SHOW_GRID, value);
@@ -478,6 +517,12 @@ void PreferenceManager::set(SETTING option, bool value)
         break;
     case SETTING::NEW_UNDO_REDO_SYSTEM_ON:
         settings.setValue(SETTING_NEW_UNDO_REDO_ON, value);
+        break;
+    case SETTING::DARK_MODE:
+        settings.setValue(SETTING_DARK_MODE, value);
+        break;
+    case SETTING::CONFIRM_DELETE_LAYER:
+        settings.setValue(SETTING_CONFIRM_DELETE_LAYER, value);
         break;
     default:
         Q_ASSERT(false);

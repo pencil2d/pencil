@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -130,14 +130,14 @@ QString FileDialog::getDefaultExtensionByFileType(const FileType fileType)
 
 QString FileDialog::getLastOpenPath(FileType fileType)
 {
-    QSettings setting(PENCIL2D, PENCIL2D);
+    QSettings setting(VIBE2D, VIBE2D);
     setting.beginGroup("LastOpenPath");
     return setting.value(toSettingKey(fileType), QDir::homePath()).toString();
 }
 
 void FileDialog::setLastOpenPath(FileType fileType, const QString& openPath)
 {
-    QSettings setting(PENCIL2D, PENCIL2D);
+    QSettings setting(VIBE2D, VIBE2D);
     setting.beginGroup("LastOpenPath");
 
     setting.setValue(toSettingKey(fileType), QFileInfo(openPath).absolutePath());
@@ -145,7 +145,7 @@ void FileDialog::setLastOpenPath(FileType fileType, const QString& openPath)
 
 QString FileDialog::getLastSavePath(FileType fileType)
 {
-    QSettings setting(PENCIL2D, PENCIL2D);
+    QSettings setting(VIBE2D, VIBE2D);
     setting.beginGroup("LastSavePath");
 
     return setting.value(toSettingKey(fileType),
@@ -154,7 +154,7 @@ QString FileDialog::getLastSavePath(FileType fileType)
 
 void FileDialog::setLastSavePath(FileType fileType, const QString& savePath)
 {
-    QSettings setting(PENCIL2D, PENCIL2D);
+    QSettings setting(VIBE2D, VIBE2D);
     setting.beginGroup("LastSavePath");
 
     setting.setValue(toSettingKey(fileType), savePath);

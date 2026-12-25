@@ -48,28 +48,28 @@ echo ">>> Clean up ffmpeg"
 
 Remove-Item -Path "./$ffmpegFileName"
 
-Remove-Item -Path "./Pencil2D" -Recurse -ErrorAction SilentlyContinue
-Copy-Item -Path "./bin" -Destination "./Pencil2D" -Recurse
-Remove-Item -Path "./Pencil2D/*.pdb"
-Remove-Item -Path "./Pencil2D/*.ilk"
+Remove-Item -Path "./Vibe2D" -Recurse -ErrorAction SilentlyContinue
+Copy-Item -Path "./bin" -Destination "./Vibe2D" -Recurse
+Remove-Item -Path "./Vibe2D/*.pdb"
+Remove-Item -Path "./Vibe2D/*.ilk"
 
 echo ">>> Deploying Qt libraries"
 
-& "windeployqt" @("Pencil2D/pencil2d.exe")
+& "windeployqt" @("Vibe2D/vibe2d.exe")
 
 echo ">>> Copy OpenSSL DLLs"
-Copy-Item $libcrypto -Destination "./Pencil2D"
-Copy-Item $libssl -Destination "./Pencil2D"
+Copy-Item $libcrypto -Destination "./Vibe2D"
+Copy-Item $libssl -Destination "./Vibe2D"
 
 echo ">>> Zipping bin folder"
 
-Compress-Archive -Path "./Pencil2D" -DestinationPath "./Pencil2D.zip"
+Compress-Archive -Path "./Vibe2D" -DestinationPath "./Vibe2D.zip"
 
 $today = Get-Date -Format "yyyy-MM-dd"
-$zipFileName = "pencil2d-$arch-$today.zip"
+$zipFileName = "vibe2d-$arch-$today.zip"
 
 echo ">>> Zip filename: $zipFileName"
-Rename-Item -Path "./Pencil2D.zip" -NewName $zipFileName
+Rename-Item -Path "./Vibe2D.zip" -NewName $zipFileName
 
 echo ">>> Zip ok?"
 Test-Path $zipFileName

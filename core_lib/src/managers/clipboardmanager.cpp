@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -49,7 +49,10 @@ void ClipboardManager::setFromSystemClipboard(const QPointF& pos, const Layer* l
 
     QImage image = clipboard->image(QClipboard::Clipboard);
     if (!image.isNull()) {
-        mBitmapImage = BitmapImage(pos.toPoint()-QPoint(image.size().width()/2, image.size().height()/2), image);
+        // Compute the top-left in floating point and round once, so the image
+        // stays centered on pos even when the image size or the view center is odd/fractional.
+        const QPointF topLeft = pos - QPointF(image.width() / 2.0, image.height() / 2.0);
+        mBitmapImage = BitmapImage(QPoint(qRound(topLeft.x()), qRound(topLeft.y())), image);
     }
 }
 

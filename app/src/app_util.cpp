@@ -1,6 +1,6 @@
 /*
 
-Pencil2D - Traditional Animation Software
+Vibe2D - Traditional Animation Software
 Copyright (C) 2005-2007 Patrick Corrieri & Pascal Naidon
 Copyright (C) 2012-2020 Matthew Chiawen Chang
 
@@ -17,7 +17,27 @@ GNU General Public License for more details.
 #include "app_util.h"
 #include <QAction>
 #include <QDialog>
+#include <QWidget>
 #include "preferencemanager.h"
+
+void makeDialogStayOnTop(QDialog& dlg)
+{
+    Qt::WindowFlags flags = dlg.windowFlags();
+    flags |= Qt::WindowStaysOnTopHint;
+    flags &= ~Qt::WindowContextHelpButtonHint;
+    dlg.setWindowFlags(flags);
+}
+
+void showDialogAndRaise(QWidget* widget)
+{
+    if (widget == nullptr)
+    {
+        return;
+    }
+    widget->show();
+    widget->raise();
+    widget->activateWindow();
+}
 
 void hideQuestionMark(QDialog& dlg)
 {

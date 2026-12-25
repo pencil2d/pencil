@@ -1,6 +1,7 @@
 #include "layeropacitydialog.h"
 #include "ui_layeropacitydialog.h"
 
+#include "app_util.h"
 #include "layermanager.h"
 #include "playbackmanager.h"
 #include "layer.h"
@@ -15,6 +16,7 @@ LayerOpacityDialog::LayerOpacityDialog(QWidget *parent) :
     ui(new Ui::LayerOpacityDialog)
 {
     ui->setupUi(this);
+    makeDialogStayOnTop(*this);
 }
 
 LayerOpacityDialog::~LayerOpacityDialog()
