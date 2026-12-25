@@ -185,38 +185,9 @@ set(APP_RESOURCES
 
 # Translation files
 set(APP_TRANSLATIONS
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_ar.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_bg.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_ca.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_cs.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_da.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_de.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_el.ts
     ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_en.ts
     ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_es.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_et.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_fa.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_fr.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_he.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_hu_HU.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_id.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_it.ts
     ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_ja.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_kab.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_ko.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_nb.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_nl_NL.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_pl.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_pt_BR.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_pt.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_ru.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_sl.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_sv.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_tr.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_vi.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_yue.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_zh_CN.ts
-    ${CMAKE_CURRENT_SOURCE_DIR}/translations/pencil_zh_TW.ts
 )
 
 

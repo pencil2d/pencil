@@ -14,67 +14,11 @@ TARGET = vibe2d
 
 RESOURCES += data/app.qrc
 
-MUI_TRANSLATIONS += \
-        translations/mui_ar.po \
-        translations/mui_cs.po \
-        translations/mui_de.po \
-        translations/mui_it.po \
-        translations/mui_pt.po \
-        translations/mui_pt_BR.po \
-        translations/mui_si.po \
-        translations/mui_sv.po \
-        translations/mui_tr.po \
-        translations/mui_vi.po \
-        translations/mui_zh_CN.po \
-        translations/mui_zh_TW.po
-
-RC_LANGS.ar = --lang LANG_ARABIC --sublang SUBLANG_NEUTRAL
-RC_LANGS.cs = --lang LANG_CZECH --sublang SUBLANG_NEUTRAL
-RC_LANGS.de = --lang LANG_GERMAN --sublang SUBLANG_NEUTRAL
-RC_LANGS.it = --lang LANG_ITALIAN --sublang SUBLANG_NEUTRAL
-RC_LANGS.pt = --lang LANG_PORTUGUESE --sublang SUBLANG_NEUTRAL
-RC_LANGS.pt_BR = --lang LANG_PORTUGUESE --sublang SUBLANG_PORTUGUESE_BRAZILIAN
-RC_LANGS.si = --lang LANG_SINHALESE --sublang SUBLANG_NEUTRAL
-RC_LANGS.sv = --lang LANG_SWEDISH --sublang SUBLANG_NEUTRAL
-RC_LANGS.tr = --lang LANG_TURKISH --sublang SUBLANG_NEUTRAL
-RC_LANGS.vi = --lang LANG_VIETNAMESE --sublang SUBLANG_NEUTRAL
-# Cantonese (yue) omitted as it has no language ID assigned
-RC_LANGS.zh_CN = --lang LANG_CHINESE --sublang SUBLANG_CHINESE_SIMPLIFIED
-RC_LANGS.zh_TW = --lang LANG_CHINESE --sublang SUBLANG_CHINESE_TRADITIONAL
 
 EXTRA_TRANSLATIONS += \
-	$$PWD/../translations/pencil_ar.ts \
-	$$PWD/../translations/pencil_bg.ts \
-	$$PWD/../translations/pencil_ca.ts \
-	$$PWD/../translations/pencil_cs.ts \
-	$$PWD/../translations/pencil_da.ts \
-	$$PWD/../translations/pencil_de.ts \
-	$$PWD/../translations/pencil_el.ts \
 	$$PWD/../translations/pencil_en.ts \
 	$$PWD/../translations/pencil_es.ts \
-	$$PWD/../translations/pencil_et.ts \
-	$$PWD/../translations/pencil_fa.ts \
-	$$PWD/../translations/pencil_fr.ts \
-	$$PWD/../translations/pencil_he.ts \
-	$$PWD/../translations/pencil_hu_HU.ts \
-	$$PWD/../translations/pencil_id.ts \
-	$$PWD/../translations/pencil_it.ts \
-	$$PWD/../translations/pencil_ja.ts \
-	$$PWD/../translations/pencil_kab.ts \
-	$$PWD/../translations/pencil_ko.ts \
-	$$PWD/../translations/pencil_nb.ts \
-	$$PWD/../translations/pencil_nl_NL.ts \
-	$$PWD/../translations/pencil_pl.ts \
-	$$PWD/../translations/pencil_pt.ts \
-	$$PWD/../translations/pencil_pt_BR.ts \
-	$$PWD/../translations/pencil_ru.ts \
-	$$PWD/../translations/pencil_sl.ts \
-	$$PWD/../translations/pencil_sv.ts \
-	$$PWD/../translations/pencil_tr.ts \
-	$$PWD/../translations/pencil_vi.ts \
-	$$PWD/../translations/pencil_yue.ts \
-	$$PWD/../translations/pencil_zh_CN.ts \
-	$$PWD/../translations/pencil_zh_TW.ts
+	$$PWD/../translations/pencil_ja.ts
 
 INCLUDEPATH += \
     src \
@@ -308,35 +252,6 @@ win32 {
     silent: makepri.commands = @echo makepri ${QMAKE_FILE_IN} && $$makepri.commands
     makepri.CONFIG = no_link
     QMAKE_EXTRA_COMPILERS += makepri
-
-    ensurePathEnv()
-    isEmpty(PO2RC): for(dir, QMAKE_PATH_ENV) {
-        exists("$$dir/po2rc.exe") {
-            PO2RC = "$$dir/po2rc.exe"
-            break()
-        }
-    }
-    !isEmpty(PO2RC) {
-        defineReplace(rcLang) {
-            name = $$basename(1)
-            base = $$section(name, ., 0, -2)
-            return($$member(RC_LANGS.$$section(base, _, 1), 0, -1))
-        }
-        po2rc.name = po2rc
-        po2rc.input = MUI_TRANSLATIONS
-        po2rc.output = ${QMAKE_FILE_IN_BASE}.rc
-        po2rc.commands = $$shell_path($$PO2RC) -t $$PWD/data/mui.rc ${QMAKE_FILE_IN} ${QMAKE_FUNC_FILE_IN_rcLang} ${QMAKE_FILE_OUT}
-        silent: makepri.commands = @echo po2rc ${QMAKE_FILE_IN} && $$makepri.commands
-        po2rc.CONFIG = no_link
-        QMAKE_EXTRA_COMPILERS += po2rc
-        # variable_out doesn't seem to work in this case
-        for(file, MUI_TRANSLATIONS): {
-            name = $$basename(file)
-            RC_FILES += $$replace(name, .po, .rc)
-        }
-    } else {
-        warning("po2rc was not found. MUI resources will not be translated. You can safely ignore this warning if you do not plan to distribute this build of Vibe2D through its installer.")
-    }
 
     for(file, RC_FILES): RC_INCLUDES += "$${LITERAL_HASH}include \"$$file\""
     write_file($$OUT_PWD/vibe2d.rc, RC_INCLUDES)|error()
