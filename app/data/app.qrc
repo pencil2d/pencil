@@ -6,61 +6,62 @@
         <file>background/weave.jpg</file>
         <file>background/dots.png</file>
         <file>background/grid.jpg</file>
-        <file>icons/themes/playful/timeline/frame-add.svg</file>
-        <file>icons/themes/playful/timeline/frame-duplicate.svg</file>
-        <file>icons/themes/playful/timeline/frame-remove.svg</file>
-        <file>icons/themes/playful/timeline/layer-add.svg</file>
-        <file>icons/themes/playful/timeline/layer-remove.svg</file>
-        <file>icons/themes/playful/dialog-error.svg</file>
-        <file>icons/themes/playful/display/perspective-angle.svg</file>
-        <file>icons/themes/playful/display/perspective-onepoint.svg</file>
-        <file>icons/themes/playful/display/perspective-threepoints.svg</file>
-        <file>icons/themes/playful/display/perspective-twopoints.svg</file>
-        <file>icons/themes/playful/display/lines-invisible.svg</file>
-        <file>icons/themes/playful/display/lines-outline.svg</file>
-        <file>icons/themes/playful/display/mirror-horizontal.svg</file>
-        <file>icons/themes/playful/display/mirror-vertical.svg</file>
-        <file>icons/themes/playful/display/overlay-center.svg</file>
-        <file>icons/themes/playful/display/overlay-thirds.svg</file>
-        <file>icons/themes/playful/menubar/copy.svg</file>
-        <file>icons/themes/playful/menubar/cut.svg</file>
-        <file>icons/themes/playful/menubar/new.svg</file>
-        <file>icons/themes/playful/menubar/open.svg</file>
-        <file>icons/themes/playful/menubar/paste.svg</file>
-        <file>icons/themes/playful/menubar/redo.svg</file>
-        <file>icons/themes/playful/menubar/save.svg</file>
-        <file>icons/themes/playful/menubar/undo.svg</file>
-        <file>icons/themes/playful/preferences/preferences-general.svg</file>
-        <file>icons/themes/playful/preferences/preferences-timeline.svg</file>
-        <file>icons/themes/playful/preferences/preferences-files.svg</file>
-        <file>icons/themes/playful/preferences/preferences-shortcuts.svg</file>
-        <file>icons/themes/playful/preferences/preferences-tools.svg</file>
+        <file>icons/themes/playful/timeline/frame-add.png</file>
+        <file>icons/themes/playful/timeline/frame-duplicate.png</file>
+        <file>icons/themes/playful/timeline/frame-remove.png</file>
+        <file>icons/themes/playful/timeline/layer-add.png</file>
+        <file>icons/themes/playful/timeline/layer-remove.png</file>
+        <file>icons/themes/playful/dialog-error.png</file>
+        <file>icons/themes/playful/display/perspective-angle.png</file>
+        <file>icons/themes/playful/display/perspective-onepoint.png</file>
+        <file>icons/themes/playful/display/perspective-threepoints.png</file>
+        <file>icons/themes/playful/display/perspective-twopoints.png</file>
+        <file>icons/themes/playful/display/lines-invisible.png</file>
+        <file>icons/themes/playful/display/lines-outline.png</file>
+        <file>icons/themes/playful/display/mirror-horizontal.png</file>
+        <file>icons/themes/playful/display/mirror-vertical.png</file>
+        <file>icons/themes/playful/display/overlay-center.png</file>
+        <file>icons/themes/playful/display/overlay-thirds.png</file>
+        <file>icons/themes/playful/menubar/copy.png</file>
+        <file>icons/themes/playful/menubar/cut.png</file>
+        <file>icons/themes/playful/menubar/new.png</file>
+        <file>icons/themes/playful/menubar/open.png</file>
+        <file>icons/themes/playful/menubar/paste.png</file>
+        <file>icons/themes/playful/menubar/redo.png</file>
+        <file>icons/themes/playful/menubar/save.png</file>
+        <file>icons/themes/playful/menubar/undo.png</file>
+        <file>icons/themes/playful/preferences/preferences-general.png</file>
+        <file>icons/themes/playful/preferences/preferences-timeline.png</file>
+        <file>icons/themes/playful/preferences/preferences-files.png</file>
+        <file>icons/themes/playful/preferences/preferences-shortcuts.png</file>
+        <file>icons/themes/playful/preferences/preferences-tools.png</file>
         <file>icons/general/checkerboard_smaller.png</file>
         <file>icons/general/cross.png</file>
-        <file>icons/themes/playful/display/overlay-grid.svg</file>
+        <file>icons/themes/playful/display/overlay-grid.png</file>
         <file>icons/general/cursor-diagonal-left.svg</file>
         <file>icons/general/cursor-diagonal-right.svg</file>
         <file>icons/general/cursor-horizontal.svg</file>
         <file>icons/general/cursor-move.svg</file>
         <file>icons/general/cursor-rotate.svg</file>
         <file>icons/general/cursor-vertical.svg</file>
-        <file>icons/themes/playful/menubar/zoom-in.svg</file>
-        <file>icons/themes/playful/menubar/zoom-out.svg</file>
-        <file>icons/themes/playful/menubar/zoom-select.svg</file>
-        <file>icons/themes/playful/menubar/view-reset.svg</file>
-        <file>icons/themes/playful/misc/color-dialog.svg</file>
-        <file>icons/themes/playful/misc/add-color.svg</file>
-        <file>icons/themes/playful/misc/remove-color.svg</file>
-        <file>icons/themes/playful/controls/control-play.svg</file>
-        <file>icons/themes/playful/controls/control-stop.svg</file>
-        <file>icons/themes/playful/controls/control-loop.svg</file>
-        <file>icons/themes/playful/controls/control-sound-enable.svg</file>
-        <file>icons/themes/playful/controls/control-sound-scrub.svg</file>
-        <file>icons/themes/playful/timeline/cell-bitmap.svg</file>
-        <file>icons/themes/playful/timeline/cell-camera.svg</file>
-        <file>icons/themes/playful/timeline/cell-sound.svg</file>
-        <file>icons/themes/playful/timeline/cell-vector.svg</file>
-        <file>icons/themes/playful/menubar/clear-canvas.svg</file>
+        <file>icons/themes/playful/menubar/zoom-in.png</file>
+        <file>icons/themes/playful/menubar/zoom-out.png</file>
+        <file>icons/themes/playful/menubar/zoom-select.png</file>
+        <file>icons/themes/playful/menubar/view-reset.png</file>
+        <file>icons/themes/playful/misc/color-dialog.png</file>
+        <file>icons/themes/playful/misc/add-color.png</file>
+        <file>icons/themes/playful/misc/remove-color.png</file>
+        <file>icons/themes/playful/controls/control-play.png</file>
+        <file>icons/themes/playful/controls/control-stop.png</file>
+        <file>icons/themes/playful/controls/control-loop.png</file>
+        <file>icons/themes/playful/controls/control-sound-enable.png</file>
+        <file>icons/themes/playful/controls/control-sound-scrub.png</file>
+        <file>icons/themes/playful/timeline/cell-bitmap.png</file>
+        <file>icons/themes/playful/timeline/cell-camera.png</file>
+        <file>icons/themes/playful/timeline/cell-group.png</file>
+        <file>icons/themes/playful/timeline/cell-sound.png</file>
+        <file>icons/themes/playful/timeline/cell-vector.png</file>
+        <file>icons/themes/playful/menubar/clear-canvas.png</file>
         <file>icons/general/cursor-bucket.svg</file>
         <file>icons/general/cursor-eyedropper.svg</file>
         <file>icons/general/cursor-smudge.svg</file>
@@ -68,38 +69,38 @@
         <file>icons/general/cursor-brush.svg</file>
         <file>icons/general/cursor-pencil.svg</file>
         <file>icons/general/cursor-smudge-liquify.svg</file>
-        <file>icons/themes/playful/display/overlay-golden-ratio.svg</file>
-        <file>icons/themes/playful/display/overlay-safe.svg</file>
-        <file>icons/themes/playful/controls/control-play-start.svg</file>
-        <file>icons/themes/playful/controls/control-play-end.svg</file>
-        <file>icons/themes/playful/misc/more-options.svg</file>
-        <file>icons/themes/playful/onion/onionskin-blue.svg</file>
-        <file>icons/themes/playful/onion/onionskin-red.svg</file>
-        <file>icons/themes/playful/onion/onionskin-enable.svg</file>
-        <file>icons/themes/playful/tools/tool-smudge.svg</file>
-        <file>icons/themes/playful/tools/tool-pencil.svg</file>
-        <file>icons/themes/playful/tools/tool-bucket.svg</file>
-        <file>icons/themes/playful/tools/tool-hand.svg</file>
-        <file>icons/themes/playful/tools/tool-move.svg</file>
-        <file>icons/themes/playful/tools/tool-brush.svg</file>
-        <file>icons/themes/playful/tools/tool-eraser.svg</file>
-        <file>icons/themes/playful/tools/tool-eyedropper.svg</file>
-        <file>icons/themes/playful/tools/tool-polyline.svg</file>
-        <file>icons/themes/playful/tools/tool-pen.svg</file>
-        <file>icons/themes/playful/tools/tool-select.svg</file>
-        <file>icons/themes/playful/tools/tool-camera-rotate.svg</file>
-        <file>icons/themes/playful/tools/tool-camera-scale.svg</file>
-        <file>icons/themes/playful/tools/tool-camera-move.svg</file>
-        <file>icons/themes/playful/timeline/layer-duplicate.svg</file>
+        <file>icons/themes/playful/display/overlay-golden-ratio.png</file>
+        <file>icons/themes/playful/display/overlay-safe.png</file>
+        <file>icons/themes/playful/controls/control-play-start.png</file>
+        <file>icons/themes/playful/controls/control-play-end.png</file>
+        <file>icons/themes/playful/misc/more-options.png</file>
+        <file>icons/themes/playful/onion/onionskin-blue.png</file>
+        <file>icons/themes/playful/onion/onionskin-red.png</file>
+        <file>icons/themes/playful/onion/onionskin-enable.png</file>
+        <file>icons/themes/playful/tools/tool-smudge.png</file>
+        <file>icons/themes/playful/tools/tool-pencil.png</file>
+        <file>icons/themes/playful/tools/tool-bucket.png</file>
+        <file>icons/themes/playful/tools/tool-hand.png</file>
+        <file>icons/themes/playful/tools/tool-move.png</file>
+        <file>icons/themes/playful/tools/tool-brush.png</file>
+        <file>icons/themes/playful/tools/tool-eraser.png</file>
+        <file>icons/themes/playful/tools/tool-eyedropper.png</file>
+        <file>icons/themes/playful/tools/tool-polyline.png</file>
+        <file>icons/themes/playful/tools/tool-pen.png</file>
+        <file>icons/themes/playful/tools/tool-select.png</file>
+        <file>icons/themes/playful/tools/tool-camera-rotate.png</file>
+        <file>icons/themes/playful/tools/tool-camera-scale.png</file>
+        <file>icons/themes/playful/tools/tool-camera-move.png</file>
+        <file>icons/themes/playful/timeline/layer-duplicate.png</file>
         <file>icons/blue.png</file>
         <file>icons/green.png</file>
         <file>icons/red.png</file>
-        <file>icons/themes/playful/window/window-float-button-active.svg</file>
-        <file>icons/themes/playful/window/window-close-button-active.svg</file>
-        <file>icons/themes/playful/window/window-close-button-normal-darkm.svg</file>
-        <file>icons/themes/playful/window/window-float-button-normal-darkm.svg</file>
-        <file>icons/themes/playful/window/window-float-button-normal.svg</file>
-        <file>icons/themes/playful/window/window-close-button-normal.svg</file>
+        <file>icons/themes/playful/window/window-float-button-active.png</file>
+        <file>icons/themes/playful/window/window-close-button-active.png</file>
+        <file>icons/themes/playful/window/window-close-button-normal-darkm.png</file>
+        <file>icons/themes/playful/window/window-float-button-normal-darkm.png</file>
+        <file>icons/themes/playful/window/window-float-button-normal.png</file>
+        <file>icons/themes/playful/window/window-close-button-normal.png</file>
     </qresource>
     <qresource prefix="/app">
         <file>vibe2d_quick_guide.pdf</file>

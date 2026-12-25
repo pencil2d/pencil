@@ -57,7 +57,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/tools/tool-camera-scale.svg</normaloff>:/icons/themes/playful/tools/tool-camera-scale.svg</iconset>
+          <normaloff>:/icons/themes/playful/tools/tool-camera-scale.png</normaloff>:/icons/themes/playful/tools/tool-camera-scale.png</iconset>
         </property>
         <property name="iconSize">
          <size>
@@ -74,7 +74,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/tools/tool-camera-rotate.svg</normaloff>:/icons/themes/playful/tools/tool-camera-rotate.svg</iconset>
+          <normaloff>:/icons/themes/playful/tools/tool-camera-rotate.png</normaloff>:/icons/themes/playful/tools/tool-camera-rotate.png</iconset>
         </property>
         <property name="iconSize">
          <size>
@@ -98,7 +98,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/tools/tool-camera-move.svg</normaloff>:/icons/themes/playful/tools/tool-camera-move.svg</iconset>
+          <normaloff>:/icons/themes/playful/tools/tool-camera-move.png</normaloff>:/icons/themes/playful/tools/tool-camera-move.png</iconset>
         </property>
         <property name="iconSize">
          <size>

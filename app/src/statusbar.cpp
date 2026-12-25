@@ -39,7 +39,7 @@ StatusBar::StatusBar(QWidget *parent) : QStatusBar(parent)
     addWidget(mToolLabel, 1);
 
     mModifiedLabel = new QLabel(this);
-    mModifiedLabel->setPixmap(QPixmap(":/icons/themes/playful/menubar/save.svg"));
+    mModifiedLabel->setPixmap(QPixmap(":/icons/themes/playful/menubar/save.png"));
     updateModifiedStatus(false);
     addPermanentWidget(mModifiedLabel);
 
@@ -142,18 +142,18 @@ void StatusBar::updateToolStatus(ToolType tool)
     }
 
     static QPixmap toolIcons[TOOL_TYPE_COUNT]{
-        {":icons/themes/playful/tools/tool-pencil.svg"},
-        {":icons/themes/playful/tools/tool-eraser.svg"},
-        {":icons/themes/playful/tools/tool-select.svg"},
-        {":icons/themes/playful/tools/tool-move.svg"},
-        {":icons/themes/playful/tools/tool-hand.svg"},
-        {":icons/themes/playful/tools/tool-smudge.svg"},
+        {":icons/themes/playful/tools/tool-pencil.png"},
+        {":icons/themes/playful/tools/tool-eraser.png"},
+        {":icons/themes/playful/tools/tool-select.png"},
+        {":icons/themes/playful/tools/tool-move.png"},
+        {":icons/themes/playful/tools/tool-hand.png"},
+        {":icons/themes/playful/tools/tool-smudge.png"},
         {""}, // Camera tool does not have an icon
-        {":icons/themes/playful/tools/tool-pen.svg"},
-        {":icons/themes/playful/tools/tool-polyline.svg"},
-        {":icons/themes/playful/tools/tool-bucket.svg"},
-        {":icons/themes/playful/tools/tool-eyedropper.svg"},
-        {":icons/themes/playful/tools/tool-brush.svg"}
+        {":icons/themes/playful/tools/tool-pen.png"},
+        {":icons/themes/playful/tools/tool-polyline.png"},
+        {":icons/themes/playful/tools/tool-bucket.png"},
+        {":icons/themes/playful/tools/tool-eyedropper.png"},
+        {":icons/themes/playful/tools/tool-brush.png"}
     };
     mToolIcon->setPixmap(toolIcons[tool]);
     mToolIcon->setToolTip(BaseTool::TypeName(tool));

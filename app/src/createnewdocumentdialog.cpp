@@ -49,6 +49,20 @@ QString colorContrastText(const QColor& color)
     return luminance > 0.55 ? QStringLiteral("#000000") : QStringLiteral("#FFFFFF");
 }
 
+// Icon of each layer type, the same set used in the layer panel and the timeline.
+QIcon layerTypeIcon(int type)
+{
+    switch (type)
+    {
+    case Layer::BITMAP: return QIcon(QStringLiteral(":icons/themes/playful/timeline/cell-bitmap.png"));
+    case Layer::VECTOR: return QIcon(QStringLiteral(":icons/themes/playful/timeline/cell-vector.png"));
+    case Layer::SOUND:  return QIcon(QStringLiteral(":icons/themes/playful/timeline/cell-sound.png"));
+    case Layer::CAMERA: return QIcon(QStringLiteral(":icons/themes/playful/timeline/cell-camera.png"));
+    case Layer::GROUP:  return QIcon(QStringLiteral(":icons/themes/playful/timeline/cell-group.png"));
+    default:            return QIcon();
+    }
+}
+
 // Draws each layer row, shifting the content of the layers that belong to a group.
 class GroupIndentDelegate : public QStyledItemDelegate
 {
@@ -217,10 +231,10 @@ void CreateNewDocumentDialog::initLayers()
 {
     // The "+" button opens a menu with the layer types. There is no camera entry: every project has one.
     QMenu* addMenu = new QMenu(this);
-    addMenu->addAction(tr("New Bitmap Layer"), this, [this] { addLayer(Layer::BITMAP); });
-    addMenu->addAction(tr("New Vector Layer"), this, [this] { addLayer(Layer::VECTOR); });
-    addMenu->addAction(tr("New Group"), this, [this] { addLayer(Layer::GROUP); });
-    addMenu->addAction(tr("New Sound Layer"), this, [this] { addLayer(Layer::SOUND); });
+    addMenu->addAction(layerTypeIcon(Layer::BITMAP), tr("New Bitmap Layer"), this, [this] { addLayer(Layer::BITMAP); });
+    addMenu->addAction(layerTypeIcon(Layer::VECTOR), tr("New Vector Layer"), this, [this] { addLayer(Layer::VECTOR); });
+    addMenu->addAction(layerTypeIcon(Layer::GROUP), tr("New Group"), this, [this] { addLayer(Layer::GROUP); });
+    addMenu->addAction(layerTypeIcon(Layer::SOUND), tr("New Sound Layer"), this, [this] { addLayer(Layer::SOUND); });
     ui->addLayerButton->setMenu(addMenu);
 
     ui->layerList->setItemDelegate(new GroupIndentDelegate(ui->layerList));
@@ -433,7 +447,7 @@ void CreateNewDocumentDialog::addLayer(int type)
     row.type = type;
     row.name = defaultLayerName(type);
 
-    QListWidgetItem* item = new QListWidgetItem(row.name);
+    QListWidgetItem* item = new QListWidgetItem(layerTypeIcon(type), row.name);
     item->setData(kLayerIdRole, row.id);
     item->setData(kParentIdRole, row.parent);
     item->setData(kLayerTypeRole, row.type);
@@ -476,7 +490,7 @@ void CreateNewDocumentDialog::removeSelectedLayers()
     ui->layerList->clear();
     for (const LayerRow& row : kept)
     {
-        QListWidgetItem* item = new QListWidgetItem(row.name);
+        QListWidgetItem* item = new QListWidgetItem(layerTypeIcon(row.type), row.name);
         item->setData(kLayerIdRole, row.id);
         item->setData(kParentIdRole, row.parent);
         item->setData(kLayerTypeRole, row.type);
@@ -594,7 +608,7 @@ void CreateNewDocumentDialog::moveLayers(const QList<int>& sourceIds, int target
     QListWidgetItem* selectedItem = nullptr;
     for (const LayerRow& row : result)
     {
-        QListWidgetItem* item = new QListWidgetItem(row.name);
+        QListWidgetItem* item = new QListWidgetItem(layerTypeIcon(row.type), row.name);
         item->setData(kLayerIdRole, row.id);
         item->setData(kParentIdRole, row.parent);
         item->setData(kLayerTypeRole, row.type);
@@ -670,7 +684,7 @@ void CreateNewDocumentDialog::applyTemplate(const DocumentTemplate& applied)
     {
         const TemplateLayer& layer = layerList.at(i);
         const int parentId = layer.parent >= 0 && layer.parent < ids.size() ? ids.at(layer.parent) : 0;
-        QListWidgetItem* item = new QListWidgetItem(layer.name);
+        QListWidgetItem* item = new QListWidgetItem(layerTypeIcon(layer.type), layer.name);
         item->setData(kLayerIdRole, ids.at(i));
         item->setData(kParentIdRole, parentId);
         item->setData(kLayerTypeRole, layer.type);

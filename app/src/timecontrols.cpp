@@ -52,7 +52,7 @@ void TimeControls::initUI()
     mTimecodeSelect = new QToolButton(this);
 
     QMenu* timeSelectMenu = new QMenu(tr("Display timecode", "Timeline menu for choose a timecode"), this);
-    mTimecodeSelect->setIcon(QIcon(":/icons/themes/playful/misc/more-options.svg"));
+    mTimecodeSelect->setIcon(QIcon(":/icons/themes/playful/misc/more-options.png"));
 
     timeSelectMenu->addAction(mNoTimecodeAction = new QAction(tr("No text"), this));
     timeSelectMenu->addAction(mOnlyFramesAction = new QAction(tr("Frames"), this));
@@ -117,13 +117,13 @@ void TimeControls::initUI()
     mJumpToStartButton = new QPushButton(this);
     mJumpToStartButton->setIconSize(QSize(22,22));
 
-    mLoopIcon = QIcon(":icons/themes/playful/controls/control-loop.svg");
-    mSoundIcon = QIcon(":icons/themes/playful/controls/control-sound-enable.svg");
-    mSoundScrubIcon = QIcon(":icons/themes/playful/controls/control-sound-scrub.svg");
-    mJumpToEndIcon = QIcon(":icons/themes/playful/controls/control-play-end.svg");
-    mJumpToStartIcon = QIcon(":icons/themes/playful/controls/control-play-start.svg");
-    mStartIcon = QIcon(":icons/themes/playful/controls/control-play.svg");
-    mStopIcon = QIcon(":icons/themes/playful/controls/control-stop.svg");
+    mLoopIcon = QIcon(":icons/themes/playful/controls/control-loop.png");
+    mSoundIcon = QIcon(":icons/themes/playful/controls/control-sound-enable.png");
+    mSoundScrubIcon = QIcon(":icons/themes/playful/controls/control-sound-scrub.png");
+    mJumpToEndIcon = QIcon(":icons/themes/playful/controls/control-play-end.png");
+    mJumpToStartIcon = QIcon(":icons/themes/playful/controls/control-play-start.png");
+    mStartIcon = QIcon(":icons/themes/playful/controls/control-play.png");
+    mStopIcon = QIcon(":icons/themes/playful/controls/control-stop.png");
     mPlayButton->setIcon(mStartIcon);
     mLoopButton->setIcon(mLoopIcon);
     mSoundButton->setIcon(mSoundIcon);

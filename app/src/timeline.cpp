@@ -83,15 +83,15 @@ void TimeLine::initUI()
     keyLabel->setIndent(5);
 
     QToolButton* addKeyButton = new QToolButton(this);
-    addKeyButton->setIcon(QIcon(":icons/themes/playful/timeline/frame-add.svg"));
+    addKeyButton->setIcon(QIcon(":icons/themes/playful/timeline/frame-add.png"));
     addKeyButton->setToolTip(tr("Add Frame"));
 
     QToolButton* removeKeyButton = new QToolButton(this);
-    removeKeyButton->setIcon(QIcon(":icons/themes/playful/timeline/frame-remove.svg"));
+    removeKeyButton->setIcon(QIcon(":icons/themes/playful/timeline/frame-remove.png"));
     removeKeyButton->setToolTip(tr("Remove Frame"));
 
     QToolButton* duplicateKeyButton = new QToolButton(this);
-    duplicateKeyButton->setIcon(QIcon(":icons/themes/playful/timeline/frame-duplicate.svg"));
+    duplicateKeyButton->setIcon(QIcon(":icons/themes/playful/timeline/frame-duplicate.png"));
     duplicateKeyButton->setToolTip(tr("Duplicate Frame"));
 
     QLabel* zoomLabel = new QLabel(tr("Zoom:"));

@@ -62,13 +62,13 @@ QWidget* TitleBarWidget::createCustomTitleBarWidget(QWidget* parent)
     QSize padding = QSize(2,2);
 
     IconResource closeButtonRes;
-    closeButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-close-button-normal.svg");
-    closeButtonRes.darkMode = QIcon("://icons/themes/playful/window/window-close-button-normal-darkm.svg");
+    closeButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-close-button-normal.png");
+    closeButtonRes.darkMode = QIcon("://icons/themes/playful/window/window-close-button-normal-darkm.png");
 
     QIcon closeIcon = closeButtonRes.iconForMode(isDarkmode);
 
     IconResource closeHoverButtonRes;
-    closeHoverButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-close-button-active.svg");
+    closeHoverButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-close-button-active.png");
     closeHoverButtonRes.darkMode = closeHoverButtonRes.lightMode;
 
     mCloseButton->setIcon(closeIcon);
@@ -81,11 +81,11 @@ QWidget* TitleBarWidget::createCustomTitleBarWidget(QWidget* parent)
     connect(mCloseButton, &QToolButton::clicked, this, &TitleBarWidget::closeButtonPressed);
 
     IconResource dockButtonRes;
-    dockButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-float-button-normal.svg");
-    dockButtonRes.darkMode = QIcon("://icons/themes/playful/window/window-float-button-normal-darkm.svg");
+    dockButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-float-button-normal.png");
+    dockButtonRes.darkMode = QIcon("://icons/themes/playful/window/window-float-button-normal-darkm.png");
 
     IconResource dockHoverButtonRes;
-    dockHoverButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-float-button-active.svg");
+    dockHoverButtonRes.lightMode = QIcon("://icons/themes/playful/window/window-float-button-active.png");
     dockHoverButtonRes.darkMode = dockHoverButtonRes.lightMode;
 
     mDockButton = new QToolButton(parent);

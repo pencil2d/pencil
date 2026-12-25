@@ -57,7 +57,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/misc/add-color.svg</normaloff>:/icons/themes/playful/misc/add-color.svg</iconset>
+          <normaloff>:/icons/themes/playful/misc/add-color.png</normaloff>:/icons/themes/playful/misc/add-color.png</iconset>
         </property>
         <property name="iconSize">
          <size>
@@ -92,7 +92,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/misc/remove-color.svg</normaloff>:/icons/themes/playful/misc/remove-color.svg</iconset>
+          <normaloff>:/icons/themes/playful/misc/remove-color.png</normaloff>:/icons/themes/playful/misc/remove-color.png</iconset>
         </property>
         <property name="iconSize">
          <size>
@@ -152,7 +152,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/misc/color-dialog.svg</normaloff>:/icons/themes/playful/misc/color-dialog.svg</iconset>
+          <normaloff>:/icons/themes/playful/misc/color-dialog.png</normaloff>:/icons/themes/playful/misc/color-dialog.png</iconset>
         </property>
         <property name="iconSize">
          <size>
@@ -197,7 +197,7 @@
         </property>
         <property name="icon">
          <iconset resource="../data/app.qrc">
-          <normaloff>:/icons/themes/playful/misc/more-options.svg</normaloff>:/icons/themes/playful/misc/more-options.svg</iconset>
+          <normaloff>:/icons/themes/playful/misc/more-options.png</normaloff>:/icons/themes/playful/misc/more-options.png</iconset>
         </property>
         <property name="iconSize">
          <size>

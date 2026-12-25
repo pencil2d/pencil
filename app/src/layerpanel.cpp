@@ -281,6 +281,20 @@ namespace
     };
   
 
+    // Icon shown for each layer type in the layer list. Types without an icon fall back to a letter.
+    QString typeIconPath(Layer::LAYER_TYPE type)
+    {
+        switch (type)
+        {
+        case Layer::BITMAP: return QStringLiteral(":icons/themes/playful/timeline/cell-bitmap.png");
+        case Layer::VECTOR: return QStringLiteral(":icons/themes/playful/timeline/cell-vector.png");
+        case Layer::SOUND:  return QStringLiteral(":icons/themes/playful/timeline/cell-sound.png");
+        case Layer::CAMERA: return QStringLiteral(":icons/themes/playful/timeline/cell-camera.png");
+        case Layer::GROUP:  return QStringLiteral(":icons/themes/playful/timeline/cell-group.png");
+        default:            return QString();
+        }
+    }
+
     QString typeLetter(Layer::LAYER_TYPE type)
     {
         switch (type)
@@ -351,7 +365,7 @@ void LayerPanel::initUI()
 
     // Order: Add | Up | Down | Duplicate | Group | (gap) | Delete
     QToolButton* addLayerButton = new QToolButton(layerButtons);
-    addLayerButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-add.svg"));
+    addLayerButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-add.png"));
     addLayerButton->setToolTip(tr("Add Layer"));
 
     mMoveUpButton = new QToolButton(layerButtons);
@@ -363,22 +377,22 @@ void LayerPanel::initUI()
     mMoveDownButton->setToolTip(tr("Move Layer Down"));
 
     QToolButton* groupButton = new QToolButton(layerButtons);
-    groupButton->setIcon(style()->standardIcon(QStyle::SP_FileDialogDetailedView));
+    groupButton->setIcon(QIcon(":icons/themes/playful/timeline/cell-group.png"));
     groupButton->setToolTip(tr("Group"));
 
     QToolButton* duplicateLayerButton = new QToolButton(layerButtons);
-    duplicateLayerButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-duplicate.svg"));
+    duplicateLayerButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-duplicate.png"));
     duplicateLayerButton->setToolTip(tr("Duplicate Layer"));
 
     mLayerDeleteButton = new QToolButton(layerButtons);
-    mLayerDeleteButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-remove.svg"));
+    mLayerDeleteButton->setIcon(QIcon(":icons/themes/playful/timeline/layer-remove.png"));
     mLayerDeleteButton->setToolTip(tr("Delete Layer"));
 
-    QAction* newBitmapLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-bitmap.svg"), tr("New Bitmap Layer"), this);
-    QAction* newVectorLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-vector.svg"), tr("New Vector Layer"), this);
-    QAction* newGroupLayerAct = new QAction(tr("New Group"), this);
-    QAction* newSoundLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-sound.svg"), tr("New Sound Layer"), this);
-    QAction* newCameraLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-camera.svg"), tr("New Camera Layer"), this);
+    QAction* newBitmapLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-bitmap.png"), tr("New Bitmap Layer"), this);
+    QAction* newVectorLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-vector.png"), tr("New Vector Layer"), this);
+    QAction* newGroupLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-group.png"), tr("New Group"), this);
+    QAction* newSoundLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-sound.png"), tr("New Sound Layer"), this);
+    QAction* newCameraLayerAct = new QAction(QIcon(":icons/themes/playful/timeline/cell-camera.png"), tr("New Camera Layer"), this);
 
     QMenu* layerMenu = new QMenu(tr("Layer", "Timeline add-layer menu"), this);
     layerMenu->addAction(newBitmapLayerAct);
@@ -683,7 +697,12 @@ void LayerPanel::rebuild()
         connect(visibility, &QToolButton::clicked, this, [this, i] { toggleVisibility(i); });
 
         // Layer type indicator
-        QLabel* type = new QLabel(typeLetter(layer->type()), row);
+        QLabel* type = new QLabel(row);
+        const QString typeIcon = typeIconPath(layer->type());
+        if (typeIcon.isEmpty())
+            type->setText(typeLetter(layer->type()));
+        else
+            type->setPixmap(QIcon(typeIcon).pixmap(16, 16));
         type->setToolTip(typeName(layer->type()));
         type->setFixedWidth(16);
         type->setAlignment(Qt::AlignCenter);

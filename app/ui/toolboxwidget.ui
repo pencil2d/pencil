@@ -90,7 +90,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-eraser.svg</normaloff>:/icons/themes/playful/tools/tool-eraser.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-eraser.png</normaloff>:/icons/themes/playful/tools/tool-eraser.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -122,7 +122,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-select.svg</normaloff>:/icons/themes/playful/tools/tool-select.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-select.png</normaloff>:/icons/themes/playful/tools/tool-select.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -154,7 +154,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-move.svg</normaloff>:/icons/themes/playful/tools/tool-move.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-move.png</normaloff>:/icons/themes/playful/tools/tool-move.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -186,7 +186,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-hand.svg</normaloff>:/icons/themes/playful/tools/tool-hand.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-hand.png</normaloff>:/icons/themes/playful/tools/tool-hand.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -218,7 +218,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-polyline.svg</normaloff>:/icons/themes/playful/tools/tool-polyline.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-polyline.png</normaloff>:/icons/themes/playful/tools/tool-polyline.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -250,7 +250,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-bucket.svg</normaloff>:/icons/themes/playful/tools/tool-bucket.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-bucket.png</normaloff>:/icons/themes/playful/tools/tool-bucket.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -282,7 +282,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-eyedropper.svg</normaloff>:/icons/themes/playful/tools/tool-eyedropper.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-eyedropper.png</normaloff>:/icons/themes/playful/tools/tool-eyedropper.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -314,7 +314,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-brush.svg</normaloff>:/icons/themes/playful/tools/tool-brush.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-brush.png</normaloff>:/icons/themes/playful/tools/tool-brush.png</iconset>
            </property>
            <property name="iconSize">
             <size>
@@ -349,7 +349,7 @@
            </property>
            <property name="icon">
             <iconset resource="../data/app.qrc">
-             <normaloff>:/icons/themes/playful/tools/tool-smudge.svg</normaloff>:/icons/themes/playful/tools/tool-smudge.svg</iconset>
+             <normaloff>:/icons/themes/playful/tools/tool-smudge.png</normaloff>:/icons/themes/playful/tools/tool-smudge.png</iconset>
            </property>
            <property name="iconSize">
             <size>
