@@ -289,7 +289,7 @@
     <message>
         <location filename="../app/src/addtransparencytopaperdialog.cpp" line="234"/>
         <source>Tracing scanned drawings...</source>
-        <translation>Spårar skannade teckningar...</translation>
+        <translation>Spårar skannade teckningar…</translation>
     </message>
     <message>
         <location filename="../app/src/addtransparencytopaperdialog.cpp" line="234"/>
@@ -413,7 +413,7 @@
         <location filename="../app/src/bucketoptionswidget.cpp" line="71"/>
         <source>Overlay</source>
         <comment>Blend Mode dropdown option</comment>
-        <translation>Överlägg</translation>
+        <translation>Överlagringspanel</translation>
     </message>
     <message>
         <location filename="../app/src/bucketoptionswidget.cpp" line="72"/>
@@ -478,7 +478,7 @@
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="48"/>
         <source>Moderate</source>
-        <translation>Medel</translation>
+        <translation>Måttlig</translation>
     </message>
     <message>
         <location filename="../app/src/cameracontextmenu.cpp" line="49"/>
@@ -892,12 +892,12 @@
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="115"/>
         <source>&lt;b&gt;You are using a Pencil2D nightly build&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Du använder en nattlig version av Pencil2D&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Du använder ett nattligt bygge av Pencil2D&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="116"/>
         <source>Please go %1 here %2 to check new nightly builds.</source>
-        <translation>Gå %1 hit %2 för att söka efter nya nattliga versioner.</translation>
+        <translation>Gå %1 hit %2 för att söka efter nya nattliga byggen.</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="126"/>
@@ -1137,7 +1137,7 @@
     <message>
         <location filename="../app/src/colorpalettewidget.cpp" line="644"/>
         <source>The color(s) you are about to delete are currently being used by one or multiple strokes.</source>
-        <translation>Färgerna du tänker ta bort används av ett eller flera penseldrag.</translation>
+        <translation>En eller flera linjer använder de färger du är på väg att ta bort.</translation>
     </message>
     <message>
         <location filename="../app/src/colorpalettewidget.cpp" line="645"/>
@@ -1695,7 +1695,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="389"/>
         <source>Light Olive</source>
-        <translation>Ljus oliv</translation>
+        <translation>Ljust olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="390"/>
@@ -1705,22 +1705,22 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="391"/>
         <source>Dark Olive</source>
-        <translation>Mörk oliv</translation>
+        <translation>Mörk olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="392"/>
         <source>Light Grayish Olive</source>
-        <translation>Ljusgrådaskig oliv</translation>
+        <translation>Ljust gråaktigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="393"/>
         <source>Grayish Olive</source>
-        <translation>Grådaskig oliv</translation>
+        <translation>Gråaktigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="394"/>
         <source>Dark Grayish Olive</source>
-        <translation>Mörkt grådaskig oliv</translation>
+        <translation>Mörkt gråaktigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="395"/>
@@ -1775,7 +1775,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="405"/>
         <source>Grayish Yellow Green</source>
-        <translation>Grådaskig gulgrön</translation>
+        <translation>Gråaktigt gulgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="406"/>
@@ -1800,12 +1800,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="410"/>
         <source>Grayish Olive Green</source>
-        <translation>Grådaskig olivgrön</translation>
+        <translation>Gråaktigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="411"/>
         <source>Dark Grayish Olive Green</source>
-        <translation>Mörkt grådaskig olivgrön</translation>
+        <translation>Mörkt gråaktigt olivgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="412"/>
@@ -1880,7 +1880,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="426"/>
         <source>Very Light Green</source>
-        <translation>Mycket ljus grön</translation>
+        <translation>Mycket ljusgrön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="427"/>
@@ -3262,7 +3262,7 @@
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="564"/>
         <source>The file does not exist, so we are unable to open it.Please check to make sure the path is correct and try again.</source>
-        <translation>Filen finns inte och kan därför inte öppnas. Kontrollera att sökvägen är korrekt och försök igen.</translation>
+        <translation>Filen finns inte och kan därför inte öppnas. Kontrollera att sökvägen är korrekt.</translation>
     </message>
     <message>
         <location filename="../core_lib/src/structure/filemanager.cpp" line="569"/>
@@ -3808,7 +3808,7 @@ Importverktyget söker efter bilder med motsvarande filnamnsmönster. Resultatet
     <message>
         <location filename="../app/src/importimageseqdialog.cpp" line="179"/>
         <source>Importing image sequence...</source>
-        <translation>Importerar bildsekvens...</translation>
+        <translation>Importerar bildsekvens…</translation>
     </message>
     <message>
         <location filename="../app/src/importimageseqdialog.cpp" line="179"/>
@@ -4867,7 +4867,7 @@ Vill du spara ändringarna?</translation>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="911"/>
         <source>AutoSave Reminder</source>
-        <translation>Påminnelse om automatiskt sparande</translation>
+        <translation>Påminnelse om automatisk sparning</translation>
     </message>
     <message>
         <location filename="../app/src/mainwindow2.cpp" line="912"/>
@@ -6834,7 +6834,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="77"/>
         <source>Short scrub</source>
-        <translation>Kort ljudskanning</translation>
+        <translation>Kort ljudgenomsökning</translation>
     </message>
     <message>
         <location filename="../app/ui/timelinepage.ui" line="87"/>
