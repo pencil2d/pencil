@@ -430,7 +430,7 @@
     <message>
         <location filename="../app/src/bucketoptionswidget.cpp" line="74"/>
         <source>Defines how the fill will behave when the new color is not opaque</source>
-        <translation>Anger hur fyllningen beter sig när den nya färgen inte är ogenomskinlig</translation>
+        <translation>Anger hur fyllningen beter sig när den nya färgen inte är helt ogenomskinlig</translation>
     </message>
 </context>
 <context>
@@ -731,12 +731,12 @@
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="57"/>
         <source>Overshoot Ease-in</source>
-        <translation>Överskjutande mjuk inledning</translation>
+        <translation>Mjuk start med överskjutning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="58"/>
         <source>Overshoot Ease-out</source>
-        <translation>Överskjutande mjukt avslut</translation>
+        <translation>Mjukt avslut med överskjutning</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/cameraeasingtype.cpp" line="59"/>
@@ -892,12 +892,12 @@
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="115"/>
         <source>&lt;b&gt;You are using a Pencil2D nightly build&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Du använder ett nattligt bygge av Pencil2D&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Du använder en nattlig version av Pencil2D&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="116"/>
         <source>Please go %1 here %2 to check new nightly builds.</source>
-        <translation>Gå %1 hit %2 för att söka efter nya nattliga byggen.</translation>
+        <translation>Gå %1 hit %2 för att söka efter nya nattliga versioner.</translation>
     </message>
     <message>
         <location filename="../app/src/checkupdatesdialog.cpp" line="126"/>
@@ -1270,7 +1270,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="304"/>
         <source>Blackish Red</source>
-        <translation>Nästan svart röd</translation>
+        <translation>Svartaktigt röd</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="305"/>
@@ -1305,7 +1305,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="311"/>
         <source>Light Yellowish Pink</source>
-        <translation>Ljus gulaktigt rosa</translation>
+        <translation>Ljust gulaktigt rosa</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="312"/>
@@ -1375,7 +1375,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="325"/>
         <source>Light Reddish Brown</source>
-        <translation>Ljus rödaktigt brun</translation>
+        <translation>Ljust rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="326"/>
@@ -1385,7 +1385,7 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="327"/>
         <source>Dark Reddish Brown</source>
-        <translation>Mörk rödaktigt brun</translation>
+        <translation>Mörkt rödaktigt brun</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="328"/>
@@ -1835,12 +1835,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="417"/>
         <source>Very Light Yellowish Green</source>
-        <translation>Mycket ljus gulaktigt grön</translation>
+        <translation>Mycket ljust gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="418"/>
         <source>Light Yellowish Green</source>
-        <translation>Ljus gulaktigt grön</translation>
+        <translation>Ljust gulaktigt grön</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="419"/>
@@ -2305,12 +2305,12 @@
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="511"/>
         <source>Grayish Purple</source>
-        <translation>Grådaskig purpur</translation>
+        <translation>Gråaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="512"/>
         <source>Dark Grayish Purple</source>
-        <translation>Mörkt grådaskig purpur</translation>
+        <translation>Mörkt gråaktigt purpur</translation>
     </message>
     <message>
         <location filename="../core_lib/src/util/colordictionary.h" line="513"/>
@@ -2522,7 +2522,7 @@
     <message>
         <location filename="../app/src/commandlineexporter.cpp" line="78"/>
         <source>Warning: the specified camera layer %1 was not found, ignoring.</source>
-        <translation>Varning: Det specificerade kameralagret %1 kan inte hittas och ignoreras därför.</translation>
+        <translation>Varning: Det angivna kameralagret %1 hittades inte och ignoreras.</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineexporter.cpp" line="110"/>
@@ -2578,7 +2578,7 @@
         <location filename="../app/src/commandlineparser.cpp" line="38"/>
         <location filename="../app/src/commandlineparser.cpp" line="44"/>
         <source>output_path</source>
-        <translation>utdata_sökväg</translation>
+        <translation>output_path</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="51"/>
@@ -2588,7 +2588,7 @@
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="52"/>
         <source>layer_name</source>
-        <translation>lager_namn</translation>
+        <translation>layer_name</translation>
     </message>
     <message>
         <location filename="../app/src/commandlineparser.cpp" line="56"/>
@@ -3537,7 +3537,7 @@
     <message>
         <location filename="../app/ui/generalpage.ui" line="555"/>
         <source>Apply</source>
-        <translation>Verkställ</translation>
+        <translation>Tillämpa</translation>
     </message>
     <message>
         <location filename="../app/ui/generalpage.ui" line="562"/>
@@ -3724,9 +3724,7 @@
         <source>Changing the maximum number of undo/redo steps resets your current undo/redo history. 
 
 Are you sure you want to proceed?</source>
-        <translation>Om du ändrar högsta antal steg för Ångra/Gör om återställs den aktuella ångringshistoriken.
-
-Är du säker på att du vill fortsätta?</translation>
+        <translation>Om du ändrar det högsta antalet steg för Ångra/Gör om återställs den aktuella historiken för Ångra/Gör om.  Är du säker på att du vill fortsätta?</translation>
     </message>
     <message>
         <location filename="../app/src/generalpage.cpp" line="385"/>
@@ -3851,7 +3849,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/importimageseqoptions.ui" line="38"/>
         <source>Import an image every # frame</source>
-        <translation>Importera en bild var # :e bildruta</translation>
+        <translation>Importera en bild var #:e bildruta</translation>
     </message>
 </context>
 <context>
@@ -3972,7 +3970,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="14"/>
         <source>Layer / Keyframe Opacity</source>
-        <translation>Lageropacitet/nyckelbildruteopacitet</translation>
+        <translation>Opacitet för lager/nyckelbildruta</translation>
     </message>
     <message>
         <location filename="../app/ui/layeropacitydialog.ui" line="22"/>
@@ -4398,7 +4396,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="527"/>
         <source>Zoom Out</source>
-        <translation>Zoom ut</translation>
+        <translation>Zooma ut</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="532"/>
@@ -4459,7 +4457,7 @@ Läs instruktionerna och försök igen</translation>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="633"/>
         <source>Loop</source>
-        <translation>Loopa</translation>
+        <translation>Upprepa</translation>
     </message>
     <message>
         <location filename="../app/ui/mainwindow2.ui" line="638"/>
@@ -5012,7 +5010,7 @@ Färgerna i linjerna ändras också!</translation>
         <location filename="../core_lib/src/movieexporter.cpp" line="614"/>
         <location filename="../core_lib/src/movieexporter.cpp" line="751"/>
         <source>Couldn&apos;t start the video backend, please try again.</source>
-        <translation>Det gick inte att starta videobakänden. Försök igen.</translation>
+        <translation>Det gick inte att starta videomotorn. Försök igen.</translation>
     </message>
 </context>
 <context>
@@ -5240,7 +5238,7 @@ Färgerna i linjerna ändras också!</translation>
     <message>
         <location filename="../core_lib/src/structure/object.cpp" line="705"/>
         <source>Light Grayish Orange Yellow</source>
-        <translation>Ljus gråaktig orangegul</translation>
+        <translation>Ljust gråaktigt orangegul</translation>
     </message>
 </context>
 <context>
@@ -5625,7 +5623,7 @@ eller avbryt</translation>
     <message>
         <location filename="../app/ui/shortcutspage.ui" line="61"/>
         <source>Shortcuts:</source>
-        <translation>Genvägar:</translation>
+        <translation>Kortkommandon:</translation>
     </message>
     <message>
         <location filename="../app/ui/shortcutspage.ui" line="73"/>
@@ -6018,7 +6016,7 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="355"/>
         <source>New Bitmap Layer</source>
         <comment>Shortcut</comment>
-        <translation>Nytt bitmaplager</translation>
+        <translation>Nytt bitmappslager</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="356"/>
@@ -6216,7 +6214,7 @@ eller avbryt</translation>
         <location filename="../app/src/shortcutspage.cpp" line="388"/>
         <source>Bucket Tool</source>
         <comment>Shortcut</comment>
-        <translation>Hinkverktyg</translation>
+        <translation>Fyllningsverktyg</translation>
     </message>
     <message>
         <location filename="../app/src/shortcutspage.cpp" line="389"/>
